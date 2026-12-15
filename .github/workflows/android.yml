@@ -30,7 +30,7 @@ jobs:
 
       - name: Extract GameFix source
         run: |
-          unzip -o GameFix-Android-CloudBuild.zip -d source
+          unzip -o GameFix-Android-CloudBuild-Fixed.zip -d source
           test -f source/GameFix/settings.gradle.kts
 
       - name: Set up Gradle
