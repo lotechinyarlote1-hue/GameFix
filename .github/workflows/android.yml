@@ -26,7 +26,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-offline-v4
+          key: ${{ runner.os }}-gradle-offline-v5
           restore-keys: |
             ${{ runner.os }}-gradle-
 
@@ -59,7 +59,7 @@ jobs:
           mkdir -p android-app/app/src/main/res/values
           mkdir -p android-app/app/src/main/assets
 
-          # Use custom app icon from provided REF8BD5003.jpg logo
+          # Use custom app icon from provided REF8BD5003.jpg or logo.png
           if [ -f REF8BD5003.jpg ]; then
             cp REF8BD5003.jpg android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             cp REF8BD5003.jpg android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
@@ -68,22 +68,20 @@ jobs:
             cp logo.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
             cp logo.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
             cp logo.png android-app/app/src/main/assets/logo.png
-          else
-            # Fallback if file not found
-            curl -s -o android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png https://raw.githubusercontent.com/actions/toolkit/main/README.md || true
           fi
 
-          # Copy index.html
+          # Copy index.html and other project assets
           cp index.html android-app/app/src/main/assets/index.html
           for item in *; do
-            if [ "$item" != "android-app" ] && [ "$item" != "index.html" ] && [ "$item" != "README.md" ] && [ "$item" != "REF8BD5003.jpg" ]; then
+            if [ "$item" != "android-app" ] && [ "$item" != "index.html" ] && [ "$item" != "README.md" ] && [ "$item" != "REF8BD5003.jpg" ] && [ "$item" != "logo.png" ]; then
               cp -r "$item" android-app/app/src/main/assets/ 2>/dev/null || true
             fi
           done
 
           cat << 'EOF' > android-app/gradle.properties
           android.useAndroidX=true
-          android.enableJetifier=false
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx2048m
           EOF
 
           cat << 'EOF' > android-app/settings.gradle
@@ -135,14 +133,6 @@ jobs:
 
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
-              constraints {
-                  implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22') {
-                      because 'kotlin-stdlib-jdk7 is now a part of kotlin-stdlib'
-                  }
-                  implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22') {
-                      because 'kotlin-stdlib-jdk8 is now a part of kotlin-stdlib'
-                  }
-              }
           }
           EOF
 
@@ -275,7 +265,7 @@ jobs:
         run: |
           cd android-app
           gradle wrapper --gradle-version 8.7 --no-daemon
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --rerun-tasks
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
