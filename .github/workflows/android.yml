@@ -26,7 +26,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-offline-v1
+          key: ${{ runner.os }}-gradle-offline-v2
           restore-keys: |
             ${{ runner.os }}-gradle-
 
@@ -57,7 +57,6 @@ jobs:
           mkdir -p android-app/app/src/main/res/layout
           mkdir -p android-app/app/src/main/assets
 
-          # Copy index.html (and any asset folders if present) directly into APK assets
           cp index.html android-app/app/src/main/assets/index.html
           for item in *; do
             if [ "$item" != "android-app" ] && [ "$item" != "index.html" ] && [ "$item" != "README.md" ]; then
@@ -67,7 +66,7 @@ jobs:
 
           cat << 'EOF' > android-app/gradle.properties
           android.useAndroidX=true
-          android.enableJetifier=true
+          android.enableJetifier=false
           EOF
 
           cat << 'EOF' > android-app/settings.gradle
@@ -119,7 +118,14 @@ jobs:
 
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
-              implementation 'androidx.activity:activity:1.8.2'
+              constraints {
+                  implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22') {
+                      because 'kotlin-stdlib-jdk7 is now a part of kotlin-stdlib'
+                  }
+                  implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22') {
+                      because 'kotlin-stdlib-jdk8 is now a part of kotlin-stdlib'
+                  }
+              }
           }
           EOF
 
@@ -165,36 +171,12 @@ jobs:
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import androidx.activity.result.ActivityResultLauncher;
-          import androidx.activity.result.contract.ActivityResultContracts;
           import androidx.appcompat.app.AppCompatActivity;
 
           public class MainActivity extends AppCompatActivity {
+              private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
               private WebView webView;
               private ValueCallback<Uri[]> filePathCallback;
-
-              private final ActivityResultLauncher<Intent> fileChooserLauncher =
-                      registerForActivityResult(
-                              new ActivityResultContracts.StartActivityForResult(),
-                              result -> {
-                                  if (filePathCallback == null) return;
-                                  Uri[] results = null;
-                                  if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                                      Intent data = result.getData();
-                                      if (data.getClipData() != null) {
-                                          int count = data.getClipData().getItemCount();
-                                          results = new Uri[count];
-                                          for (int i = 0; i < count; i++) {
-                                              results[i] = data.getClipData().getItemAt(i).getUri();
-                                          }
-                                      } else if (data.getData() != null) {
-                                          results = new Uri[]{data.getData()};
-                                      }
-                                  }
-                                  filePathCallback.onReceiveValue(results);
-                                  filePathCallback = null;
-                              }
-                      );
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -226,12 +208,34 @@ jobs:
                           intent.setType("image/*");
 
                           Intent chooser = Intent.createChooser(intent, "Select Photo");
-                          fileChooserLauncher.launch(chooser);
+                          startActivityForResult(chooser, FILE_CHOOSER_REQUEST_CODE);
                           return true;
                       }
                   });
 
                   webView.loadUrl("file:///android_asset/index.html");
+              }
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+                      if (filePathCallback == null) return;
+                      Uri[] results = null;
+                      if (resultCode == Activity.RESULT_OK && data != null) {
+                          if (data.getClipData() != null) {
+                              int count = data.getClipData().getItemCount();
+                              results = new Uri[count];
+                              for (int i = 0; i < count; i++) {
+                                  results[i] = data.getClipData().getItemAt(i).getUri();
+                              }
+                          } else if (data.getData() != null) {
+                              results = new Uri[]{data.getData()};
+                          }
+                      }
+                      filePathCallback.onReceiveValue(results);
+                      filePathCallback = null;
+                  }
               }
 
               @Override
