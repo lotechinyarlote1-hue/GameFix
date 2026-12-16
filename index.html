@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHYO Game Album</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --phyo-red: #e60000;
+      --phyo-dark: #0f0f11;
+      --phyo-card: #18181c;
+    }
+    body {
+      background-color: var(--phyo-dark);
+      color: #f4f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 select-none">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#121216]/95 backdrop-blur border-b border-zinc-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <label class="relative cursor-pointer shrink-0 group" title="Change Logo">
+          <img
+            id="brandLogoImg"
+            src="logo.png"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2240%22 fill=%22%23e60000%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2236%22 font-weight=%22bold%22>P</text></svg>'"
+            alt="PHYO Logo"
+            class="w-11 h-11 rounded-full object-cover border-2 border-[#e60000]"
+          />
+          <input id="logoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+            <span class="text-[#e60000]">PHYO</span> Game Album
+          </h1>
+          <p id="subtitleText" class="text-xs text-zinc-400 truncate">
+            ဂိမ်းရွေးချယ်စာရင်း • အမျိုးအစားခွဲခြားမှု
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white transition"
+        >
+          EN | မြန်မာ
+        </button>
+        <button
+          id="openAddBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
+        >
+          + Add
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 pt-4 space-y-4 pr-7">
+
+    <!-- Search & Photo Import Bar -->
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by code (4001), title (God of War), 2P..."
+          class="w-full bg-[#18181c] border border-zinc-800 focus:border-[#e60000] rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
+        />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="cursor-pointer px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#18181c] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition whitespace-nowrap">
+          <span id="importPhotosLabel">Import Photos</span>
+          <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+
+        <button
+          id="exportBackupBtn"
+          type="button"
+          class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#18181c] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition whitespace-nowrap"
+        >
+          Backup
+        </button>
+
+        <label class="cursor-pointer px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#18181c] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition whitespace-nowrap">
+          <span id="restoreLabel">Restore</span>
+          <input id="restoreInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Platform Tabs -->
+    <div id="platformTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+    <!-- Sub-category Filter Pills -->
+    <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+    <!-- Game Grid -->
+    <div id="gameGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 pb-12"></div>
+  </main>
+
+  <!-- Fast-Scroll Bar (Draggable Track on Right) -->
+  <div id="fastScrollTrack" class="fixed right-1 top-24 bottom-24 w-6 z-40 flex flex-col items-center justify-between select-none">
+    <div class="w-[3px] h-full bg-zinc-800/60 rounded-full relative">
+      <!-- Draggable thumb handle -->
+      <div id="fastScrollThumb" class="absolute left-1/2 -translate-x-1/2 w-5 h-10 bg-[#e60000] border-2 border-white rounded-full cursor-pointer flex items-center justify-center shadow-lg transition-transform active:scale-110 active:bg-red-500">
+        <div class="flex flex-col gap-0.5">
+          <div class="w-2 h-[2px] bg-white/80 rounded-full"></div>
+          <div class="w-2 h-[2px] bg-white/80 rounded-full"></div>
+          <div class="w-2 h-[2px] bg-white/80 rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator Badge -->
+  <div id="scrollIndicator" class="fixed right-10 top-1/2 -translate-y-1/2 bg-black/90 border border-[#e60000] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xl hidden z-50 pointer-events-none"></div>
+
+  <!-- Bottom Customer Selection Bar -->
+  <div
+    id="selectionBar"
+    class="fixed bottom-0 inset-x-0 z-30 bg-[#141418]/95 backdrop-blur border-t border-zinc-800 px-4 py-3"
+  >
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm">
+        <span id="selectedCountLabel" class="text-zinc-400">Selected:</span>
+        <strong id="selectedCountVal" class="text-white ml-1">0</strong>
+        <span class="mx-2 text-zinc-600">|</span>
+        <span id="selectedSizeLabel" class="text-zinc-400">Total Size:</span>
+        <strong id="selectedSizeVal" class="text-[#ff4d4d] ml-1">0 GB</strong>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="clearSelectionBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
+        >
+          Clear
+        </button>
+        <button
+          id="copyListBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
+        >
+          Copy List
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-lg w-full overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
+        <div class="flex items-center gap-2">
+          <span id="detailCode" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#e60000] text-white"></span>
+          <span id="detailPlatform" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-zinc-800 text-zinc-200"></span>
+        </div>
+        <button id="closeDetailBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 max-h-[80vh] overflow-y-auto">
+        <img
+          id="detailImg"
+          src=""
+          alt="Game Cover"
+          class="w-full h-64 object-contain bg-zinc-900 rounded-xl border border-zinc-800"
+        />
+        <h2 id="detailTitle" class="text-lg font-bold text-white"></h2>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
+            <span class="text-zinc-400 block">Genre</span>
+            <strong id="detailGenre" class="text-zinc-100"></strong>
+          </div>
+          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
+            <span class="text-zinc-400 block">Size</span>
+            <strong id="detailSize" class="text-[#ff4d4d]"></strong>
+          </div>
+          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
+            <span class="text-zinc-400 block">Players</span>
+            <strong id="detailPlayers" class="text-zinc-100"></strong>
+          </div>
+          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
+            <span class="text-zinc-400 block">Category</span>
+            <strong id="detailCategory" class="text-zinc-100"></strong>
+          </div>
+        </div>
+        <button
+          id="detailSelectBtn"
+          type="button"
+          class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
+        >
+          Select Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Game Modal -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <form id="addGameForm" class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-md w-full p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+        <h3 id="addModalTitle" class="text-base font-bold text-white">Add Game</h3>
+        <button id="closeAddBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. 4011)</label>
+          <input name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Platform</label>
+          <select name="platform" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option>PS4</option>
+            <option>PS5</option>
+            <option>PS3</option>
+            <option>PS2</option>
+            <option>PSP</option>
+            <option>PSVita</option>
+            <option>Switch</option>
+            <option>PC</option>
+            <option>Xbox</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-zinc-400 block mb-1">Game Title</label>
+        <input name="title" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Size (GB)</label>
+          <input name="sizeGb" type="number" step="0.1" value="20" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Genre</label>
+          <input name="genre" value="Action" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Players</label>
+          <select name="players" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="1P">1P</option>
+            <option value="2P">2P</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-zinc-400 block mb-1">Category</label>
+        <select name="category" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+          <option value="story">Story Mode</option>
+          <option value="two_players">Two Players (2P)</option>
+          <option value="racing">Racing</option>
+          <option value="kids_10">10+ Years Kids</option>
+          <option value="popular">Popular Games</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs text-zinc-400 block mb-1">Cover Image</label>
+        <input id="newGameCoverInput" type="file" accept="image/*" class="w-full text-xs text-zinc-300" />
+      </div>
+
+      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#e60000] hover:bg-red-700 text-white transition">
+        Save Game
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const DB_NAME = "PHYO_GAME_ALBUM_DB";
+    const DB_VERSION = 1;
+    const STORE_GAMES = "games";
+    const STORE_META = "meta";
+
+    const PLATFORMS = ["All", "PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC", "Xbox"];
+
+    const CATEGORIES = [
+      { id: "all", en: "All Games", my: "ဂိမ်းအားလုံး" },
+      { id: "story", en: "Story Mode", my: "Story Mode" },
+      { id: "two_players", en: "Two Players (2P)", my: "နှစ်ယောက်ဆော့ (2P)" },
+      { id: "racing", en: "Racing", my: "ပြိုင်ကား (Racing)" },
+      { id: "kids_10", en: "10+ Years Kids", my: "၁၀ နှစ်အထက် ကလေးဆော့" },
+      { id: "popular", en: "Popular Games", my: "လူဆော့များတဲ့ဂိမ်း" }
+    ];
+
+    const DEFAULT_GAMES = [
+      { id: "4001", code: "4001", platform: "PS4", title: "Call of Duty Black Ops 3 DLC", sizeGb: 95, genre: "Shooter FPS", players: "2P", category: "popular", coverDataUrl: "" },
+      { id: "4002", code: "4002", platform: "PS4", title: "Dishonored 2", sizeGb: 35, genre: "Adventure FPS", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4003", code: "4003", platform: "PS4", title: "Dead Rising 2", sizeGb: 8, genre: "Adventure", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4004", code: "4004", platform: "PS4", title: "Dragon Ball Xenoverse 2", sizeGb: 11, genre: "Action", players: "2P", category: "two_players", coverDataUrl: "" },
+      { id: "4005", code: "4005", platform: "PS4", title: "Alien Isolation", sizeGb: 18, genre: "Action FPS", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4006", code: "4006", platform: "PS4", title: "Batman Return to Arkham", sizeGb: 18, genre: "Action", players: "1P", category: "popular", coverDataUrl: "" },
+      { id: "4007", code: "4007", platform: "PS4", title: "God of War 3", sizeGb: 40, genre: "Action", players: "1P", category: "popular", coverDataUrl: "" },
+      { id: "4008", code: "4008", platform: "PS4", title: "Assetto Corsa", sizeGb: 12, genre: "Racing", players: "1P", category: "racing", coverDataUrl: "" },
+      { id: "4009", code: "4009", platform: "PS4", title: "Sniper Elite 4", sizeGb: 30, genre: "Shooter TPS", players: "2P", category: "two_players", coverDataUrl: "" },
+      { id: "4010", code: "4010", platform: "PS4", title: "Rise of the Tomb Raider 20 Year Celebration", sizeGb: 16, genre: "Action", players: "1P", category: "story", coverDataUrl: "" }
+    ];
+
+    let db = null;
+    let games = [];
+    let selectedIds = new Set();
+    let activePlatform = "All";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let lang = "my";
+    let currentDetailId = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_GAMES)) {
+            database.createObjectStore(STORE_GAMES, { keyPath: "id" });
+          }
+          if (!database.objectStoreNames.contains(STORE_META)) {
+            database.createObjectStore(STORE_META, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putGame(game) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        tx.objectStore(STORE_GAMES).put(game);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAllGamesFromDB() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readonly");
+        const req = tx.objectStore(STORE_GAMES).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function setMeta(key, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_META, "readwrite");
+        tx.objectStore(STORE_META).put({ key, value });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getMeta(key) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_META, "readonly");
+        const req = tx.objectStore(STORE_META).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function compressImageFile(file, maxWidth = 600, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(reader.result);
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            } catch {
+              resolve(reader.result);
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function makePlaceholderCover(game) {
+      const titleEsc = (game.title || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+        <rect width="300" height="420" fill="#18181c"/>
+        <rect width="300" height="56" fill="#00439c"/>
+        <text x="16" y="24" fill="#ffffff" font-size="14" font-weight="bold">${game.platform || "PS4"}</text>
+        <text x="284" y="24" text-anchor="end" fill="#e4e4e7" font-size="12">${game.genre || "Game"}</text>
+        <text x="16" y="46" fill="#facc15" font-size="13" font-weight="bold">#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}</text>
+        <rect x="18" y="80" width="264" height="280" rx="12" fill="#27272a"/>
+        <text x="150" y="215" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">${titleEsc.slice(0, 24)}</text>
+        <rect x="18" y="374" width="264" height="30" rx="8" fill="#e60000"/>
+        <text x="150" y="394" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">PHYO GAME ALBUM</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function applyLanguageUI() {
+      document.getElementById("subtitleText").textContent =
+        lang === "my"
+          ? "ဂိမ်းရွေးချယ်စာရင်း • အမျိုးအစားခွဲခြားမှု"
+          : "Customer Game Selection • Category Filter";
+
+      document.getElementById("searchInput").placeholder =
+        lang === "my"
+          ? "နံပါတ် (4001)၊ ဂိမ်းအမည် (God of War)၊ 2P ရှာရန်..."
+          : "Search by code (4001), title (God of War), 2P...";
+
+      document.getElementById("importPhotosLabel").textContent =
+        lang === "my" ? "ပုံများထည့်ရန်" : "Import Photos";
+
+      document.getElementById("exportBackupBtn").textContent =
+        lang === "my" ? "Backup" : "Backup";
+
+      document.getElementById("restoreLabel").textContent =
+        lang === "my" ? "Restore" : "Restore";
+
+      document.getElementById("selectedCountLabel").textContent =
+        lang === "my" ? "ရွေးထားသော ဂိမ်း:" : "Selected:";
+
+      document.getElementById("selectedSizeLabel").textContent =
+        lang === "my" ? "စုစုပေါင်း Size:" : "Total Size:";
+
+      document.getElementById("clearSelectionBtn").textContent =
+        lang === "my" ? "ရှင်းရန်" : "Clear";
+
+      document.getElementById("copyListBtn").textContent =
+        lang === "my" ? "စာရင်းကူးယူမည်" : "Copy List";
+
+      renderTabs();
+      renderGames();
+      updateSelectionBar();
+    }
+
+    function renderTabs() {
+      const platformEl = document.getElementById("platformTabs");
+      platformEl.innerHTML = PLATFORMS.map((p) => {
+        const active = p === activePlatform;
+        const label = p === "All" ? (lang === "my" ? "အားလုံး" : "All") : p;
+        return `<button data-platform="${p}" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+          active ? "bg-[#e60000] text-white" : "bg-[#18181c] text-zinc-300 border border-zinc-800 hover:border-zinc-600"
+        }">${label}</button>`;
+      }).join("");
+
+      platformEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePlatform = btn.dataset.platform;
+          renderTabs();
+          renderGames();
+        });
+      });
+
+      const catEl = document.getElementById("categoryPills");
+      catEl.innerHTML = CATEGORIES.map((c) => {
+        const active = c.id === activeCategory;
+        const label = lang === "my" ? c.my : c.en;
+        return `<button data-cat="${c.id}" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${
+          active ? "bg-white text-black font-semibold" : "bg-[#18181c] text-zinc-300 border border-zinc-800 hover:border-zinc-600"
+        }">${label}</button>`;
+      }).join("");
+
+      catEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderGames();
+        });
+      });
+    }
+
+    function getFilteredGames() {
+      const q = searchQuery.trim().toLowerCase();
+      return games.filter((g) => {
+        const matchPlatform = activePlatform === "All" || g.platform === activePlatform;
+        const matchCategory = activeCategory === "all" || g.category === activeCategory;
+        const matchSearch =
+          !q ||
+          String(g.code || "").toLowerCase().includes(q) ||
+          String(g.title || "").toLowerCase().includes(q) ||
+          String(g.genre || "").toLowerCase().includes(q) ||
+          String(g.players || "").toLowerCase().includes(q);
+        return matchPlatform && matchCategory && matchSearch;
+      });
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("gameGrid");
+      const list = getFilteredGames();
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">${
+          lang === "my" ? "ရှာဖွေမှုနှင့် ကိုက်ညီသော ဂိမ်းမရှိပါ။" : "No matching games found."
+        }</div>`;
+        updateFastScrollThumb();
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((g) => {
+          const isSelected = selectedIds.has(g.id);
+          const coverSrc = g.coverDataUrl || makePlaceholderCover(g);
+          const pickText = isSelected
+            ? (lang === "my" ? "✓ ရွေးပြီး" : "✓ Selected")
+            : (lang === "my" ? "+ ရွေးမည်" : "+ Select");
+
+          return `
+            <div class="bg-[#18181c] border ${
+              isSelected ? "border-[#e60000]" : "border-zinc-800"
+            } rounded-2xl overflow-hidden flex flex-col justify-between">
+              <div class="cursor-pointer" data-detail="${g.id}">
+                <div class="relative aspect-[3/4] bg-zinc-900 overflow-hidden">
+                  <img src="${coverSrc}" alt="${g.title}" class="w-full h-full object-cover" loading="lazy" />
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[11px] font-bold text-white">#${g.code}</span>
+                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#e60000]/90 text-[10px] font-bold text-white">${g.platform}</span>
+                </div>
+                <div class="p-2.5">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${g.title}</h3>
+                  <p class="text-[11px] text-zinc-400 mt-1">${g.sizeGb || 0} GB • ${g.players || "1P"}</p>
+                </div>
+              </div>
+
+              <div class="px-2.5 pb-2.5">
+                <button
+                  type="button"
+                  data-pick="${g.id}"
+                  class="w-full py-1.5 rounded-xl text-xs font-semibold transition ${
+                    isSelected
+                      ? "bg-[#e60000] text-white"
+                      : "bg-zinc-800 hover:bg-zinc-700 text-zinc-100"
+                  }"
+                >
+                  ${pickText}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("[data-detail]").forEach((el) => {
+        el.addEventListener("click", () => openDetailModal(el.dataset.detail));
+      });
+
+      grid.querySelectorAll("[data-pick]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSelect(btn.dataset.pick);
+        });
+      });
+
+      updateFastScrollThumb();
+    }
+
+    function toggleSelect(id) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+      renderGames();
+      updateSelectionBar();
+      if (currentDetailId === id) {
+        syncDetailSelectButton(id);
+      }
+    }
+
+    function updateSelectionBar() {
+      const pickedGames = games.filter((g) => selectedIds.has(g.id));
+      const totalGb = pickedGames.reduce((sum, g) => sum + (parseFloat(g.sizeGb) || 0), 0);
+      document.getElementById("selectedCountVal").textContent = pickedGames.length;
+      document.getElementById("selectedSizeVal").textContent = `${totalGb} GB`;
+    }
+
+    function syncDetailSelectButton(id) {
+      const btn = document.getElementById("detailSelectBtn");
+      const picked = selectedIds.has(id);
+      if (lang === "my") {
+        btn.textContent = picked ? "✓ ရွေးချယ်ပြီးပါပြီ (နှိပ်၍ ဖြုတ်နိုင်သည်)" : "+ ဤဂိမ်းကို ရွေးမည်";
+      } else {
+        btn.textContent = picked ? "✓ Selected (Tap to Remove)" : "+ Select Game";
+      }
+    }
+
+    function openDetailModal(id) {
+      const g = games.find((item) => item.id === id);
+      if (!g) return;
+      currentDetailId = id;
+      document.getElementById("detailCode").textContent = `#${g.code}`;
+      document.getElementById("detailPlatform").textContent = g.platform;
+      document.getElementById("detailImg").src = g.coverDataUrl || makePlaceholderCover(g);
+      document.getElementById("detailTitle").textContent = g.title;
+      document.getElementById("detailGenre").textContent = g.genre || "-";
+      document.getElementById("detailSize").textContent = `${g.sizeGb || 0} GB`;
+      document.getElementById("detailPlayers").textContent = g.players || "1P";
+      document.getElementById("detailCategory").textContent = g.category || "-";
+      syncDetailSelectButton(id);
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    async function handleBulkPhotos(files) {
+      const targetPlatform = activePlatform === "All" ? "PS4" : activePlatform;
+      const targetCategory = activeCategory === "all" ? "popular" : activeCategory;
+      const addedOrUpdated = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const cleanName = file.name.replace(/\.[^/.]+$/, "");
+        const match = cleanName.match(/^(\d+)\s+(.+)$/);
+        const code = match ? match[1] : String(Date.now() + i).slice(-4);
+        const title = match ? match[2].trim() : cleanName;
+
+        const dataUrl = await compressImageFile(file, 560, 0.72);
+
+        const existingIndex = games.findIndex(
+          (g) => String(g.code) === String(code) && g.platform === targetPlatform
+        );
+
+        if (existingIndex >= 0) {
+          games[existingIndex].coverDataUrl = dataUrl;
+          addedOrUpdated.push(games[existingIndex]);
+        } else {
+          const newGame = {
+            id: `${targetPlatform}_${code}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            code,
+            platform: targetPlatform,
+            title,
+            sizeGb: 0,
+            genre: "Imported",
+            players: "1P",
+            category: targetCategory,
+            coverDataUrl: dataUrl
+          };
+          games.unshift(newGame);
+          addedOrUpdated.push(newGame);
+        }
+      }
+
+      const tx = db.transaction(STORE_GAMES, "readwrite");
+      const store = tx.objectStore(STORE_GAMES);
+      for (const item of addedOrUpdated) {
+        store.put(item);
+      }
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+
+      renderGames();
+      alert(
+        lang === "my"
+          ? `${targetPlatform} ထဲသို့ ပုံ ${addedOrUpdated.length} ပုံ ထည့်သွင်းပြီးပါပြီ။`
+          : `Imported ${addedOrUpdated.length} photo(s) into ${targetPlatform}.`
+      );
+    }
+
+    /* Fast-Scroll Implementation */
+    const track = document.getElementById("fastScrollTrack");
+    const thumb = document.getElementById("fastScrollThumb");
+    const indicator = document.getElementById("scrollIndicator");
+    let isDragging = false;
+
+    function updateFastScrollThumb() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        thumb.style.top = "0px";
+        return;
+      }
+      const trackHeight = track.clientHeight - thumb.clientHeight;
+      const pct = Math.min(1, Math.max(0, scrollTop / docHeight));
+      thumb.style.top = `${pct * trackHeight}px`;
+    }
+
+    function scrollByThumb(clientY) {
+      const rect = track.getBoundingClientRect();
+      const trackTop = rect.top;
+      const trackHeight = rect.height - thumb.clientHeight;
+      let relativeY = clientY - trackTop - (thumb.clientHeight / 2);
+      relativeY = Math.min(trackHeight, Math.max(0, relativeY));
+
+      const pct = relativeY / trackHeight;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, pct * docHeight);
+
+      // Show indicator
+      const list = getFilteredGames();
+      if (list.length > 0) {
+        const index = Math.min(list.length - 1, Math.floor(pct * list.length));
+        const currentItem = list[index];
+        indicator.textContent = `#${currentItem.code} - ${currentItem.title.slice(0, 16)}...`;
+        indicator.classList.remove("hidden");
+      }
+    }
+
+    thumb.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      scrollByThumb(e.clientY);
+      e.preventDefault();
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      scrollByThumb(e.clientY);
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+      indicator.classList.add("hidden");
+    });
+
+    // Touch Support
+    thumb.addEventListener("touchstart", (e) => {
+      isDragging = true;
+      scrollByThumb(e.touches[0].clientY);
+      e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      scrollByThumb(e.touches[0].clientY);
+    }, { passive: false });
+
+    window.addEventListener("touchend", () => {
+      isDragging = false;
+      indicator.classList.add("hidden");
+    });
+
+    window.addEventListener("scroll", () => {
+      if (!isDragging) updateFastScrollThumb();
+    });
+
+    async function initApp() {
+      db = await openDB();
+      const savedLogo = await getMeta("customLogo");
+      if (savedLogo) {
+        document.getElementById("brandLogoImg").src = savedLogo;
+      }
+
+      const existing = await getAllGamesFromDB();
+      if (existing.length > 0) {
+        games = existing;
+      } else {
+        games = DEFAULT_GAMES;
+        for (const g of games) {
+          await putGame(g);
+        }
+      }
+
+      applyLanguageUI();
+    }
+
+    // Event Listeners
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      lang = lang === "my" ? "en" : "my";
+      applyLanguageUI();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    document.getElementById("logoInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await fileToDataUrl(file);
+      document.getElementById("brandLogoImg").src = dataUrl;
+      await setMeta("customLogo", dataUrl);
+    });
+
+    document.getElementById("bulkPhotosInput").addEventListener("change", async (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        await handleBulkPhotos(Array.from(e.target.files));
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      selectedIds.clear();
+      renderGames();
+      updateSelectionBar();
+    });
+
+    document.getElementById("copyListBtn").addEventListener("click", async () => {
+      const picked = games.filter((g) => selectedIds.has(g.id));
+      if (!picked.length) {
+        alert(lang === "my" ? "ဂိမ်းအရင်ရွေးချယ်ပါ။" : "Please select at least one game.");
+        return;
+      }
+      const totalGb = picked.reduce((sum, g) => sum + (parseFloat(g.sizeGb) || 0), 0);
+      const lines = picked.map((g, idx) => `${idx + 1}. [${g.code}] ${g.title} (${g.platform}) - ${g.sizeGb || 0} GB`);
+      const text = `PHYO Game Album - Selected Games (${picked.length} games, ${totalGb} GB)\n\n` + lines.join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert(lang === "my" ? "ဂိမ်းစာရင်း Copy ကူးပြီးပါပြီ။" : "Selected game list copied.");
+      } catch {
+        prompt("Copy list:", text);
+      }
+    });
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.add("hidden");
+      currentDetailId = null;
+    });
+
+    document.getElementById("detailSelectBtn").addEventListener("click", () => {
+      if (currentDetailId) toggleSelect(currentDetailId);
+    });
+
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      document.getElementById("addModal").classList.remove("hidden");
+    });
+
+    document.getElementById("closeAddBtn").addEventListener("click", () => {
+      document.getElementById("addModal").classList.add("hidden");
+    });
+
+    document.getElementById("addGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const coverFile = document.getElementById("newGameCoverInput").files[0];
+      const coverDataUrl = coverFile ? await compressImageFile(coverFile, 560, 0.72) : "";
+      const code = String(fd.get("code")).trim();
+
+      const item = {
+        id: `${code}_${Date.now()}`,
+        code,
+        platform: fd.get("platform"),
+        title: String(fd.get("title")).trim(),
+        sizeGb: parseFloat(fd.get("sizeGb")) || 0,
+        genre: String(fd.get("genre")).trim(),
+        players: fd.get("players"),
+        category: fd.get("category"),
+        coverDataUrl
+      };
+
+      games.unshift(item);
+      await putGame(item);
+      renderGames();
+      e.target.reset();
+      document.getElementById("addModal").classList.add("hidden");
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), games }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `phyo-game-album-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("restoreInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const importedGames = Array.isArray(parsed) ? parsed : parsed.games;
+        if (!Array.isArray(importedGames)) throw new Error("Invalid backup");
+
+        for (const g of importedGames) {
+          if (g && g.title) {
+            const norm = {
+              ...g,
+              id: g.id || `${g.code || "0000"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+            };
+            await putGame(norm);
+          }
+        }
+        games = await getAllGamesFromDB();
+        renderGames();
+        alert(lang === "my" ? "Backup ပြန်ထည့်သွင်းပြီးပါပြီ။" : "Backup restored.");
+      } catch {
+        alert(lang === "my" ? "Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။" : "Invalid backup file.");
+      }
+      e.target.value = "";
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
