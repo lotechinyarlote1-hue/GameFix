@@ -22,20 +22,24 @@ jobs:
 
       - name: Install Android SDK (Command Line)
         run: |
-          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          SDK_DIR="$HOME/android-sdk"
+          mkdir -p "$SDK_DIR/cmdline-tools"
           cd /tmp
           curl -sSL -o cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q cmdline-tools.zip -d /tmp/cmd-extract
-          mv /tmp/cmd-extract/cmdline-tools "$HOME/android-sdk/cmdline-tools/latest"
+          rm -rf "$SDK_DIR/cmdline-tools/latest"
+          mv /tmp/cmd-extract/cmdline-tools "$SDK_DIR/cmdline-tools/latest"
 
-          export ANDROID_HOME="$HOME/android-sdk"
-          export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
+          export ANDROID_HOME="$SDK_DIR"
+          export ANDROID_SDK_ROOT="$SDK_DIR"
+          export PATH="$PATH:$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools"
 
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
-          echo "PATH=$PATH:$HOME/android-sdk/cmdline-tools/latest/bin:$HOME/android-sdk/platform-tools" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "PATH=$PATH:$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools" >> "$GITHUB_ENV"
 
       - name: Create Android WebView project
         run: |
@@ -163,6 +167,8 @@ jobs:
               }
           }
           EOF
+
+          echo "sdk.dir=$HOME/android-sdk" > android-app/local.properties
 
       - name: Build Debug APK
         run: |
