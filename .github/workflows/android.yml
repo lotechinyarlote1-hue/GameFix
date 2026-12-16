@@ -26,7 +26,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-offline-v2
+          key: ${{ runner.os }}-gradle-offline-v3
           restore-keys: |
             ${{ runner.os }}-gradle-
 
@@ -206,8 +206,9 @@ jobs:
                           Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                           intent.addCategory(Intent.CATEGORY_OPENABLE);
                           intent.setType("image/*");
+                          intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
 
-                          Intent chooser = Intent.createChooser(intent, "Select Photo");
+                          Intent chooser = Intent.createChooser(intent, "Select Photos");
                           startActivityForResult(chooser, FILE_CHOOSER_REQUEST_CODE);
                           return true;
                       }
