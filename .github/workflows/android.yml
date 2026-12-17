@@ -140,6 +140,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
               <application
                   android:allowBackup="true"
                   android:icon="@mipmap/ic_launcher"
@@ -172,20 +173,84 @@ jobs:
           package com.phyo.gamealbum;
 
           import android.app.Activity;
+          import android.content.ContentValues;
           import android.content.Intent;
           import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.webkit.DownloadListener;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.URLUtil;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.Toast;
           import androidx.appcompat.app.AppCompatActivity;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.OutputStream;
+          import java.nio.charset.StandardCharsets;
 
           public class MainActivity extends AppCompatActivity {
               private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
               private WebView webView;
               private ValueCallback<Uri[]> filePathCallback;
+
+              public class AndroidBackupInterface {
+                  @JavascriptInterface
+                  public void saveJsonFile(final String fileName, final String base64Data) {
+                      runOnUiThread(() -> {
+                          try {
+                              String safeName = (fileName == null || fileName.trim().isEmpty())
+                                  ? ("phyo-backup-" + System.currentTimeMillis() + ".json")
+                                  : fileName.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
+                              if (!safeName.toLowerCase().endsWith(".json")) {
+                                  safeName = safeName + ".json";
+                              }
+                              byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                              writeBytesToDownloads(safeName, bytes);
+                              Toast.makeText(MainActivity.this, "Saved to Downloads: " + safeName, Toast.LENGTH_LONG).show();
+                          } catch (Exception e) {
+                              Toast.makeText(MainActivity.this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                          }
+                      });
+                  }
+              }
+
+              private void writeBytesToDownloads(String safeName, byte[] bytes) throws Exception {
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                      ContentValues values = new ContentValues();
+                      values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                      values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                      values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                      Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                      if (uri == null) {
+                          throw new Exception("Could not create MediaStore entry");
+                      }
+                      try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                          if (out == null) {
+                              throw new Exception("Could not open output stream");
+                          }
+                          out.write(bytes);
+                          out.flush();
+                      }
+                  } else {
+                      File dlDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                      if (!dlDir.exists() && !dlDir.mkdirs()) {
+                          throw new Exception("Could not create Downloads directory");
+                      }
+                      File outFile = new File(dlDir, safeName);
+                      try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                          fos.write(bytes);
+                          fos.flush();
+                      }
+                  }
+              }
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -199,6 +264,34 @@ jobs:
                   settings.setDatabaseEnabled(true);
                   settings.setAllowFileAccess(true);
                   settings.setAllowContentAccess(true);
+
+                  webView.addJavascriptInterface(new AndroidBackupInterface(), "AndroidBackup");
+
+                  webView.setDownloadListener(new DownloadListener() {
+                      @Override
+                      public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
+                          try {
+                              String fileName = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                              if (fileName == null || fileName.trim().isEmpty()) {
+                                  fileName = "phyo-backup-" + System.currentTimeMillis() + ".json";
+                              }
+                              if (url != null && url.startsWith("data:")) {
+                                  int commaIdx = url.indexOf(',');
+                                  if (commaIdx != -1) {
+                                      String header = url.substring(0, commaIdx);
+                                      String body = url.substring(commaIdx + 1);
+                                      byte[] data = header.contains(";base64")
+                                          ? Base64.decode(body, Base64.DEFAULT)
+                                          : Uri.decode(body).getBytes(StandardCharsets.UTF_8);
+                                      writeBytesToDownloads(fileName, data);
+                                      Toast.makeText(MainActivity.this, "Saved to Downloads: " + fileName, Toast.LENGTH_LONG).show();
+                                  }
+                              }
+                          } catch (Exception e) {
+                              Toast.makeText(MainActivity.this, "Download failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                          }
+                      }
+                  });
 
                   webView.setWebViewClient(new WebViewClient());
                   webView.setWebChromeClient(new WebChromeClient() {
