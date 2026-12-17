@@ -75,7 +75,7 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="Search by code (P50020 / DG-001 / P-001 / VT001 / S001 / PS2-001), title..."
+        placeholder="Search by code (P50020 / DG-001 / P001 / VT001 / S001 / PS2-001), title..."
         class="w-full bg-[#18181c] border border-zinc-800 focus:border-[#e60000] rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <button
@@ -417,7 +417,7 @@
 
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. P50020 / DG-001)</label>
+          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. P50020 / S001 / DG-001)</label>
           <input name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
         </div>
         <div>
@@ -489,6 +489,7 @@
     const PLATFORMS = ["All", "PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
     const CONSOLE_PLATFORMS = PLATFORMS.filter((p) => p !== "All");
     const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4"]);
+    const CATEGORY_BAR_PLATFORMS = new Set(["All", "PS5", "PS4", "PS3"]);
 
     const CATEGORIES = [
       { id: "all", label: "All Games" },
@@ -545,42 +546,78 @@
       return FULL_OCR_PLATFORMS.has(platform);
     }
 
+    function shouldShowCategoryBar(platform) {
+      return CATEGORY_BAR_PLATFORMS.has(platform);
+    }
+
     function normalizeCodePattern(rawCode, platform = "") {
       const s = String(rawCode || "").trim().toUpperCase();
       if (!s) return "";
+
       const dgMatch = s.match(/^DG\s*[-_\s]*(\d+)$/);
       if (dgMatch) return `DG-${dgMatch[1]}`;
+
       const ps2Match = s.match(/^PS\s*2\s*[-_\s]*(\d+)$/);
       if (ps2Match) return `PS2-${ps2Match[1]}`;
-      const pspMatch = s.match(/^P\s*[-_]\s*(\d+)$/);
-      if (pspMatch) return `P-${pspMatch[1]}`;
-      const vtMatch = s.match(/^VT\s*[-_\s]*(\d+)$/);
-      if (vtMatch) return `VT${vtMatch[1]}`;
-      const swMatch = s.match(/^S\s*[-_\s]*(\d+)$/);
-      if (swMatch) return `S${swMatch[1]}`;
+
       const ps5Match = s.match(/^P\s*5\s*[-_\s]*(\d+)$/);
       if (ps5Match) return `P5${ps5Match[1]}`;
+
+      const vtMatch = s.match(/^VT\s*[-_\s]*(\d+)$/);
+      if (vtMatch) return `VT${vtMatch[1]}`;
+
+      const swMatch = s.match(/^S\s*[-_\s]*(\d+)$/);
+      if (swMatch) return `S${swMatch[1]}`;
+
+      const pspMatch = s.match(/^P\s*[-_\s]*(\d+)$/);
+      if (pspMatch) return `P${pspMatch[1]}`;
+
       return s.replace(/\s+/g, "");
+    }
+
+    function stripLeadingCodeFromTitle(rawTitle, code = "") {
+      let t = String(rawTitle || "").replace(/_/g, " ").trim();
+      if (!t) return "";
+
+      const prefixPatterns = [
+        /^(?:DG|PS\s*2|P\s*5|VT|S|P)\s*(?:[-–—_]\s*|\s+)?\d+\s*[-–—:|]*\s*/i,
+        /^\d{2,}\s*[-–—:|]*\s*/
+      ];
+
+      for (const pat of prefixPatterns) {
+        t = t.replace(pat, "").trim();
+      }
+
+      if (code) {
+        const escapedCode = String(code).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        t = t.replace(new RegExp(`^${escapedCode}\\s*[-–—:|]*\\s*`, "i"), "").trim();
+      }
+
+      return t;
     }
 
     function parseCodeAndTitleFromFileName(fileName, fallbackIndex = 0, platform = "PS4") {
       const baseName = String(fileName || "").replace(/\.[^/.]+$/, "").trim();
 
       const platformCodePatterns = [
-        /^(DG\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(PS\s*2\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(P\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(VT\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(S\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(P\s*5\s*[-_]\s*\d+)\s+(.+)$/i,
-        /^(\d{2,})\s+(.+)$/
+        /^(DG\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(PS\s*2\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(P\s*5\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(VT\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(S\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(P\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(\d{2,})\s*(.*)$/
       ];
 
       for (const pat of platformCodePatterns) {
         const m = baseName.match(pat);
         if (m) {
-          const code = normalizeCodePattern(m[1], platform);
-          const title = m[2].replace(/_/g, " ").trim() || baseName.replace(/_/g, " ");
+          const codeTokenMatch = baseName.match(/^(DG\s*[-_\s]*\d+|PS\s*2\s*[-_\s]*\d+|P\s*5\s*[-_\s]*\d+|VT\s*[-_\s]*\d+|S\s*[-_\s]*\d+|P\s*[-_\s]*\d+|\d{2,})/i);
+          const rawCode = codeTokenMatch ? codeTokenMatch[1] : m[1];
+          const code = normalizeCodePattern(rawCode, platform);
+          const afterCode = baseName.slice(rawCode.length).trim();
+          const title = stripLeadingCodeFromTitle(afterCode, code);
+
           return {
             code,
             title,
@@ -589,29 +626,7 @@
         }
       }
 
-      const standaloneCodePatterns = [
-        /^(DG\s*[-_]\s*\d+)$/i,
-        /^(PS\s*2\s*[-_]\s*\d+)$/i,
-        /^(P\s*[-_]\s*\d+)$/i,
-        /^(VT\s*[-_]\s*\d+)$/i,
-        /^(S\s*[-_]\s*\d+)$/i,
-        /^(P\s*5\s*[-_]\s*\d+)$/i,
-        /^(\d{2,})$/
-      ];
-
-      for (const pat of standaloneCodePatterns) {
-        const m = baseName.match(pat);
-        if (m) {
-          const code = normalizeCodePattern(m[1], platform);
-          return {
-            code,
-            title: platform === "PS5" ? "" : code,
-            hasExplicitTitle: platform !== "PS5"
-          };
-        }
-      }
-
-      const cleanTitle = baseName.replace(/_/g, " ").trim() || `Game ${fallbackIndex + 1}`;
+      const cleanTitle = stripLeadingCodeFromTitle(baseName, "") || `Game ${fallbackIndex + 1}`;
       return {
         code: String(fallbackIndex + 1).padStart(3, "0"),
         title: cleanTitle,
@@ -622,7 +637,7 @@
     function extractCodeFromText(text, fallbackCode = "", platform = "PS4") {
       const upper = String(text || "").toUpperCase();
       if (platform === "PS5") {
-        const ps5Match = upper.match(/\bP\s*5\s*(\d{3,6})\b/);
+        const ps5Match = upper.match(/\bP\s*5\s*[-_\s]*(\d{3,6})\b/);
         if (ps5Match) {
           return `P5${ps5Match[1]}`;
         }
@@ -631,7 +646,9 @@
     }
 
     function extractTitleFromOcrText(ocrText, fallbackTitle = "", detectedCode = "") {
-      if (fallbackTitle && fallbackTitle.trim()) return fallbackTitle.trim();
+      if (fallbackTitle && fallbackTitle.trim()) {
+        return stripLeadingCodeFromTitle(fallbackTitle.trim(), detectedCode) || fallbackTitle.trim();
+      }
       const lines = String(ocrText || "")
         .split(/\r?\n/)
         .map((l) => l.replace(/\s+/g, " ").trim())
@@ -641,8 +658,7 @@
 
       const goodLines = [];
       for (const line of lines) {
-        const cleaned = line
-          .replace(new RegExp(`\\b${detectedCode || "P5\\d+"}\\b`, "ig"), "")
+        const cleaned = stripLeadingCodeFromTitle(line, detectedCode)
           .replace(/\b\d{1,3}(?:\.\d+)?\s*GB?\b/ig, "")
           .replace(/\b[12]P\b/ig, "")
           .replace(/\b\d+\.\d{2}\b/g, "")
@@ -655,7 +671,7 @@
       }
 
       if (goodLines.length > 0) {
-        return goodLines.slice(0, 3).join(" ").replace(/\s+/g, " ").trim();
+        return stripLeadingCodeFromTitle(goodLines.slice(0, 3).join(" ").replace(/\s+/g, " ").trim(), detectedCode);
       }
 
       return detectedCode || "Untitled Game";
@@ -957,7 +973,7 @@
       if (!usesFullOcr(platform)) {
         return {
           code: normalizeCodePattern(fallbackCode, platform),
-          title: titleText,
+          title: stripLeadingCodeFromTitle(titleText, fallbackCode),
           sizeGb: 0,
           players: "1P",
           genre: platform,
@@ -970,7 +986,7 @@
         if (!worker) {
           return {
             code: normalizeCodePattern(fallbackCode, platform),
-            title: titleText || fallbackCode || "Untitled Game",
+            title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
             ...parseMetadataFromText("", titleText, "")
           };
         }
@@ -986,7 +1002,7 @@
         const parsedBanner = parseMetadataFromText(bannerText, titleText, bannerText);
 
         let fullText = "";
-        let title = titleText && titleText.trim() ? titleText.trim() : "";
+        let title = titleText && titleText.trim() ? stripLeadingCodeFromTitle(titleText.trim(), code) : "";
 
         if (!title || !parsedBanner.sizeGb) {
           const fullPrepared = await prepareFullCoverForOcr(dataUrl);
@@ -1000,10 +1016,11 @@
         }
 
         const finalCode = extractCodeFromText(`${bannerText}\n${fullText}`, code, platform);
-        const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, title, bannerText);
+        const finalTitle = stripLeadingCodeFromTitle(title, finalCode) || finalCode || "Untitled Game";
+        const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, finalTitle, bannerText);
 
         if (!parsed.sizeGb || parsed.sizeGb <= 0) {
-          const bannerSize = extractSizeGbFlexible(`${bannerText} ${title || ""}`.toUpperCase());
+          const bannerSize = extractSizeGbFlexible(`${bannerText} ${finalTitle || ""}`.toUpperCase());
           if (bannerSize > 0) {
             parsed.sizeGb = bannerSize;
           }
@@ -1011,13 +1028,13 @@
 
         return {
           code: finalCode,
-          title: title || finalCode || "Untitled Game",
+          title: finalTitle,
           ...parsed
         };
       } catch {
         return {
           code: normalizeCodePattern(fallbackCode, platform),
-          title: titleText || fallbackCode || "Untitled Game",
+          title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
           ...parseMetadataFromText("", titleText, "")
         };
       }
@@ -1056,6 +1073,9 @@
         btn.addEventListener("click", () => {
           activePlatform = btn.dataset.platform;
           showAllSearchResults = false;
+          if (!shouldShowCategoryBar(activePlatform)) {
+            activeCategory = "all";
+          }
           const backupSel = document.getElementById("backupPlatformSelect");
           if (activePlatform !== "All" && backupSel) {
             backupSel.value = activePlatform;
@@ -1066,6 +1086,13 @@
       });
 
       const catEl = document.getElementById("categoryPills");
+      if (!shouldShowCategoryBar(activePlatform)) {
+        catEl.classList.add("hidden");
+        catEl.innerHTML = "";
+        return;
+      }
+
+      catEl.classList.remove("hidden");
       catEl.innerHTML = CATEGORIES.map((c) => {
         const active = c.id === activeCategory;
         return `<button data-cat="${c.id}" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${
@@ -1084,6 +1111,7 @@
     }
 
     function matchesCategory(g, catId) {
+      if (!shouldShowCategoryBar(activePlatform)) return true;
       if (catId === "all") return true;
       if (g.category === catId) return true;
       if (catId === "two_players") return g.players === "2P";
@@ -1167,16 +1195,17 @@
       const cardsHtml = visibleList
         .map((g, idx) => {
           const coverSrc = g.coverDataUrl || makePlaceholderCover(g);
+          const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
           return `
             <div class="bg-[#18181c] border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-zinc-600 transition" data-detail-index="${idx}">
               <div>
                 <div class="relative aspect-[3/4] bg-zinc-900 overflow-hidden">
-                  <img src="${coverSrc}" alt="${g.title}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  <img src="${coverSrc}" alt="${displayTitle}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
                   <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[11px] font-bold text-white">${g.code}</span>
                   <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#e60000]/90 text-[10px] font-bold text-white">${g.platform}</span>
                 </div>
                 <div class="p-2.5">
-                  <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${g.title}</h3>
+                  <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${displayTitle}</h3>
                   <p class="text-[11px] text-zinc-400 mt-1">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
@@ -1224,11 +1253,12 @@
       if (!g) return;
 
       const isFullPlat = usesFullOcr(g.platform);
+      const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
       document.getElementById("detailCode").textContent = g.code;
       document.getElementById("detailPlatform").textContent = g.platform;
       document.getElementById("detailCounter").textContent = `${index + 1} / ${currentDetailList.length}`;
       document.getElementById("detailImg").src = g.coverDataUrl || makePlaceholderCover(g);
-      document.getElementById("detailTitle").textContent = g.title;
+      document.getElementById("detailTitle").textContent = displayTitle;
       document.getElementById("detailGenre").textContent = isFullPlat ? (g.genre || "-") : (g.platform || "-");
       document.getElementById("detailSize").textContent = isFullPlat ? `${g.sizeGb || 0} GB` : "-";
       document.getElementById("detailPlayers").textContent = isFullPlat ? (g.players || "1P") : "-";
@@ -1296,7 +1326,7 @@
       document.getElementById("editCoverPreview").src = editingCoverDataUrl;
       document.getElementById("editCodeInput").value = target.code || "";
       document.getElementById("editGamePlatformSelect").value = target.platform || "PS4";
-      document.getElementById("editTitleInput").value = target.title || "";
+      document.getElementById("editTitleInput").value = stripLeadingCodeFromTitle(target.title, target.code) || target.title || "";
       document.getElementById("editSizeInput").value = target.sizeGb || 0;
       document.getElementById("editGenreInput").value = target.genre || "Action";
       document.getElementById("editPlayersInput").value = target.players || "1P";
@@ -1341,6 +1371,7 @@
       listEl.innerHTML = items
         .map((g) => {
           const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
+          const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
           const scanButtonHtml = showScanBtn
             ? `<button
                 type="button"
@@ -1353,9 +1384,9 @@
           return `
             <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <img src="${thumbSrc}" alt="${g.title}" class="w-11 h-14 object-cover rounded-lg bg-zinc-800 shrink-0" />
+                <img src="${thumbSrc}" alt="${displayTitle}" class="w-11 h-14 object-cover rounded-lg bg-zinc-800 shrink-0" />
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-white truncate">${g.code} • ${g.title}</p>
+                  <p class="text-xs font-bold text-white truncate">${g.code} • ${displayTitle}</p>
                   <p class="text-[11px] text-zinc-400 truncate">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
@@ -1461,7 +1492,7 @@
           : { code, title: title || code, sizeGb: 0, players: "1P", genre: targetPlatform, category: "all" };
 
         if (parsed.code) code = parsed.code;
-        if (parsed.title) title = parsed.title;
+        if (parsed.title) title = stripLeadingCodeFromTitle(parsed.title, code) || parsed.title;
 
         const existingIndex = games.findIndex(
           (g) => String(g.code) === String(code) && g.platform === targetPlatform
@@ -1540,10 +1571,10 @@
         fill.style.width = `${pct}%`;
         txt.textContent = `Scanning (${i + 1}/${targets.length}): ${g.code} ${g.title}`;
 
-        const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : g.title;
+        const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : stripLeadingCodeFromTitle(g.title, g.code);
         const parsed = await extractCoverInfoFull(g.coverDataUrl, currentTitle, g.platform, g.code);
         if (parsed.code) g.code = parsed.code;
-        if (parsed.title) g.title = parsed.title;
+        if (parsed.title) g.title = stripLeadingCodeFromTitle(parsed.title, g.code) || parsed.title;
         if (parsed.sizeGb > 0) g.sizeGb = parsed.sizeGb;
         g.players = parsed.players;
         g.genre = parsed.genre;
@@ -1866,7 +1897,7 @@
           document.getElementById("editCodeInput").value = parsed.code;
         }
         if (parsed.title) {
-          document.getElementById("editTitleInput").value = parsed.title;
+          document.getElementById("editTitleInput").value = stripLeadingCodeFromTitle(parsed.title, parsed.code || codeVal) || parsed.title;
         }
         if (parsed.sizeGb > 0) {
           document.getElementById("editSizeInput").value = parsed.sizeGb;
@@ -1895,11 +1926,14 @@
       const idx = games.findIndex((g) => String(g.id) === String(editingGameId));
       if (idx === -1) return;
 
+      const codeVal = String(document.getElementById("editCodeInput").value || "").trim();
+      const rawTitle = String(document.getElementById("editTitleInput").value || "").trim();
+
       const updated = {
         ...games[idx],
-        code: String(document.getElementById("editCodeInput").value || "").trim(),
+        code: codeVal,
         platform: document.getElementById("editGamePlatformSelect").value,
-        title: String(document.getElementById("editTitleInput").value || "").trim(),
+        title: stripLeadingCodeFromTitle(rawTitle, codeVal) || rawTitle,
         sizeGb: parseFloat(document.getElementById("editSizeInput").value) || 0,
         genre: String(document.getElementById("editGenreInput").value || "Action").trim(),
         players: document.getElementById("editPlayersInput").value,
@@ -1996,12 +2030,13 @@
       const coverDataUrl = coverFile ? await compressImageFile(coverFile, 360, 0.55) : "";
       const code = normalizeCodePattern(fd.get("code"), fd.get("platform")) || String(fd.get("code")).trim();
       const plat = fd.get("platform");
+      const rawTitle = String(fd.get("title")).trim();
 
       const item = {
         id: `${plat}_${code}_${Date.now()}`,
         code,
         platform: plat,
-        title: String(fd.get("title")).trim(),
+        title: stripLeadingCodeFromTitle(rawTitle, code) || rawTitle,
         sizeGb: parseFloat(fd.get("sizeGb")) || 0,
         genre: String(fd.get("genre")).trim(),
         players: fd.get("players"),
