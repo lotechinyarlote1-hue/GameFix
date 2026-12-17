@@ -238,7 +238,7 @@
         <button id="closeEditAlbumBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
       </div>
 
-      <div class="p-4 space-y-3 border-b border-zinc-800">
+      <div class="p-4 space-y-2.5 border-b border-zinc-800">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2">
             <label for="editPlatformSelect" class="text-xs text-zinc-300 font-semibold">Platform:</label>
@@ -252,11 +252,110 @@
             Delete All in Album
           </button>
         </div>
+        <input
+          id="editAlbumSearchInput"
+          type="text"
+          placeholder="Filter in album by code or title..."
+          class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#e60000]"
+        />
         <p id="editAlbumCount" class="text-xs text-zinc-400"></p>
       </div>
 
       <div id="editAlbumList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
     </div>
+  </div>
+
+  <!-- Single Game Edit Modal (Rotate 90° + Single Scan) -->
+  <div id="editGameModal" class="fixed inset-0 z-50 hidden bg-black/85 p-4 flex items-center justify-center">
+    <form id="editGameForm" class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-md w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+        <h3 class="text-base font-bold text-white">Edit Game & Cover</h3>
+        <button id="closeEditGameBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="flex flex-col items-center gap-2 bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
+        <img
+          id="editCoverPreview"
+          src=""
+          alt="Cover Preview"
+          class="w-36 h-48 object-contain rounded-lg bg-zinc-950 border border-zinc-800"
+        />
+        <div class="flex items-center gap-2 flex-wrap justify-center">
+          <button
+            id="rotateCover90Btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white transition"
+          >
+            ↻ Rotate 90°
+          </button>
+          <button
+            id="scanSingleEditBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
+          >
+            Scan Cover
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Code</label>
+          <input id="editCodeInput" name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Platform</label>
+          <select id="editGamePlatformSelect" name="platform" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white"></select>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-zinc-400 block mb-1">Game Title</label>
+        <input id="editTitleInput" name="title" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Size (GB)</label>
+          <input id="editSizeInput" name="sizeGb" type="number" step="0.1" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Genre</label>
+          <input id="editGenreInput" name="genre" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Players</label>
+          <select id="editPlayersInput" name="players" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="1P">1P</option>
+            <option value="2P">2P</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-zinc-400 block mb-1">Category</label>
+        <select id="editCategoryInput" name="category" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+          <option value="story">Story Mode</option>
+          <option value="two_players">2 Players</option>
+          <option value="shooting">Shooting</option>
+          <option value="racing">Racing</option>
+          <option value="kids_10">Kids 10 & Under</option>
+          <option value="under_18">Age / 18+</option>
+          <option value="popular">Popular Games</option>
+          <option value="rpg">RPG</option>
+          <option value="action">Action</option>
+          <option value="adventure">Adventure</option>
+          <option value="puzzle">Puzzle</option>
+          <option value="sports">Sports</option>
+          <option value="horror">Horror</option>
+          <option value="fighting">Fighting</option>
+        </select>
+      </div>
+
+      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#e60000] hover:bg-red-700 text-white transition">
+        Save Changes
+      </button>
+    </form>
   </div>
 
   <!-- Game Detail Modal -->
@@ -419,6 +518,8 @@
     let activePlatform = "All";
     let activeCategory = "all";
     let searchQuery = "";
+    let editingGameId = null;
+    let editingCoverDataUrl = "";
     let currentDetailList = [];
     let currentDetailIndex = -1;
     let ocrWorker = null;
@@ -431,10 +532,13 @@
     function populatePlatformSelects() {
       const addSelect = document.getElementById("addPlatformSelect");
       const editSelect = document.getElementById("editPlatformSelect");
+      const editGamePlatformSelect = document.getElementById("editGamePlatformSelect");
       const backupSelect = document.getElementById("backupPlatformSelect");
 
-      addSelect.innerHTML = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
-      editSelect.innerHTML = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      const consoleOpts = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      addSelect.innerHTML = consoleOpts;
+      editSelect.innerHTML = consoleOpts;
+      editGamePlatformSelect.innerHTML = consoleOpts;
       backupSelect.innerHTML = [
         ...CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p} Only</option>`),
         `<option value="All">All Platforms (Large)</option>`
@@ -558,6 +662,29 @@
       });
     }
 
+    function rotateDataUrl90(dataUrl) {
+      return new Promise((resolve, reject) => {
+        if (!dataUrl) return reject(new Error("No cover image available."));
+        const img = new Image();
+        img.onerror = () => reject(new Error("Failed to load image for rotation."));
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.height;
+          canvas.height = img.width;
+          const ctx = canvas.getContext("2d");
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate((90 * Math.PI) / 180);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+          try {
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = dataUrl;
+      });
+    }
+
     function prepareFullCoverForOcr(dataUrl) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -579,16 +706,20 @@
       });
     }
 
+    function extractSizeGbFlexible(combinedUpper) {
+      const matches = [...combinedUpper.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*G(?:B)?(?:\b|(?=[^A-Z0-9]))/gi)];
+      for (const m of matches) {
+        const val = parseFloat(m[1]);
+        if (val > 0 && val < 500) return val;
+      }
+      return 0;
+    }
+
     function parseMetadataFromText(ocrText, titleText = "") {
       const combined = `${ocrText || ""} ${titleText || ""}`.replace(/\s+/g, " ").trim();
       const upper = combined.toUpperCase();
 
-      let sizeGb = 0;
-      const sizeMatch = upper.match(/(\d+(?:\.\d+)?)\s*G(?:B)?\b/);
-      if (sizeMatch) {
-        const val = parseFloat(sizeMatch[1]);
-        if (val > 0 && val < 500) sizeGb = val;
-      }
+      const sizeGb = extractSizeGbFlexible(upper);
 
       let players = "1P";
       if (/\b(?:2P|1-2P|2-4P|2\s*PLAYERS?|TWO\s*PLAYERS?|CO-?OP|VERSUS|MULTIPLAYER)\b/.test(upper)) {
@@ -881,13 +1012,40 @@
       }, 240);
     }
 
+    function openEditGameModal(gameId) {
+      const target = games.find((g) => String(g.id) === String(gameId));
+      if (!target) return;
+
+      editingGameId = target.id;
+      editingCoverDataUrl = target.coverDataUrl || makePlaceholderCover(target);
+
+      document.getElementById("editCoverPreview").src = editingCoverDataUrl;
+      document.getElementById("editCodeInput").value = target.code || "";
+      document.getElementById("editGamePlatformSelect").value = target.platform || "PS4";
+      document.getElementById("editTitleInput").value = target.title || "";
+      document.getElementById("editSizeInput").value = target.sizeGb || 0;
+      document.getElementById("editGenreInput").value = target.genre || "Action";
+      document.getElementById("editPlayersInput").value = target.players || "1P";
+      document.getElementById("editCategoryInput").value = target.category || "story";
+
+      document.getElementById("editGameModal").classList.remove("hidden");
+    }
+
     function renderEditAlbumList() {
       const selectedPlat = document.getElementById("editPlatformSelect").value;
+      const filterText = (document.getElementById("editAlbumSearchInput").value || "").trim().toLowerCase();
       const listEl = document.getElementById("editAlbumList");
       const countEl = document.getElementById("editAlbumCount");
 
       const items = games
-        .filter((g) => g.platform === selectedPlat)
+        .filter((g) => {
+          if (g.platform !== selectedPlat) return false;
+          if (!filterText) return true;
+          return (
+            String(g.code || "").toLowerCase().includes(filterText) ||
+            String(g.title || "").toLowerCase().includes(filterText)
+          );
+        })
         .sort((a, b) => {
           const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
           const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
@@ -897,7 +1055,7 @@
           return String(a.code || "").localeCompare(String(b.code || ""));
         });
 
-      countEl.textContent = `${selectedPlat} — Total ${items.length} item(s)`;
+      countEl.textContent = `${selectedPlat} — Showing ${items.length} item(s)`;
 
       if (!items.length) {
         listEl.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">No items in ${selectedPlat}.</div>`;
@@ -908,7 +1066,7 @@
         .map((g) => {
           const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
           return `
-            <div class="flex items-center justify-between gap-3 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
+            <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <img src="${thumbSrc}" alt="${g.title}" class="w-11 h-14 object-cover rounded-lg bg-zinc-800 shrink-0" />
                 <div class="min-w-0">
@@ -916,17 +1074,69 @@
                   <p class="text-[11px] text-zinc-400 truncate">${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}</p>
                 </div>
               </div>
-              <button
-                type="button"
-                data-delete-id="${g.id}"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white shrink-0 transition"
-              >
-                Delete
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-scan-id="${g.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
+                >
+                  Scan
+                </button>
+                <button
+                  type="button"
+                  data-edit-id="${g.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white transition"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  data-delete-id="${g.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           `;
         })
         .join("");
+
+      listEl.querySelectorAll("[data-scan-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.scanId;
+          const target = games.find((item) => String(item.id) === String(id));
+          if (!target || !target.coverDataUrl) {
+            alert("No cover image found to scan.");
+            return;
+          }
+          const prevLabel = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "...";
+          try {
+            const parsed = await extractCoverInfoFull(target.coverDataUrl, target.title || "");
+            if (parsed.sizeGb > 0) target.sizeGb = parsed.sizeGb;
+            target.players = parsed.players || target.players || "1P";
+            target.genre = parsed.genre || target.genre || "Action";
+            target.category = parsed.category || target.category || "story";
+            await putGame(target);
+            renderEditAlbumList();
+            scheduleRenderGames();
+            alert(`#${target.code} (${target.title}) — Size: ${target.sizeGb || 0} GB`);
+          } catch (err) {
+            alert("Scan failed: " + (err && err.message ? err.message : err));
+          } finally {
+            btn.disabled = false;
+            btn.textContent = prevLabel;
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openEditGameModal(btn.dataset.editId);
+        });
+      });
 
       listEl.querySelectorAll("[data-delete-id]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1302,14 +1512,103 @@
       if (activePlatform !== "All") {
         editSelect.value = activePlatform;
       }
+      document.getElementById("editAlbumSearchInput").value = "";
       renderEditAlbumList();
       document.getElementById("editAlbumModal").classList.remove("hidden");
     });
 
     document.getElementById("editPlatformSelect").addEventListener("change", renderEditAlbumList);
+    document.getElementById("editAlbumSearchInput").addEventListener("input", renderEditAlbumList);
 
     document.getElementById("closeEditAlbumBtn").addEventListener("click", () => {
       document.getElementById("editAlbumModal").classList.add("hidden");
+    });
+
+    document.getElementById("closeEditGameBtn").addEventListener("click", () => {
+      editingGameId = null;
+      editingCoverDataUrl = "";
+      document.getElementById("editGameModal").classList.add("hidden");
+    });
+
+    document.getElementById("rotateCover90Btn").addEventListener("click", async () => {
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
+        alert("No photo cover to rotate.");
+        return;
+      }
+      const btn = document.getElementById("rotateCover90Btn");
+      btn.disabled = true;
+      try {
+        editingCoverDataUrl = await rotateDataUrl90(editingCoverDataUrl);
+        document.getElementById("editCoverPreview").src = editingCoverDataUrl;
+      } catch (err) {
+        alert("Rotate failed: " + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("scanSingleEditBtn").addEventListener("click", async () => {
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
+        alert("No photo cover to scan.");
+        return;
+      }
+      const btn = document.getElementById("scanSingleEditBtn");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      try {
+        const titleVal = document.getElementById("editTitleInput").value || "";
+        const parsed = await extractCoverInfoFull(editingCoverDataUrl, titleVal);
+        if (parsed.sizeGb > 0) {
+          document.getElementById("editSizeInput").value = parsed.sizeGb;
+        }
+        if (parsed.genre) {
+          document.getElementById("editGenreInput").value = parsed.genre;
+        }
+        if (parsed.players) {
+          document.getElementById("editPlayersInput").value = parsed.players;
+        }
+        if (parsed.category) {
+          document.getElementById("editCategoryInput").value = parsed.category;
+        }
+        alert(`Scanned — Size: ${parsed.sizeGb || 0} GB • ${parsed.players} • ${parsed.genre}`);
+      } catch (err) {
+        alert("Scan failed: " + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
+
+    document.getElementById("editGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingGameId) return;
+      const idx = games.findIndex((g) => String(g.id) === String(editingGameId));
+      if (idx === -1) return;
+
+      const updated = {
+        ...games[idx],
+        code: String(document.getElementById("editCodeInput").value || "").trim(),
+        platform: document.getElementById("editGamePlatformSelect").value,
+        title: String(document.getElementById("editTitleInput").value || "").trim(),
+        sizeGb: parseFloat(document.getElementById("editSizeInput").value) || 0,
+        genre: String(document.getElementById("editGenreInput").value || "Action").trim(),
+        players: document.getElementById("editPlayersInput").value,
+        category: document.getElementById("editCategoryInput").value,
+        coverDataUrl:
+          editingCoverDataUrl && !editingCoverDataUrl.startsWith("data:image/svg+xml")
+            ? editingCoverDataUrl
+            : games[idx].coverDataUrl || ""
+      };
+
+      games[idx] = updated;
+      await putGame(updated);
+      renderEditAlbumList();
+      scheduleRenderGames();
+      document.getElementById("editGameModal").classList.add("hidden");
+      editingGameId = null;
+      editingCoverDataUrl = "";
+      alert("Changes saved.");
     });
 
     document.getElementById("deleteSelectedAlbumBtn").addEventListener("click", async () => {
