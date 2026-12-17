@@ -80,10 +80,10 @@
       />
     </div>
 
-    <!-- OCR Progress Banner -->
+    <!-- Progress Banner -->
     <div id="scanProgressBar" class="hidden bg-[#18181c] border border-amber-500/40 rounded-xl p-3 space-y-2">
       <div class="flex items-center justify-between text-xs gap-2">
-        <span id="scanProgressText" class="text-amber-300 font-semibold truncate">Scanning full cover text...</span>
+        <span id="scanProgressText" class="text-amber-300 font-semibold truncate">Processing...</span>
         <button id="stopScanBtn" type="button" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] shrink-0">
           Stop
         </button>
@@ -153,7 +153,7 @@
   <div id="settingsBackdrop" class="fixed inset-0 z-50 hidden bg-black/55">
     <aside
       id="settingsDrawer"
-      class="fixed top-0 right-0 h-full w-[34vw] min-w-[155px] max-w-[250px] bg-[#16161b] border-l border-zinc-800 shadow-2xl p-3 flex flex-col justify-between translate-x-full overflow-y-auto"
+      class="fixed top-0 right-0 h-full w-[38vw] min-w-[175px] max-w-[270px] bg-[#16161b] border-l border-zinc-800 shadow-2xl p-3 flex flex-col justify-between translate-x-full overflow-y-auto"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
@@ -175,16 +175,22 @@
             Scan Info
           </button>
 
-          <button
-            id="exportBackupBtn"
-            type="button"
-            class="w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-center transition"
-          >
-            Backup
-          </button>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2 space-y-1.5">
+            <label for="backupPlatformSelect" class="block text-[10px] text-zinc-400 font-semibold">
+              Backup Platform (Recommended for 1,000+ photos)
+            </label>
+            <select id="backupPlatformSelect" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-1.5 text-[11px] text-white"></select>
+            <button
+              id="exportBackupBtn"
+              type="button"
+              class="w-full py-2 px-2.5 rounded-lg text-[11px] font-semibold bg-emerald-700 hover:bg-emerald-600 text-white text-center transition"
+            >
+              Export Selected Backup
+            </button>
+          </div>
 
           <label class="cursor-pointer w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-center transition">
-            <span>Restore</span>
+            <span>Restore (.json)</span>
             <input id="restoreInput" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" />
           </label>
 
@@ -425,8 +431,14 @@
     function populatePlatformSelects() {
       const addSelect = document.getElementById("addPlatformSelect");
       const editSelect = document.getElementById("editPlatformSelect");
+      const backupSelect = document.getElementById("backupPlatformSelect");
+
       addSelect.innerHTML = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
       editSelect.innerHTML = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      backupSelect.innerHTML = [
+        ...CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p} Only</option>`),
+        `<option value="All">All Platforms (Large)</option>`
+      ].join("");
     }
 
     function openDB() {
@@ -450,6 +462,18 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readwrite");
         tx.objectStore(STORE_GAMES).put(game);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function putGamesBatch(list) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        const store = tx.objectStore(STORE_GAMES);
+        for (const item of list) {
+          store.put(item);
+        }
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
@@ -503,7 +527,7 @@
       });
     }
 
-    function compressImageFile(file, maxWidth = 480, quality = 0.65) {
+    function compressImageFile(file, maxWidth = 360, quality = 0.55) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -534,21 +558,12 @@
       });
     }
 
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     function prepareFullCoverForOcr(dataUrl) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onerror = () => resolve(null);
         img.onload = () => {
-          const maxW = 800;
+          const maxW = 700;
           const scale = img.width > maxW ? maxW / img.width : 1;
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
@@ -558,7 +573,7 @@
           const ctx = canvas.getContext("2d");
           ctx.filter = "contrast(135%) grayscale(100%)";
           ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.8));
+          resolve(canvas.toDataURL("image/jpeg", 0.75));
         };
         img.src = dataUrl;
       });
@@ -672,6 +687,10 @@
       platformEl.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
           activePlatform = btn.dataset.platform;
+          const backupSel = document.getElementById("backupPlatformSelect");
+          if (activePlatform !== "All" && backupSel) {
+            backupSel.value = activePlatform;
+          }
           renderTabs();
           scheduleRenderGames();
         });
@@ -930,6 +949,7 @@
       stopScanRequested = false;
       bar.classList.remove("hidden");
 
+      const chunkSize = 25;
       for (let i = 0; i < files.length; i++) {
         if (stopScanRequested) break;
         const file = files[i];
@@ -940,15 +960,16 @@
 
         const pct = Math.round(((i + 1) / files.length) * 100);
         fill.style.width = `${pct}%`;
-        txt.textContent = `Importing & scanning (${i + 1}/${files.length}): #${code}`;
+        txt.textContent = `Importing (${i + 1}/${files.length}): #${code}`;
 
-        const dataUrl = await compressImageFile(file, 480, 0.65);
+        const dataUrl = await compressImageFile(file, 360, 0.55);
         const parsed = await extractCoverInfoFull(dataUrl, title);
 
         const existingIndex = games.findIndex(
           (g) => String(g.code) === String(code) && g.platform === targetPlatform
         );
 
+        let record;
         if (existingIndex >= 0) {
           games[existingIndex].coverDataUrl = dataUrl;
           if (parsed.sizeGb > 0) games[existingIndex].sizeGb = parsed.sizeGb;
@@ -957,9 +978,9 @@
           if (activeCategory === "all") {
             games[existingIndex].category = parsed.category;
           }
-          addedOrUpdated.push(games[existingIndex]);
+          record = games[existingIndex];
         } else {
-          const newGame = {
+          record = {
             id: `${targetPlatform}_${code}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
             code,
             platform: targetPlatform,
@@ -970,24 +991,19 @@
             category: activeCategory === "all" ? parsed.category : activeCategory,
             coverDataUrl: dataUrl
           };
-          games.push(newGame);
-          addedOrUpdated.push(newGame);
+          games.push(record);
+        }
+
+        addedOrUpdated.push(record);
+
+        if (addedOrUpdated.length >= chunkSize || i === files.length - 1) {
+          await putGamesBatch(addedOrUpdated.splice(0, addedOrUpdated.length));
         }
       }
 
-      const tx = db.transaction(STORE_GAMES, "readwrite");
-      const store = tx.objectStore(STORE_GAMES);
-      for (const item of addedOrUpdated) {
-        store.put(item);
-      }
-      await new Promise((resolve, reject) => {
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-
       bar.classList.add("hidden");
       scheduleRenderGames();
-      alert(`Imported & scanned ${addedOrUpdated.length} photo(s) into ${targetPlatform}.`);
+      alert(`Imported ${files.length} photo(s) into ${targetPlatform}.`);
     }
 
     async function scanExistingGamesFull() {
@@ -1016,7 +1032,7 @@
         const g = targets[i];
         const pct = Math.round(((i + 1) / targets.length) * 100);
         fill.style.width = `${pct}%`;
-        txt.textContent = `Full scanning (${i + 1}/${targets.length}): #${g.code} ${g.title}`;
+        txt.textContent = `Scanning (${i + 1}/${targets.length}): #${g.code} ${g.title}`;
 
         const parsed = await extractCoverInfoFull(g.coverDataUrl, g.title);
         if (parsed.sizeGb > 0) g.sizeGb = parsed.sizeGb;
@@ -1029,7 +1045,7 @@
 
       bar.classList.add("hidden");
       scheduleRenderGames();
-      alert(`Full-scanned and categorized ${updatedCount} game(s).`);
+      alert(`Scanned and categorized ${updatedCount} game(s).`);
     }
 
     /* Fast-Scroll Implementation */
@@ -1177,20 +1193,32 @@
       return false;
     }
 
-    async function buildBackupBlob() {
+    async function buildBackupBlobForPlatform(selectedPlatform) {
       const allGames = await getAllGamesFromDB();
+      const targetGames =
+        !selectedPlatform || selectedPlatform === "All"
+          ? allGames
+          : allGames.filter((g) => g.platform === selectedPlatform);
+
       const savedLogo = await getMeta("customLogo");
-      const fileName = `phyo-game-album-backup-${Date.now()}.json`;
-      const payload = JSON.stringify({
-        exportedAt: new Date().toISOString(),
-        logo: savedLogo || "",
-        games: allGames
-      });
-      const blob = new Blob([payload], { type: "application/json" });
+      const platTag = (selectedPlatform || "ALL").toLowerCase();
+      const fileName = `phyo-${platTag}-backup-${Date.now()}.json`;
+
+      // Build JSON in chunks to avoid giant single-string spike
+      const parts = [
+        `{"exportedAt":"${new Date().toISOString()}","platform":"${selectedPlatform || "All"}","logo":${JSON.stringify(savedLogo || "")},"games":[`
+      ];
+      for (let i = 0; i < targetGames.length; i++) {
+        if (i > 0) parts.push(",");
+        parts.push(JSON.stringify(targetGames[i]));
+      }
+      parts.push(`]}`);
+
+      const blob = new Blob(parts, { type: "application/json" });
       return {
         blob,
         fileName,
-        gameCount: allGames.length,
+        gameCount: targetGames.length,
         sizeMb: (blob.size / (1024 * 1024)).toFixed(2)
       };
     }
@@ -1208,9 +1236,7 @@
         games = existing;
       } else {
         games = DEFAULT_GAMES;
-        for (const g of games) {
-          await putGame(g);
-        }
+        await putGamesBatch(games);
       }
 
       renderTabs();
@@ -1281,7 +1307,7 @@
     document.getElementById("logoInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const dataUrl = await compressImageFile(file, 280, 0.72);
+      const dataUrl = await compressImageFile(file, 260, 0.65);
       document.getElementById("brandLogoImg").src = dataUrl;
       await setMeta("customLogo", dataUrl);
     });
@@ -1316,7 +1342,7 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const coverFile = document.getElementById("newGameCoverInput").files[0];
-      const coverDataUrl = coverFile ? await compressImageFile(coverFile, 480, 0.65) : "";
+      const coverDataUrl = coverFile ? await compressImageFile(coverFile, 360, 0.55) : "";
       const code = String(fd.get("code")).trim();
       const plat = fd.get("platform");
 
@@ -1345,10 +1371,11 @@
       isExportingBackup = true;
       const btn = document.getElementById("exportBackupBtn");
       const prevText = btn.textContent;
-      btn.textContent = "Preparing...";
+      btn.textContent = "Building...";
 
       try {
-        const result = await buildBackupBlob();
+        const selectedPlat = document.getElementById("backupPlatformSelect").value || "PS4";
+        const result = await buildBackupBlobForPlatform(selectedPlat);
         lastBackupBlob = result.blob;
         lastBackupFileName = result.fileName;
 
@@ -1370,16 +1397,16 @@
 
     document.getElementById("shareBackupFileBtn").addEventListener("click", async () => {
       if (!lastBackupBlob) return;
-      const shared = await shareBlobFile(lastBackupBlob, lastBackupFileName || "phyo-game-album-backup.json");
+      const shared = await shareBlobFile(lastBackupBlob, lastBackupFileName || "phyo-backup.json");
       if (!shared) {
-        triggerBlobDownload(lastBackupBlob, lastBackupFileName || "phyo-game-album-backup.json");
+        triggerBlobDownload(lastBackupBlob, lastBackupFileName || "phyo-backup.json");
         alert("Backup download triggered.");
       }
     });
 
     document.getElementById("downloadBackupFileBtn").addEventListener("click", () => {
       if (!lastBackupBlob) return;
-      triggerBlobDownload(lastBackupBlob, lastBackupFileName || "phyo-game-album-backup.json");
+      triggerBlobDownload(lastBackupBlob, lastBackupFileName || "phyo-backup.json");
     });
 
     document.getElementById("restoreInput").addEventListener("change", async (e) => {
@@ -1396,21 +1423,15 @@
           await setMeta("customLogo", parsed.logo);
         }
 
-        const tx = db.transaction(STORE_GAMES, "readwrite");
-        const store = tx.objectStore(STORE_GAMES);
-        for (const g of importedGames) {
-          if (g && g.title && g.platform !== "Xbox") {
-            const norm = {
-              ...g,
-              id: g.id || `${g.platform || "PS4"}_${g.code || "0000"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
-            };
-            store.put(norm);
-          }
+        const batchSize = 100;
+        for (let i = 0; i < importedGames.length; i += batchSize) {
+          const slice = importedGames.slice(i, i + batchSize).filter((g) => g && g.title && g.platform !== "Xbox");
+          const normalized = slice.map((g) => ({
+            ...g,
+            id: g.id || `${g.platform || "PS4"}_${g.code || "0000"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+          }));
+          await putGamesBatch(normalized);
         }
-        await new Promise((resolve, reject) => {
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
 
         games = await getAllGamesFromDB();
         closeSettingsDrawer();
