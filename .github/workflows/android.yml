@@ -305,12 +305,23 @@ jobs:
                           }
                           filePathCallback = callback;
 
+                          String mimeType = "*/*";
+                          if (fileChooserParams != null && fileChooserParams.getAcceptTypes() != null
+                                  && fileChooserParams.getAcceptTypes().length > 0) {
+                              String firstType = fileChooserParams.getAcceptTypes()[0];
+                              if (firstType != null && !firstType.trim().isEmpty()) {
+                                  mimeType = firstType.trim();
+                              }
+                          }
+
                           Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                           intent.addCategory(Intent.CATEGORY_OPENABLE);
-                          intent.setType("image/*");
-                          intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                          intent.setType(mimeType);
+                          if ("image/*".equals(mimeType)) {
+                              intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                          }
 
-                          Intent chooser = Intent.createChooser(intent, "Select Photos");
+                          Intent chooser = Intent.createChooser(intent, "Select File");
                           startActivityForResult(chooser, FILE_CHOOSER_REQUEST_CODE);
                           return true;
                       }
