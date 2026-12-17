@@ -75,7 +75,7 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="Search by code (4001), title (God of War), 2P..."
+        placeholder="Search by code (P50020 / 4001), title (God of War), 2P..."
         class="w-full bg-[#18181c] border border-zinc-800 focus:border-[#e60000] rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <button
@@ -417,7 +417,7 @@
 
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. 4011)</label>
+          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. P50020 / 4011)</label>
           <input name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
         </div>
         <div>
@@ -488,6 +488,7 @@
 
     const PLATFORMS = ["All", "PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
     const CONSOLE_PLATFORMS = PLATFORMS.filter((p) => p !== "All");
+    const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4"]);
 
     const CATEGORIES = [
       { id: "all", label: "All Games" },
@@ -539,6 +540,98 @@
     let lastBackupBlob = null;
     let lastBackupFileName = "";
     let isExportingBackup = false;
+
+    function usesFullOcr(platform) {
+      return FULL_OCR_PLATFORMS.has(platform);
+    }
+
+    function parseCodeAndTitleFromFileName(fileName, fallbackIndex = 0, platform = "PS4") {
+      const cleanName = String(fileName || "").replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
+
+      if (platform === "PS5") {
+        const ps5CodeMatch = cleanName.match(/\b(P5\d{3,6})\b/i);
+        const leadingNumMatch = cleanName.match(/^(\d{3,6})\s+(.+)$/);
+        const code = ps5CodeMatch
+          ? ps5CodeMatch[1].toUpperCase()
+          : (leadingNumMatch ? leadingNumMatch[1] : "");
+        let title = leadingNumMatch ? leadingNumMatch[2].trim() : cleanName;
+        if (ps5CodeMatch) {
+          title = title.replace(ps5CodeMatch[0], " ").replace(/\s+/g, " ").trim();
+        }
+        if (/^(P5\d{3,6}|\d+)$/i.test(title)) {
+          title = "";
+        }
+        return {
+          code: code || String(Date.now() + fallbackIndex).slice(-4),
+          title,
+          hasExplicitTitle: Boolean(title)
+        };
+      }
+
+      const match = cleanName.match(/^(\d+)\s+(.+)$/);
+      if (match) {
+        return {
+          code: match[1].trim(),
+          title: match[2].trim() || cleanName,
+          hasExplicitTitle: true
+        };
+      }
+      const leadingDigits = cleanName.match(/^(\d{2,})$/);
+      if (leadingDigits) {
+        return {
+          code: leadingDigits[1],
+          title: cleanName,
+          hasExplicitTitle: true
+        };
+      }
+      return {
+        code: String(Date.now() + fallbackIndex).slice(-4),
+        title: cleanName || `Game ${fallbackIndex + 1}`,
+        hasExplicitTitle: true
+      };
+    }
+
+    function extractCodeFromText(text, fallbackCode = "", platform = "PS4") {
+      const upper = String(text || "").toUpperCase();
+      if (platform === "PS5") {
+        const ps5Match = upper.match(/\bP\s*5\s*(\d{3,6})\b/);
+        if (ps5Match) {
+          return `P5${ps5Match[1]}`;
+        }
+      }
+      return fallbackCode;
+    }
+
+    function extractTitleFromOcrText(ocrText, fallbackTitle = "", detectedCode = "") {
+      if (fallbackTitle && fallbackTitle.trim()) return fallbackTitle.trim();
+      const lines = String(ocrText || "")
+        .split(/\r?\n/)
+        .map((l) => l.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+
+      const noiseRegex = /^(?:PS5|PS4|ACTION|SHOOTER|SHOOTING|RACING|RPG|ADVENTURE|PUZZLE|SPORTS?|HORROR|FIGHTING|STORY MODE|2 PLAYERS?|POPULAR GAMES|MATURE\s*\d*\+?|PEGI\s*\d+|ESRB|[EMRT]\b|JEUNES ADULTES\s*\d*\+?|ASOBO|STUDIO|FOCUS|ENTERTAINMENT|INTERACTIVE|\d+(?:\.\d+)?\s*GB?|\d+P|\d+\.\d{2}|P5\d{3,6}|\d+)$/i;
+
+      const goodLines = [];
+      for (const line of lines) {
+        const cleaned = line
+          .replace(new RegExp(`\\b${detectedCode || "P5\\d+"}\\b`, "ig"), "")
+          .replace(/\b\d{1,3}(?:\.\d+)?\s*GB?\b/ig, "")
+          .replace(/\b[12]P\b/ig, "")
+          .replace(/\b\d+\.\d{2}\b/g, "")
+          .replace(/^[-_=•|]+|[-_=•|]+$/g, "")
+          .trim();
+
+        if (cleaned.length >= 2 && /[A-Z0-9]/i.test(cleaned) && !noiseRegex.test(cleaned)) {
+          goodLines.push(cleaned);
+        }
+      }
+
+      if (goodLines.length > 0) {
+        return goodLines.slice(0, 3).join(" ").replace(/\s+/g, " ").trim();
+      }
+
+      return detectedCode || "Untitled Game";
+    }
 
     function populatePlatformSelects() {
       const addSelect = document.getElementById("addPlatformSelect");
@@ -701,7 +794,7 @@
         const img = new Image();
         img.onerror = () => resolve(null);
         img.onload = () => {
-          const maxW = 700;
+          const maxW = 750;
           const scale = img.width > maxW ? maxW / img.width : 1;
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
@@ -711,7 +804,7 @@
           const ctx = canvas.getContext("2d");
           ctx.filter = "contrast(135%) grayscale(100%)";
           ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.75));
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
         };
         img.src = dataUrl;
       });
@@ -723,16 +816,16 @@
         img.onerror = () => resolve(null);
         img.onload = () => {
           const cropW = img.width;
-          const cropH = Math.max(40, Math.round(img.height * 0.22));
-          const targetW = 900;
+          const cropH = Math.max(48, Math.round(img.height * 0.24));
+          const targetW = 1000;
           const scale = targetW / Math.max(1, cropW);
           const canvas = document.createElement("canvas");
           canvas.width = targetW;
-          canvas.height = Math.max(80, Math.round(cropH * scale));
+          canvas.height = Math.max(90, Math.round(cropH * scale));
           const ctx = canvas.getContext("2d");
-          ctx.filter = "contrast(165%) brightness(110%) grayscale(100%)";
+          ctx.filter = "contrast(170%) brightness(112%) grayscale(100%)";
           ctx.drawImage(img, 0, 0, cropW, cropH, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.82));
+          resolve(canvas.toDataURL("image/jpeg", 0.85));
         };
         img.src = dataUrl;
       });
@@ -763,7 +856,7 @@
         { regex: /\b(?:SHOOTER|SHOOTING|FPS|TPS|SNIPER|CALL OF DUTY|BATTLEFIELD|DOOM|METRO|FAR CRY|WOLFENSTEIN)\b/, label: "Shooter", cat: "shooting" },
         { regex: /\b(?:RACING|RALLY|DRIVING|MOTORSPORT|GRAN TURISMO|NEED FOR SPEED|ASSETTO|DIRT|F1|CREW|BURNOUT|MOTO)\b/, label: "Racing", cat: "racing" },
         { regex: /\b(?:RPG|JRPG|ACTION RPG|WITCHER|PERSONA|FINAL FANTASY|ELDER SCROLLS|FALLOUT|DARK SOULS|BLOODBORNE|MONSTER HUNTER)\b/, label: "RPG", cat: "rpg" },
-        { regex: /\b(?:ADVENTURE|TOMB RAIDER|UNCHARTED|LAST OF US|ASSASSIN|DISHONORED|DEAD RISING|RED DEAD)\b/, label: "Adventure", cat: "adventure" },
+        { regex: /\b(?:ADVENTURE|TOMB RAIDER|UNCHARTED|LAST OF US|ASSASSIN|DISHONORED|DEAD RISING|RED DEAD|PLAGUE TALE)\b/, label: "Adventure", cat: "adventure" },
         { regex: /\b(?:PUZZLE|PORTAL|TETRIS|MAHJONG|BRAIN|LOGIC|RIDDLE)\b/, label: "Puzzle", cat: "puzzle" },
         { regex: /\b(?:SPORTS?|FOOTBALL|SOCCER|FIFA|PES|FC\s*2\d|BASKETBALL|NBA|WWE|UFC|GOLF|TENNIS)\b/, label: "Sports", cat: "sports" },
         { regex: /\b(?:HORROR|SURVIVAL|RESIDENT EVIL|SILENT HILL|ALIEN|OUTLAST|EVIL WITHIN)\b/, label: "Horror", cat: "horror" },
@@ -782,7 +875,7 @@
       }
 
       let category = detectedGenreCat;
-      if (/\b(?:STORY|CAMPAIGN|ADVENTURE|RPG|NARRATIVE|CHRONICLES|EPISODE|TALES|WITCHER|TOMB RAIDER|UNCHARTED|LAST OF US|DISHONORED|DEAD RISING|ASSASSIN)\b/.test(upper)) {
+      if (/\b(?:STORY|CAMPAIGN|ADVENTURE|RPG|NARRATIVE|CHRONICLES|EPISODE|TALES|WITCHER|TOMB RAIDER|UNCHARTED|LAST OF US|DISHONORED|DEAD RISING|ASSASSIN|PLAGUE TALE)\b/.test(upper)) {
         category = "story";
       } else if (players === "2P") {
         category = "two_players";
@@ -808,42 +901,80 @@
       return ocrWorker;
     }
 
-    async function extractCoverInfoFull(dataUrl, titleText) {
+    async function extractCoverInfoFull(dataUrl, titleText, platform = "PS4", fallbackCode = "") {
+      if (!usesFullOcr(platform)) {
+        return {
+          code: fallbackCode,
+          title: titleText,
+          sizeGb: 0,
+          players: "1P",
+          genre: platform,
+          category: "all"
+        };
+      }
+
       try {
         const worker = await getOcrWorker();
-        if (!worker) return parseMetadataFromText("", titleText);
+        if (!worker) {
+          return {
+            code: fallbackCode,
+            title: titleText || fallbackCode || "Untitled Game",
+            ...parseMetadataFromText("", titleText)
+          };
+        }
+
+        const bannerPrepared = await prepareTopBannerForOcr(dataUrl);
+        let bannerText = "";
+        if (bannerPrepared) {
+          const bannerRes = await worker.recognize(bannerPrepared);
+          bannerText = bannerRes && bannerRes.data ? bannerRes.data.text : "";
+        }
+
         const fullPrepared = await prepareFullCoverForOcr(dataUrl);
-        if (!fullPrepared) return parseMetadataFromText("", titleText);
-        const res = await worker.recognize(fullPrepared);
-        const text = res && res.data ? res.data.text : "";
-        const parsed = parseMetadataFromText(text, titleText);
+        let fullText = "";
+        if (fullPrepared) {
+          const fullRes = await worker.recognize(fullPrepared);
+          fullText = fullRes && fullRes.data ? fullRes.data.text : "";
+        }
+
+        const combinedOcr = `${bannerText}\n${fullText}`.trim();
+        const code = extractCodeFromText(combinedOcr, fallbackCode, platform);
+        const title = extractTitleFromOcrText(fullText, titleText, code);
+        const parsed = parseMetadataFromText(combinedOcr, title);
 
         if (!parsed.sizeGb || parsed.sizeGb <= 0) {
-          const bannerPrepared = await prepareTopBannerForOcr(dataUrl);
-          if (bannerPrepared) {
-            const bannerRes = await worker.recognize(bannerPrepared);
-            const bannerText = bannerRes && bannerRes.data ? bannerRes.data.text : "";
-            const bannerSize = extractSizeGbFlexible(`${bannerText} ${titleText || ""}`.toUpperCase());
-            if (bannerSize > 0) {
-              parsed.sizeGb = bannerSize;
-            }
+          const bannerSize = extractSizeGbFlexible(`${bannerText} ${title || ""}`.toUpperCase());
+          if (bannerSize > 0) {
+            parsed.sizeGb = bannerSize;
           }
         }
 
-        return parsed;
+        return {
+          code,
+          title,
+          ...parsed
+        };
       } catch {
-        return parseMetadataFromText("", titleText);
+        return {
+          code: fallbackCode,
+          title: titleText || fallbackCode || "Untitled Game",
+          ...parseMetadataFromText("", titleText)
+        };
       }
     }
 
     function makePlaceholderCover(game) {
       const titleEsc = (game.title || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const isFullPlat = usesFullOcr(game.platform);
+      const metaLine = isFullPlat
+        ? `#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}`
+        : `#${game.code || ""} • ${game.platform || ""}`;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
         <rect width="300" height="420" fill="#18181c"/>
         <rect width="300" height="56" fill="#00439c"/>
         <text x="16" y="24" fill="#ffffff" font-size="14" font-weight="bold">${game.platform || "PS4"}</text>
-        <text x="284" y="24" text-anchor="end" fill="#e4e4e7" font-size="12">${game.genre || "Game"}</text>
-        <text x="16" y="46" fill="#facc15" font-size="13" font-weight="bold">#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}</text>
+        <text x="284" y="24" text-anchor="end" fill="#e4e4e7" font-size="12">${isFullPlat ? (game.genre || "Game") : "Catalog"}</text>
+        <text x="16" y="46" fill="#facc15" font-size="13" font-weight="bold">${metaLine}</text>
         <rect x="18" y="80" width="264" height="280" rx="12" fill="#27272a"/>
         <text x="150" y="215" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">${titleEsc.slice(0, 24)}</text>
         <rect x="18" y="374" width="264" height="30" rx="8" fill="#e60000"/>
@@ -950,6 +1081,13 @@
       });
     }
 
+    function formatCardSubtitle(g) {
+      if (usesFullOcr(g.platform)) {
+        return `${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}`;
+      }
+      return `${g.platform || "Game"} • #${g.code || ""}`;
+    }
+
     function renderGames() {
       const grid = document.getElementById("gameGrid");
       const fullList = getFilteredGames();
@@ -979,7 +1117,7 @@
                 </div>
                 <div class="p-2.5">
                   <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${g.title}</h3>
-                  <p class="text-[11px] text-zinc-400 mt-1">${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}</p>
+                  <p class="text-[11px] text-zinc-400 mt-1">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
             </div>
@@ -1025,15 +1163,16 @@
       const g = currentDetailList[index];
       if (!g) return;
 
+      const isFullPlat = usesFullOcr(g.platform);
       document.getElementById("detailCode").textContent = `#${g.code}`;
       document.getElementById("detailPlatform").textContent = g.platform;
       document.getElementById("detailCounter").textContent = `${index + 1} / ${currentDetailList.length}`;
       document.getElementById("detailImg").src = g.coverDataUrl || makePlaceholderCover(g);
       document.getElementById("detailTitle").textContent = g.title;
-      document.getElementById("detailGenre").textContent = g.genre || "-";
-      document.getElementById("detailSize").textContent = `${g.sizeGb || 0} GB`;
-      document.getElementById("detailPlayers").textContent = g.players || "1P";
-      document.getElementById("detailCategory").textContent = g.category || "-";
+      document.getElementById("detailGenre").textContent = isFullPlat ? (g.genre || "-") : (g.platform || "-");
+      document.getElementById("detailSize").textContent = isFullPlat ? `${g.sizeGb || 0} GB` : "-";
+      document.getElementById("detailPlayers").textContent = isFullPlat ? (g.players || "1P") : "-";
+      document.getElementById("detailCategory").textContent = isFullPlat ? (g.category || "-") : "Code + Title";
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
@@ -1137,26 +1276,31 @@
         return;
       }
 
+      const showScanBtn = usesFullOcr(selectedPlat);
+
       listEl.innerHTML = items
         .map((g) => {
           const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
+          const scanButtonHtml = showScanBtn
+            ? `<button
+                type="button"
+                data-scan-id="${g.id}"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
+              >
+                Scan
+              </button>`
+            : "";
           return `
             <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <img src="${thumbSrc}" alt="${g.title}" class="w-11 h-14 object-cover rounded-lg bg-zinc-800 shrink-0" />
                 <div class="min-w-0">
                   <p class="text-xs font-bold text-white truncate">#${g.code} • ${g.title}</p>
-                  <p class="text-[11px] text-zinc-400 truncate">${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}</p>
+                  <p class="text-[11px] text-zinc-400 truncate">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  data-scan-id="${g.id}"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
-                >
-                  Scan
-                </button>
+                ${scanButtonHtml}
                 <button
                   type="button"
                   data-edit-id="${g.id}"
@@ -1189,7 +1333,9 @@
           btn.disabled = true;
           btn.textContent = "...";
           try {
-            const parsed = await extractCoverInfoFull(target.coverDataUrl, target.title || "");
+            const parsed = await extractCoverInfoFull(target.coverDataUrl, target.title || "", target.platform, target.code || "");
+            if (parsed.code) target.code = parsed.code;
+            if (parsed.title) target.title = parsed.title;
             if (parsed.sizeGb > 0) target.sizeGb = parsed.sizeGb;
             target.players = parsed.players || target.players || "1P";
             target.genre = parsed.genre || target.genre || "Action";
@@ -1226,6 +1372,7 @@
 
     async function handleBulkPhotos(files) {
       const targetPlatform = activePlatform === "All" ? "PS4" : activePlatform;
+      const runFullOcr = usesFullOcr(targetPlatform);
       const addedOrUpdated = [];
       const bar = document.getElementById("scanProgressBar");
       const fill = document.getElementById("scanProgressFill");
@@ -1234,21 +1381,27 @@
       stopScanRequested = false;
       bar.classList.remove("hidden");
 
-      const chunkSize = 25;
+      const chunkSize = runFullOcr ? 25 : 60;
       for (let i = 0; i < files.length; i++) {
         if (stopScanRequested) break;
         const file = files[i];
-        const cleanName = file.name.replace(/\.[^/.]+$/, "");
-        const match = cleanName.match(/^(\d+)\s+(.+)$/);
-        const code = match ? match[1] : String(Date.now() + i).slice(-4);
-        const title = match ? match[2].trim() : cleanName;
+        const fileParsed = parseCodeAndTitleFromFileName(file.name, i, targetPlatform);
+        let code = fileParsed.code;
+        let title = fileParsed.title;
 
         const pct = Math.round(((i + 1) / files.length) * 100);
         fill.style.width = `${pct}%`;
-        txt.textContent = `Importing & scanning (${i + 1}/${files.length}): #${code}`;
+        txt.textContent = runFullOcr
+          ? `Importing & scanning (${i + 1}/${files.length}): ${title || code}`
+          : `Importing ${targetPlatform} (${i + 1}/${files.length}): #${code} ${title}`;
 
         const dataUrl = await compressImageFile(file, 360, 0.55);
-        const parsed = await extractCoverInfoFull(dataUrl, title);
+        const parsed = runFullOcr
+          ? await extractCoverInfoFull(dataUrl, fileParsed.hasExplicitTitle ? title : "", targetPlatform, code)
+          : { code, title: title || code, sizeGb: 0, players: "1P", genre: targetPlatform, category: "all" };
+
+        if (parsed.code) code = parsed.code;
+        if (parsed.title) title = parsed.title;
 
         const existingIndex = games.findIndex(
           (g) => String(g.code) === String(code) && g.platform === targetPlatform
@@ -1257,11 +1410,15 @@
         let record;
         if (existingIndex >= 0) {
           games[existingIndex].coverDataUrl = dataUrl;
-          if (parsed.sizeGb > 0) games[existingIndex].sizeGb = parsed.sizeGb;
-          games[existingIndex].players = parsed.players;
-          games[existingIndex].genre = parsed.genre;
-          if (activeCategory === "all") {
-            games[existingIndex].category = parsed.category;
+          games[existingIndex].code = code;
+          games[existingIndex].title = title;
+          if (runFullOcr) {
+            if (parsed.sizeGb > 0) games[existingIndex].sizeGb = parsed.sizeGb;
+            games[existingIndex].players = parsed.players;
+            games[existingIndex].genre = parsed.genre;
+            if (activeCategory === "all") {
+              games[existingIndex].category = parsed.category;
+            }
           }
           record = games[existingIndex];
         } else {
@@ -1270,10 +1427,10 @@
             code,
             platform: targetPlatform,
             title,
-            sizeGb: parsed.sizeGb,
-            genre: parsed.genre,
-            players: parsed.players,
-            category: activeCategory === "all" ? parsed.category : activeCategory,
+            sizeGb: runFullOcr ? parsed.sizeGb : 0,
+            genre: runFullOcr ? parsed.genre : targetPlatform,
+            players: runFullOcr ? parsed.players : "1P",
+            category: runFullOcr ? (activeCategory === "all" ? parsed.category : activeCategory) : "all",
             coverDataUrl: dataUrl
           };
           games.push(record);
@@ -1288,19 +1445,23 @@
 
       bar.classList.add("hidden");
       scheduleRenderGames();
-      alert(`Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`);
+      alert(
+        runFullOcr
+          ? `Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`
+          : `Imported ${files.length} photo(s) into ${targetPlatform} (Code + Title).`
+      );
     }
 
     async function scanExistingGamesFull() {
       const targets = games.filter(
         (g) =>
           g.coverDataUrl &&
-          g.platform !== "Xbox" &&
+          usesFullOcr(g.platform) &&
           (activePlatform === "All" || g.platform === activePlatform)
       );
 
       if (!targets.length) {
-        alert("No games with cover images found to scan.");
+        alert("Scan Info runs for PS5 and PS4 covers. Select PS5 or PS4 to scan.");
         return;
       }
 
@@ -1319,7 +1480,10 @@
         fill.style.width = `${pct}%`;
         txt.textContent = `Scanning (${i + 1}/${targets.length}): #${g.code} ${g.title}`;
 
-        const parsed = await extractCoverInfoFull(g.coverDataUrl, g.title);
+        const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : g.title;
+        const parsed = await extractCoverInfoFull(g.coverDataUrl, currentTitle, g.platform, g.code);
+        if (parsed.code) g.code = parsed.code;
+        if (parsed.title) g.title = parsed.title;
         if (parsed.sizeGb > 0) g.sizeGb = parsed.sizeGb;
         g.players = parsed.players;
         g.genre = parsed.genre;
@@ -1635,7 +1799,15 @@
       btn.textContent = "Scanning...";
       try {
         const titleVal = document.getElementById("editTitleInput").value || "";
-        const parsed = await extractCoverInfoFull(editingCoverDataUrl, titleVal);
+        const platVal = document.getElementById("editGamePlatformSelect").value || "PS4";
+        const codeVal = document.getElementById("editCodeInput").value || "";
+        const parsed = await extractCoverInfoFull(editingCoverDataUrl, titleVal, platVal, codeVal);
+        if (parsed.code) {
+          document.getElementById("editCodeInput").value = parsed.code;
+        }
+        if (parsed.title) {
+          document.getElementById("editTitleInput").value = parsed.title;
+        }
         if (parsed.sizeGb > 0) {
           document.getElementById("editSizeInput").value = parsed.sizeGb;
         }
@@ -1648,7 +1820,7 @@
         if (parsed.category) {
           document.getElementById("editCategoryInput").value = parsed.category;
         }
-        alert(`Scanned — Size: ${parsed.sizeGb || 0} GB • ${parsed.players} • ${parsed.genre}`);
+        alert(`Scanned — #${parsed.code || codeVal} • Size: ${parsed.sizeGb || 0} GB • ${parsed.players} • ${parsed.genre}`);
       } catch (err) {
         alert("Scan failed: " + (err && err.message ? err.message : err));
       } finally {
