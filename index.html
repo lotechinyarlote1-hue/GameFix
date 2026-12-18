@@ -196,7 +196,7 @@
       gap: 10px;
     }
 
-    /* Search Bar (Scrolls up and disappears when browsing games) */
+    /* Search Bar */
     .search-row {
       position: relative;
       z-index: 10;
@@ -330,6 +330,7 @@
       gap: 14px;
       padding-top: 4px;
       padding-bottom: 24px;
+      contain: layout style;
     }
 
     @media (min-width: 640px) {
@@ -359,11 +360,8 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
-
-    .game-card:hover {
-      border-color: #52525b;
+      content-visibility: auto;
+      contain-intrinsic-size: 0 290px;
     }
 
     .cover-wrap {
@@ -1003,7 +1001,7 @@
   <!-- Main Content -->
   <main class="main-wrap">
 
-    <!-- Search Bar (Scrolls up and disappears when browsing games) -->
+    <!-- Search Bar -->
     <div class="search-row">
       <input
         id="searchInput"
@@ -1386,14 +1384,17 @@
       { id: "4010", code: "4010", platform: "PS4", title: "Rise of the Tomb Raider 20 Year Celebration", sizeGb: 16, genre: "Action", players: "1P", category: "story", coverDataUrl: "" }
     ];
 
+    const PAGE_SIZE = 60;
     const SEARCH_RENDER_LIMIT = 120;
 
     let db = null;
     let games = [];
+    let gamesByPlatform = new Map();
     let activePlatform = "PS4";
     let activeCategory = "all";
     let searchQuery = "";
     let showAllSearchResults = false;
+    let renderLimit = PAGE_SIZE;
     let searchDebounceTimer = null;
     let editingGameId = null;
     let editingCoverDataUrl = "";
@@ -1401,7 +1402,8 @@
     let currentDetailIndex = -1;
     let ocrWorker = null;
     let stopScanRequested = false;
-    let renderRaf = null;
+    let renderTimer = null;
+    let renderToken = 0;
     let lastBackupBlob = null;
     let lastBackupFileName = "";
     let isExportingBackup = false;
@@ -1410,7 +1412,10 @@
       const shell = document.getElementById("topShell");
       if (!shell) return;
       const h = Math.round(shell.getBoundingClientRect().height);
-      document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
+      const prev = document.documentElement.style.getPropertyValue("--top-shell-h");
+      if (prev !== `${h}px`) {
+        document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
+      }
     }
 
     function usesFullOcr(platform) {
@@ -1648,6 +1653,32 @@
         req.onsuccess = () => resolve(req.result ? req.result.value : null);
         req.onerror = () => resolve(null);
       });
+    }
+
+    function compareGamesByCode(a, b) {
+      const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
+      const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
+      if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+        return numA - numB;
+      }
+      return String(a.code || "").localeCompare(String(b.code || ""), undefined, { numeric: true });
+    }
+
+    function rebuildPlatformIndex() {
+      const map = new Map();
+      for (const p of PLATFORMS) {
+        map.set(p, []);
+      }
+      for (const g of games) {
+        if (!g || g.platform === "Xbox") continue;
+        const p = g.platform || "PS4";
+        if (!map.has(p)) map.set(p, []);
+        map.get(p).push(g);
+      }
+      for (const arr of map.values()) {
+        arr.sort(compareGamesByCode);
+      }
+      gamesByPlatform = map;
     }
 
     function compressImageFile(file, maxWidth = 360, quality = 0.55) {
@@ -1946,8 +1977,11 @@
 
       platformEl.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activePlatform = btn.dataset.platform;
+          const nextPlat = btn.dataset.platform;
+          if (nextPlat === activePlatform && !searchQuery.trim() && activeCategory === "all") return;
+          activePlatform = nextPlat;
           showAllSearchResults = false;
+          renderLimit = PAGE_SIZE;
           if (!shouldShowCategoryBar(activePlatform)) {
             activeCategory = "all";
           }
@@ -1955,19 +1989,30 @@
           if (backupSel) {
             backupSel.value = activePlatform;
           }
-          renderTabs();
-          scheduleRenderGames();
+          // Update pill active state immediately so tap feels instant
+          platformEl.querySelectorAll("button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.platform === activePlatform);
+          });
+          syncCategoryBar();
+          scheduleRenderGames(true);
         });
       });
 
+      syncCategoryBar();
+    }
+
+    function syncCategoryBar() {
       const catEl = document.getElementById("categoryPills");
       if (!shouldShowCategoryBar(activePlatform)) {
-        catEl.classList.add("hidden");
-        catEl.innerHTML = "";
-        syncTopShellHeight();
+        if (!catEl.classList.contains("hidden")) {
+          catEl.classList.add("hidden");
+          catEl.innerHTML = "";
+          syncTopShellHeight();
+        }
         return;
       }
 
+      const wasHidden = catEl.classList.contains("hidden");
       catEl.classList.remove("hidden");
       catEl.innerHTML = CATEGORIES.map((c) => {
         const active = c.id === activeCategory;
@@ -1978,12 +2023,15 @@
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
           showAllSearchResults = false;
-          renderTabs();
-          scheduleRenderGames();
+          renderLimit = PAGE_SIZE;
+          catEl.querySelectorAll("button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.cat === activeCategory);
+          });
+          scheduleRenderGames(false);
         });
       });
 
-      syncTopShellHeight();
+      if (wasHidden) syncTopShellHeight();
     }
 
     function matchesCategory(g, catId) {
@@ -2005,28 +2053,21 @@
     }
 
     function getFilteredGames() {
+      const platformList = gamesByPlatform.get(activePlatform) || [];
       const q = searchQuery.trim().toLowerCase();
-      return games
-        .filter((g) => {
-          if (g.platform === "Xbox") return false;
-          const matchPlatform = g.platform === activePlatform;
-          const matchCategory = matchesCategory(g, activeCategory);
-          const matchSearch =
-            !q ||
-            String(g.code || "").toLowerCase().includes(q) ||
-            String(g.title || "").toLowerCase().includes(q) ||
-            String(g.genre || "").toLowerCase().includes(q) ||
-            String(g.players || "").toLowerCase().includes(q);
-          return matchPlatform && matchCategory && matchSearch;
-        })
-        .sort((a, b) => {
-          const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
-          const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
-          if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-            return numA - numB;
-          }
-          return String(a.code || "").localeCompare(String(b.code || ""), undefined, { numeric: true });
-        });
+      const needCat = shouldShowCategoryBar(activePlatform) && activeCategory !== "all";
+      if (!needCat && !q) return platformList;
+
+      return platformList.filter((g) => {
+        if (needCat && !matchesCategory(g, activeCategory)) return false;
+        if (!q) return true;
+        return (
+          String(g.code || "").toLowerCase().includes(q) ||
+          String(g.title || "").toLowerCase().includes(q) ||
+          String(g.genre || "").toLowerCase().includes(q) ||
+          String(g.players || "").toLowerCase().includes(q)
+        );
+      });
     }
 
     function updateFooter(shownCount, totalCount) {
@@ -2038,11 +2079,20 @@
       }
     }
 
-    function scheduleRenderGames() {
-      if (renderRaf) cancelAnimationFrame(renderRaf);
-      renderRaf = requestAnimationFrame(() => {
-        renderGames();
-      });
+    function scheduleRenderGames(resetScroll = false) {
+      if (renderTimer) clearTimeout(renderTimer);
+      const token = ++renderToken;
+      if (resetScroll && window.scrollY > 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+      // Yield 0ms so the browser paints the active tab pill before heavy DOM work
+      renderTimer = setTimeout(() => {
+        if (token !== renderToken) return;
+        requestAnimationFrame(() => {
+          if (token !== renderToken) return;
+          renderGames();
+        });
+      }, 0);
     }
 
     function formatCardSubtitle(g) {
@@ -2052,12 +2102,19 @@
       return `${g.platform || "Game"} • ${g.code || ""}`;
     }
 
+    function escapeAttr(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;");
+    }
+
     function renderGames() {
       const grid = document.getElementById("gameGrid");
       const fullList = getFilteredGames();
       const hasSearch = Boolean(searchQuery.trim());
-      const shouldCap = hasSearch && !showAllSearchResults && fullList.length > SEARCH_RENDER_LIMIT;
-      const visibleList = shouldCap ? fullList.slice(0, SEARCH_RENDER_LIMIT) : fullList;
+      const cap = hasSearch ? (showAllSearchResults ? fullList.length : SEARCH_RENDER_LIMIT) : renderLimit;
+      const visibleList = fullList.length > cap ? fullList.slice(0, cap) : fullList;
 
       currentDetailList = visibleList;
       updateFooter(visibleList.length, fullList.length);
@@ -2076,13 +2133,13 @@
             <div class="game-card" data-detail-index="${idx}">
               <div>
                 <div class="cover-wrap">
-                  <img src="${coverSrc}" alt="${displayTitle}" class="cover-img" loading="lazy" decoding="async" />
-                  <span class="badge-code">${g.code}</span>
-                  <span class="badge-platform">${g.platform}</span>
+                  <img src="${coverSrc}" alt="${escapeAttr(displayTitle)}" class="cover-img" loading="lazy" decoding="async" />
+                  <span class="badge-code">${escapeAttr(g.code)}</span>
+                  <span class="badge-platform">${escapeAttr(g.platform)}</span>
                 </div>
                 <div class="card-body">
-                  <h3 class="card-title">${displayTitle}</h3>
-                  <p class="card-sub">${formatCardSubtitle(g)}</p>
+                  <h3 class="card-title">${escapeAttr(displayTitle)}</h3>
+                  <p class="card-sub">${escapeAttr(formatCardSubtitle(g))}</p>
                 </div>
               </div>
             </div>
@@ -2090,35 +2147,65 @@
         })
         .join("");
 
-      const showAllBanner = shouldCap
-        ? `<div class="show-all-bar">
+      let barHtml = "";
+      if (hasSearch && !showAllSearchResults && fullList.length > SEARCH_RENDER_LIMIT) {
+        barHtml = `<div class="show-all-bar">
              <span>Showing first ${SEARCH_RENDER_LIMIT} of ${fullList.length} matches for smooth typing.</span>
              <button id="showAllSearchBtn" type="button" class="btn-primary">
                Show All (${fullList.length})
              </button>
-           </div>`
-        : "";
+           </div>`;
+      } else if (!hasSearch && fullList.length > visibleList.length) {
+        const remaining = fullList.length - visibleList.length;
+        barHtml = `<div class="show-all-bar">
+             <span>Showing ${visibleList.length} of ${fullList.length} games for fast switching.</span>
+             <div style="display:flex;gap:8px;flex-shrink:0;">
+               <button id="loadMoreBtn" type="button" class="btn-secondary">
+                 +${Math.min(PAGE_SIZE, remaining)} More
+               </button>
+               <button id="showAllPlatformBtn" type="button" class="btn-primary">
+                 Show All
+               </button>
+             </div>
+           </div>`;
+      }
 
-      grid.innerHTML = cardsHtml + showAllBanner;
-
-      grid.querySelectorAll("[data-detail-index]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const index = parseInt(el.dataset.detailIndex, 10);
-          openDetailByIndex(index);
-        });
-      });
+      grid.innerHTML = cardsHtml + barHtml;
 
       const showAllBtn = document.getElementById("showAllSearchBtn");
       if (showAllBtn) {
         showAllBtn.addEventListener("click", () => {
           showAllSearchResults = true;
-          scheduleRenderGames();
+          scheduleRenderGames(false);
         });
       }
 
-      syncTopShellHeight();
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener("click", () => {
+          renderLimit += PAGE_SIZE;
+          scheduleRenderGames(false);
+        });
+      }
+
+      const showAllPlatBtn = document.getElementById("showAllPlatformBtn");
+      if (showAllPlatBtn) {
+        showAllPlatBtn.addEventListener("click", () => {
+          renderLimit = fullList.length;
+          scheduleRenderGames(false);
+        });
+      }
+
       updateFastScrollThumb();
     }
+
+    // Delegated click handler for game cards (faster & avoids re-attaching listeners)
+    document.getElementById("gameGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-detail-index]");
+      if (!card) return;
+      const index = parseInt(card.dataset.detailIndex, 10);
+      if (!Number.isNaN(index)) openDetailByIndex(index);
+    });
 
     function openDetailByIndex(index) {
       if (!currentDetailList.length) return;
@@ -2218,22 +2305,13 @@
       const listEl = document.getElementById("editAlbumList");
       const countEl = document.getElementById("editAlbumCount");
 
-      const items = games
+      const items = (gamesByPlatform.get(selectedPlat) || [])
         .filter((g) => {
-          if (g.platform !== selectedPlat) return false;
           if (!filterText) return true;
           return (
             String(g.code || "").toLowerCase().includes(filterText) ||
             String(g.title || "").toLowerCase().includes(filterText)
           );
-        })
-        .sort((a, b) => {
-          const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
-          const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
-          if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-            return numA - numB;
-          }
-          return String(a.code || "").localeCompare(String(b.code || ""), undefined, { numeric: true });
         });
 
       countEl.textContent = `${selectedPlat} — Showing ${items.length} item(s)`;
@@ -2255,10 +2333,10 @@
           return `
             <div class="album-item-row">
               <div class="album-item-left">
-                <img src="${thumbSrc}" alt="${displayTitle}" class="album-thumb" />
+                <img src="${thumbSrc}" alt="${escapeAttr(displayTitle)}" class="album-thumb" loading="lazy" />
                 <div style="min-width: 0;">
-                  <p class="album-item-title">${g.code} • ${displayTitle}</p>
-                  <p class="album-item-sub">${formatCardSubtitle(g)}</p>
+                  <p class="album-item-title">${escapeAttr(g.code)} • ${escapeAttr(displayTitle)}</p>
+                  <p class="album-item-sub">${escapeAttr(formatCardSubtitle(g))}</p>
                 </div>
               </div>
               <div class="album-item-actions">
@@ -2291,8 +2369,9 @@
             target.genre = parsed.genre || target.genre || "Action";
             target.category = parsed.category || target.category || "story";
             await putGame(target);
+            rebuildPlatformIndex();
             renderEditAlbumList();
-            scheduleRenderGames();
+            scheduleRenderGames(false);
             alert(`${target.code} (${target.title}) — Size: ${target.sizeGb || 0} GB • ${target.genre}`);
           } catch (err) {
             alert("Scan failed: " + (err && err.message ? err.message : err));
@@ -2314,8 +2393,9 @@
           const id = btn.dataset.deleteId;
           await deleteGameFromDB(id);
           games = games.filter((item) => item.id !== id);
+          rebuildPlatformIndex();
           renderEditAlbumList();
-          scheduleRenderGames();
+          scheduleRenderGames(false);
         });
       });
     }
@@ -2394,7 +2474,8 @@
       }
 
       bar.classList.add("hidden");
-      scheduleRenderGames();
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
       alert(
         runFullOcr
           ? `Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`
@@ -2440,7 +2521,8 @@
       }
 
       bar.classList.add("hidden");
-      scheduleRenderGames();
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
       alert(`Scanned and categorized ${updatedCount} game(s).`);
     }
 
@@ -2487,13 +2569,18 @@
       const pct = relativeY / trackHeight;
       thumb.style.transform = `translate(-50%, ${relativeY}px)`;
 
+      const list = getFilteredGames();
+      if (list.length > renderLimit && !searchQuery.trim()) {
+        renderLimit = Math.min(list.length, Math.max(renderLimit, Math.ceil(pct * list.length) + PAGE_SIZE));
+        renderGames();
+      }
+
       const { maxScroll } = getScrollMetrics();
       const targetY = pct * maxScroll;
       window.scrollTo({ top: targetY, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = targetY;
       document.body.scrollTop = targetY;
 
-      const list = getFilteredGames();
       if (list.length > 0) {
         const index = Math.min(list.length - 1, Math.floor(pct * list.length));
         const currentItem = list[index];
@@ -2554,7 +2641,7 @@
 
     window.addEventListener("scroll", () => {
       if (!isDragging) updateFastScrollThumb();
-    });
+    }, { passive: true });
 
     window.addEventListener("resize", () => {
       syncTopShellHeight();
@@ -2665,8 +2752,9 @@
         await putGamesBatch(games);
       }
 
+      rebuildPlatformIndex();
       renderTabs();
-      scheduleRenderGames();
+      renderGames();
     }
 
     // Event Listeners
@@ -2685,10 +2773,11 @@
       activeCategory = "all";
       searchQuery = "";
       showAllSearchResults = false;
+      renderLimit = PAGE_SIZE;
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
       renderTabs();
-      scheduleRenderGames();
+      scheduleRenderGames(true);
     });
 
     document.getElementById("openAddFromSettingsBtn").addEventListener("click", () => {
@@ -2802,8 +2891,9 @@
 
       games[idx] = updated;
       await putGame(updated);
+      rebuildPlatformIndex();
       renderEditAlbumList();
-      scheduleRenderGames();
+      scheduleRenderGames(false);
       document.getElementById("editGameModal").classList.add("hidden");
       editingGameId = null;
       editingCoverDataUrl = "";
@@ -2817,8 +2907,9 @@
       const ids = toDelete.map((g) => g.id);
       await deleteGamesBatchFromDB(ids);
       games = games.filter((g) => g.platform !== selectedPlat);
+      rebuildPlatformIndex();
       renderEditAlbumList();
-      scheduleRenderGames();
+      scheduleRenderGames(false);
       alert(`Deleted ${ids.length} item(s) from ${selectedPlat}.`);
     });
 
@@ -2828,20 +2919,22 @@
     searchInputEl.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       showAllSearchResults = false;
+      renderLimit = PAGE_SIZE;
       clearSearchBtnEl.classList.toggle("hidden", !searchQuery.trim());
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(() => {
-        scheduleRenderGames();
+        scheduleRenderGames(false);
       }, 110);
     });
 
     clearSearchBtnEl.addEventListener("click", () => {
       searchQuery = "";
       showAllSearchResults = false;
+      renderLimit = PAGE_SIZE;
       searchInputEl.value = "";
       clearSearchBtnEl.classList.add("hidden");
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
-      scheduleRenderGames();
+      scheduleRenderGames(false);
       searchInputEl.focus();
     });
 
@@ -2902,7 +2995,8 @@
 
       games.push(item);
       await putGame(item);
-      scheduleRenderGames();
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
       e.target.reset();
       document.getElementById("addModal").classList.add("hidden");
       alert("New game added.");
@@ -2984,8 +3078,9 @@
       }
 
       games = await getAllGamesFromDB();
+      rebuildPlatformIndex();
       closeSettingsDrawer();
-      scheduleRenderGames();
+      scheduleRenderGames(false);
 
       if (failedFiles > 0) {
         alert(`Restored ${totalRestored} game(s) from ${files.length - failedFiles} file(s). ${failedFiles} invalid file(s) skipped.`);
