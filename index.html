@@ -330,7 +330,6 @@
       gap: 14px;
       padding-top: 4px;
       padding-bottom: 24px;
-      contain: layout style;
     }
 
     @media (min-width: 640px) {
@@ -360,8 +359,6 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      content-visibility: auto;
-      contain-intrinsic-size: 0 290px;
     }
 
     .cover-wrap {
@@ -1395,6 +1392,7 @@
     let searchQuery = "";
     let showAllSearchResults = false;
     let renderLimit = PAGE_SIZE;
+    let pendingDragPct = null;
     let searchDebounceTimer = null;
     let editingGameId = null;
     let editingCoverDataUrl = "";
@@ -1982,6 +1980,7 @@
           activePlatform = nextPlat;
           showAllSearchResults = false;
           renderLimit = PAGE_SIZE;
+          pendingDragPct = null;
           if (!shouldShowCategoryBar(activePlatform)) {
             activeCategory = "all";
           }
@@ -1989,7 +1988,6 @@
           if (backupSel) {
             backupSel.value = activePlatform;
           }
-          // Update pill active state immediately so tap feels instant
           platformEl.querySelectorAll("button").forEach((b) => {
             b.classList.toggle("active", b.dataset.platform === activePlatform);
           });
@@ -2024,6 +2022,7 @@
           activeCategory = btn.dataset.cat;
           showAllSearchResults = false;
           renderLimit = PAGE_SIZE;
+          pendingDragPct = null;
           catEl.querySelectorAll("button").forEach((b) => {
             b.classList.toggle("active", b.dataset.cat === activeCategory);
           });
@@ -2085,7 +2084,6 @@
       if (resetScroll && window.scrollY > 0) {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       }
-      // Yield 0ms so the browser paints the active tab pill before heavy DOM work
       renderTimer = setTimeout(() => {
         if (token !== renderToken) return;
         requestAnimationFrame(() => {
@@ -2199,7 +2197,6 @@
       updateFastScrollThumb();
     }
 
-    // Delegated click handler for game cards (faster & avoids re-attaching listeners)
     document.getElementById("gameGrid").addEventListener("click", (e) => {
       const card = e.target.closest("[data-detail-index]");
       if (!card) return;
@@ -2526,7 +2523,7 @@
       alert(`Scanned and categorized ${updatedCount} game(s).`);
     }
 
-    /* Fast-Scroll Implementation */
+    /* Fast-Scroll Implementation (Zero DOM rebuild during drag) */
     const track = document.getElementById("fastScrollTrack");
     const thumb = document.getElementById("fastScrollThumb");
     const indicator = document.getElementById("scrollIndicator");
@@ -2567,13 +2564,8 @@
       relativeY = Math.min(trackHeight, Math.max(0, relativeY));
 
       const pct = relativeY / trackHeight;
+      pendingDragPct = pct;
       thumb.style.transform = `translate(-50%, ${relativeY}px)`;
-
-      const list = getFilteredGames();
-      if (list.length > renderLimit && !searchQuery.trim()) {
-        renderLimit = Math.min(list.length, Math.max(renderLimit, Math.ceil(pct * list.length) + PAGE_SIZE));
-        renderGames();
-      }
 
       const { maxScroll } = getScrollMetrics();
       const targetY = pct * maxScroll;
@@ -2581,6 +2573,7 @@
       document.documentElement.scrollTop = targetY;
       document.body.scrollTop = targetY;
 
+      const list = currentDetailList.length ? currentDetailList : getFilteredGames();
       if (list.length > 0) {
         const index = Math.min(list.length - 1, Math.floor(pct * list.length));
         const currentItem = list[index];
@@ -2603,6 +2596,20 @@
         rafId = null;
       }
       indicator.classList.add("hidden");
+
+      const pct = pendingDragPct;
+      pendingDragPct = null;
+      const list = getFilteredGames();
+      if (pct !== null && !searchQuery.trim() && list.length > renderLimit) {
+        const needed = Math.min(list.length, Math.max(renderLimit, Math.ceil(pct * list.length) + PAGE_SIZE));
+        if (needed > renderLimit) {
+          renderLimit = needed;
+          renderGames();
+          const { maxScroll } = getScrollMetrics();
+          const targetY = pct * maxScroll;
+          window.scrollTo({ top: targetY, left: 0, behavior: "auto" });
+        }
+      }
       updateFastScrollThumb();
     }
 
@@ -2774,6 +2781,7 @@
       searchQuery = "";
       showAllSearchResults = false;
       renderLimit = PAGE_SIZE;
+      pendingDragPct = null;
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
       renderTabs();
@@ -2920,6 +2928,7 @@
       searchQuery = e.target.value;
       showAllSearchResults = false;
       renderLimit = PAGE_SIZE;
+      pendingDragPct = null;
       clearSearchBtnEl.classList.toggle("hidden", !searchQuery.trim());
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(() => {
@@ -2931,6 +2940,7 @@
       searchQuery = "";
       showAllSearchResults = false;
       renderLimit = PAGE_SIZE;
+      pendingDragPct = null;
       searchInputEl.value = "";
       clearSearchBtnEl.classList.add("hidden");
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
