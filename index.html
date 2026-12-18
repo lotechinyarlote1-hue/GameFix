@@ -26,6 +26,7 @@
       --phyo-text: #f4f4f5;
       --phyo-muted: #a1a1aa;
       --phyo-dim: #71717a;
+      --header-h: 69px;
     }
 
     * {
@@ -60,11 +61,12 @@
       scrollbar-width: none;
     }
 
-    /* Header (Scrolls away normally when browsing down) */
+    /* Sticky Top Header */
     .app-header {
-      position: relative;
-      z-index: 25;
-      background: var(--phyo-header);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 18, 22, 0.98);
       border-bottom: 1px solid var(--phyo-border);
       padding: 12px 16px;
     }
@@ -157,6 +159,29 @@
       background: #3f3f46;
     }
 
+    /* Sticky Platform + Category Filter Bars directly under Header */
+    .filter-sticky {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 25;
+      background: rgba(15, 15, 17, 0.98);
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(39, 39, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-inner {
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 16px;
+    }
+
     /* Main Container */
     .main-wrap {
       max-width: 1152px;
@@ -167,8 +192,10 @@
       gap: 10px;
     }
 
-    /* Search Bar at Top */
+    /* Search Bar (Scrolls up and disappears when browsing games) */
     .search-row {
+      position: relative;
+      z-index: 10;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -244,20 +271,6 @@
       background: #f59e0b;
       width: 0%;
       transition: width 0.2s ease;
-    }
-
-    /* Sticky Platform + Category Filter Bars */
-    .filter-sticky {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 15, 17, 0.96);
-      padding: 8px;
-      margin: 0 -8px;
-      border-bottom: 1px solid rgba(39, 39, 42, 0.85);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .pill-row {
@@ -438,7 +451,7 @@
     .fast-scroll-track {
       position: fixed;
       right: 4px;
-      top: 96px;
+      top: 128px;
       bottom: 64px;
       width: 28px;
       z-index: 40;
@@ -946,8 +959,8 @@
 </head>
 <body>
 
-  <!-- Top Header (Scrolls away when scrolling down) -->
-  <header class="app-header">
+  <!-- Sticky Top Header (Stays pinned) -->
+  <header id="appHeader" class="app-header">
     <div class="header-inner">
       <div class="brand-group">
         <label class="logo-label" title="Change Logo">
@@ -974,10 +987,18 @@
     </div>
   </header>
 
+  <!-- Sticky Platform + Category Filter Bars (Stay pinned directly below Header) -->
+  <div class="filter-sticky">
+    <div class="filter-inner">
+      <div id="platformTabs" class="pill-row no-scrollbar"></div>
+      <div id="categoryPills" class="pill-row no-scrollbar"></div>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="main-wrap">
 
-    <!-- Search Bar at Top -->
+    <!-- Search Bar (Scrolls up and disappears when browsing games) -->
     <div class="search-row">
       <input
         id="searchInput"
@@ -999,12 +1020,6 @@
       <div class="progress-track">
         <div id="scanProgressFill" class="progress-fill"></div>
       </div>
-    </div>
-
-    <!-- Sticky Platform + Category Filter Bars -->
-    <div class="filter-sticky">
-      <div id="platformTabs" class="pill-row no-scrollbar"></div>
-      <div id="categoryPills" class="pill-row no-scrollbar"></div>
     </div>
 
     <!-- Game Grid -->
@@ -1385,6 +1400,21 @@
     let lastBackupBlob = null;
     let lastBackupFileName = "";
     let isExportingBackup = false;
+
+    function syncStickyOffsets() {
+      const header = document.getElementById("appHeader");
+      const filterSticky = document.querySelector(".filter-sticky");
+      const fastTrack = document.getElementById("fastScrollTrack");
+      if (!header) return;
+
+      const headerH = Math.round(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--header-h", `${headerH}px`);
+
+      const filterH = filterSticky ? Math.round(filterSticky.getBoundingClientRect().height) : 44;
+      if (fastTrack) {
+        fastTrack.style.top = `${headerH + filterH + 12}px`;
+      }
+    }
 
     function usesFullOcr(platform) {
       return FULL_OCR_PLATFORMS.has(platform);
@@ -1937,6 +1967,7 @@
       if (!shouldShowCategoryBar(activePlatform)) {
         catEl.classList.add("hidden");
         catEl.innerHTML = "";
+        syncStickyOffsets();
         return;
       }
 
@@ -1954,6 +1985,8 @@
           scheduleRenderGames();
         });
       });
+
+      syncStickyOffsets();
     }
 
     function matchesCategory(g, catId) {
@@ -2086,6 +2119,7 @@
         });
       }
 
+      syncStickyOffsets();
       updateFastScrollThumb();
     }
 
@@ -2528,7 +2562,10 @@
       if (!isDragging) updateFastScrollThumb();
     });
 
-    window.addEventListener("resize", updateFastScrollThumb);
+    window.addEventListener("resize", () => {
+      syncStickyOffsets();
+      updateFastScrollThumb();
+    });
 
     function hasNativeAndroidBackup() {
       return Boolean(window.AndroidBackup && typeof window.AndroidBackup.saveJsonFile === "function");
@@ -2618,6 +2655,7 @@
 
     async function initApp() {
       populatePlatformSelects();
+      syncStickyOffsets();
       db = await openDB();
       const savedLogo = await getMeta("customLogo");
       if (savedLogo) {
