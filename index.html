@@ -61,21 +61,23 @@
       scrollbar-width: none;
     }
 
-    /* Fixed Top Shell: Header + Platform Bar + Category Bar (Never scrolls away) */
+    /* Fixed Top Shell: Header + Platform Bar + Category Bar (Semi-transparent) */
     .top-shell {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(15, 15, 17, 0.98);
-      border-bottom: 1px solid var(--phyo-border);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      background: rgba(15, 15, 17, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(63, 63, 70, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
 
     .app-header {
-      background: var(--phyo-header);
-      border-bottom: 1px solid rgba(39, 39, 42, 0.8);
+      background: rgba(18, 18, 22, 0.78);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.55);
       padding: 10px 16px;
     }
 
@@ -152,7 +154,7 @@
     }
 
     .btn-secondary {
-      background: var(--phyo-surface);
+      background: rgba(39, 39, 42, 0.85);
       color: #e4e4e7;
       border: 1px solid var(--phyo-border-light);
       border-radius: 10px;
@@ -168,6 +170,7 @@
     }
 
     .filter-bars {
+      background: rgba(15, 15, 17, 0.56);
       padding: 8px 16px;
       display: flex;
       flex-direction: column;
@@ -287,15 +290,15 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      border: 1px solid var(--phyo-border);
-      background: var(--phyo-card);
-      color: #d4d4d8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(24, 24, 28, 0.72);
+      color: #e4e4e7;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .platform-pill.active {
-      background: var(--phyo-red);
+      background: rgba(230, 0, 0, 0.92);
       border-color: var(--phyo-red);
       color: #ffffff;
     }
@@ -306,15 +309,15 @@
       font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
-      border: 1px solid var(--phyo-border);
-      background: var(--phyo-card);
-      color: #d4d4d8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(24, 24, 28, 0.72);
+      color: #e4e4e7;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .cat-pill.active {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       border-color: #ffffff;
       color: #09090b;
       font-weight: 600;
@@ -1048,7 +1051,7 @@
   <footer class="app-footer">
     <div class="footer-inner">
       <div class="footer-left">
-        <span id="footerPlatformBadge" class="footer-badge">All</span>
+        <span id="footerPlatformBadge" class="footer-badge">PS4</span>
         <span id="footerCountText">0 games</span>
       </div>
       <div class="footer-actions">
@@ -1089,7 +1092,7 @@
 
           <label class="drawer-btn">
             <span>Restore (.json)</span>
-            <input id="restoreInput" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" />
+            <input id="restoreInput" type="file" accept=".json,application/json,text/plain,*/*" multiple class="hidden" />
           </label>
 
           <button id="openAddFromSettingsBtn" type="button" class="drawer-btn red">
@@ -1347,8 +1350,8 @@
     const STORE_GAMES = "games";
     const STORE_META = "meta";
 
-    const PLATFORMS = ["All", "PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
-    const CONSOLE_PLATFORMS = PLATFORMS.filter((p) => p !== "All");
+    const PLATFORMS = ["PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
+    const CONSOLE_PLATFORMS = PLATFORMS.slice();
     const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4"]);
     const CATEGORY_BAR_PLATFORMS = new Set(["PS5", "PS4"]);
 
@@ -1387,7 +1390,7 @@
 
     let db = null;
     let games = [];
-    let activePlatform = "All";
+    let activePlatform = "PS4";
     let activeCategory = "all";
     let searchQuery = "";
     let showAllSearchResults = false;
@@ -1949,7 +1952,7 @@
             activeCategory = "all";
           }
           const backupSel = document.getElementById("backupPlatformSelect");
-          if (activePlatform !== "All" && backupSel) {
+          if (backupSel) {
             backupSel.value = activePlatform;
           }
           renderTabs();
@@ -2006,7 +2009,7 @@
       return games
         .filter((g) => {
           if (g.platform === "Xbox") return false;
-          const matchPlatform = activePlatform === "All" || g.platform === activePlatform;
+          const matchPlatform = g.platform === activePlatform;
           const matchCategory = matchesCategory(g, activeCategory);
           const matchSearch =
             !q ||
@@ -2318,7 +2321,7 @@
     }
 
     async function handleBulkPhotos(files) {
-      const targetPlatform = activePlatform === "All" ? "PS4" : activePlatform;
+      const targetPlatform = activePlatform || "PS4";
       const runFullOcr = usesFullOcr(targetPlatform);
       const addedOrUpdated = [];
       const bar = document.getElementById("scanProgressBar");
@@ -2401,10 +2404,7 @@
 
     async function scanExistingGamesFull() {
       const targets = games.filter(
-        (g) =>
-          g.coverDataUrl &&
-          usesFullOcr(g.platform) &&
-          (activePlatform === "All" || g.platform === activePlatform)
+        (g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === activePlatform
       );
 
       if (!targets.length) {
@@ -2649,6 +2649,7 @@
 
     async function initApp() {
       populatePlatformSelects();
+      document.getElementById("backupPlatformSelect").value = activePlatform;
       syncTopShellHeight();
       db = await openDB();
       const savedLogo = await getMeta("customLogo");
@@ -2680,7 +2681,7 @@
     });
 
     document.getElementById("resetFilterBtn").addEventListener("click", () => {
-      activePlatform = "All";
+      activePlatform = "PS4";
       activeCategory = "all";
       searchQuery = "";
       showAllSearchResults = false;
@@ -2692,18 +2693,13 @@
 
     document.getElementById("openAddFromSettingsBtn").addEventListener("click", () => {
       closeSettingsDrawer();
-      if (activePlatform !== "All") {
-        document.getElementById("addPlatformSelect").value = activePlatform;
-      }
+      document.getElementById("addPlatformSelect").value = activePlatform;
       document.getElementById("addModal").classList.remove("hidden");
     });
 
     document.getElementById("openEditAlbumBtn").addEventListener("click", () => {
       closeSettingsDrawer();
-      const editSelect = document.getElementById("editPlatformSelect");
-      if (activePlatform !== "All") {
-        editSelect.value = activePlatform;
-      }
+      document.getElementById("editPlatformSelect").value = activePlatform;
       document.getElementById("editAlbumSearchInput").value = "";
       renderEditAlbumList();
       document.getElementById("editAlbumModal").classList.remove("hidden");
@@ -2953,36 +2949,50 @@
     });
 
     document.getElementById("restoreInput").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        const importedGames = Array.isArray(parsed) ? parsed : parsed.games;
-        if (!Array.isArray(importedGames)) throw new Error("Invalid backup");
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
 
-        if (!Array.isArray(parsed) && parsed.logo) {
-          document.getElementById("brandLogoImg").src = parsed.logo;
-          await setMeta("customLogo", parsed.logo);
+      let totalRestored = 0;
+      let failedFiles = 0;
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const importedGames = Array.isArray(parsed) ? parsed : parsed.games;
+          if (!Array.isArray(importedGames)) throw new Error("Invalid backup");
+
+          if (!Array.isArray(parsed) && parsed.logo) {
+            document.getElementById("brandLogoImg").src = parsed.logo;
+            await setMeta("customLogo", parsed.logo);
+          }
+
+          const batchSize = 100;
+          for (let i = 0; i < importedGames.length; i += batchSize) {
+            const slice = importedGames.slice(i, i + batchSize).filter((g) => g && g.title && g.platform !== "Xbox");
+            const normalized = slice.map((g) => ({
+              ...g,
+              id: g.id || `${g.platform || "PS4"}_${g.code || "0000"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+            }));
+            await putGamesBatch(normalized);
+          }
+
+          totalRestored += importedGames.length;
+        } catch {
+          failedFiles++;
         }
-
-        const batchSize = 100;
-        for (let i = 0; i < importedGames.length; i += batchSize) {
-          const slice = importedGames.slice(i, i + batchSize).filter((g) => g && g.title && g.platform !== "Xbox");
-          const normalized = slice.map((g) => ({
-            ...g,
-            id: g.id || `${g.platform || "PS4"}_${g.code || "0000"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
-          }));
-          await putGamesBatch(normalized);
-        }
-
-        games = await getAllGamesFromDB();
-        closeSettingsDrawer();
-        scheduleRenderGames();
-        alert(`Restored ${importedGames.length} game(s).`);
-      } catch {
-        alert("Invalid backup file.");
       }
+
+      games = await getAllGamesFromDB();
+      closeSettingsDrawer();
+      scheduleRenderGames();
+
+      if (failedFiles > 0) {
+        alert(`Restored ${totalRestored} game(s) from ${files.length - failedFiles} file(s). ${failedFiles} invalid file(s) skipped.`);
+      } else {
+        alert(`Restored ${totalRestored} game(s) across ${files.length} file(s).`);
+      }
+
       e.target.value = "";
     });
 
