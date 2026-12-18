@@ -4,19 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PHYO Game Album</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    window.__tesseractReady = false;
+  </script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+    onload="window.__tesseractReady = true;"
+    onerror="window.__tesseractReady = false;"
+  ></script>
   <style>
     :root {
       --phyo-red: #e60000;
+      --phyo-red-hover: #b91c1c;
       --phyo-dark: #0f0f11;
+      --phyo-header: #121216;
+      --phyo-footer: #141418;
       --phyo-card: #18181c;
+      --phyo-surface: #27272a;
+      --phyo-border: #27272a;
+      --phyo-border-light: #3f3f46;
+      --phyo-text: #f4f4f5;
+      --phyo-muted: #a1a1aa;
+      --phyo-dim: #71717a;
     }
-    body {
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
       background-color: var(--phyo-dark);
-      color: #f4f4f5;
+      color: var(--phyo-text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
+
+    body {
+      padding-bottom: 68px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -24,211 +59,1043 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    #settingsDrawer {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 18, 22, 0.96);
+      border-bottom: 1px solid var(--phyo-border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-label {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2px solid var(--phyo-red);
+      background: var(--phyo-card);
+      display: block;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-accent {
+      color: var(--phyo-red);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--phyo-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-primary {
+      background: var(--phyo-red);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--phyo-red-hover);
+    }
+
+    .btn-secondary {
+      background: var(--phyo-surface);
+      color: #e4e4e7;
+      border: 1px solid var(--phyo-border-light);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #3f3f46;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 12px 32px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Search Bar */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--phyo-card);
+      border: 1px solid var(--phyo-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--phyo-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--phyo-red);
+    }
+
+    /* Progress Banner */
+    .progress-box {
+      background: var(--phyo-card);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .progress-text {
+      color: #fcd34d;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-stop {
+      background: var(--phyo-surface);
+      color: #e4e4e7;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--phyo-surface);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #f59e0b;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Sticky Filter Bars */
+    .filter-sticky {
+      position: sticky;
+      top: 68px;
+      z-index: 20;
+      background: rgba(15, 15, 17, 0.96);
+      padding: 8px;
+      margin: 0 -8px;
+      border-bottom: 1px solid rgba(39, 39, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .platform-pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--phyo-border);
+      background: var(--phyo-card);
+      color: #d4d4d8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .platform-pill.active {
+      background: var(--phyo-red);
+      border-color: var(--phyo-red);
+      color: #ffffff;
+    }
+
+    .cat-pill {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid var(--phyo-border);
+      background: var(--phyo-card);
+      color: #d4d4d8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cat-pill.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #09090b;
+      font-weight: 600;
+    }
+
+    /* Game Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 4px;
+      padding-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .game-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .game-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .game-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .game-card {
+      background: var(--phyo-card);
+      border: 1px solid var(--phyo-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .game-card:hover {
+      border-color: #52525b;
+    }
+
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #111114;
+      overflow: hidden;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-code {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.82);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .badge-platform {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(230, 0, 0, 0.92);
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--phyo-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      font-size: 14px;
+      color: var(--phyo-muted);
+    }
+
+    .show-all-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--phyo-card);
+      border: 1px solid var(--phyo-border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #d4d4d8;
+    }
+
+    /* Fast-Scroll Bar */
+    .fast-scroll-track {
+      position: fixed;
+      right: 4px;
+      top: 96px;
+      bottom: 64px;
+      width: 28px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      touch-action: none;
+    }
+
+    .fast-scroll-rail {
+      width: 3px;
+      height: 100%;
+      background: rgba(39, 39, 42, 0.75);
+      border-radius: 9999px;
+      position: relative;
+    }
+
+    .fast-scroll-thumb {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translate(-50%, 0px);
+      width: 24px;
+      height: 44px;
+      background: var(--phyo-red);
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      will-change: transform;
+    }
+
+    .thumb-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .thumb-line {
+      width: 10px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+    }
+
+    .scroll-indicator {
+      position: fixed;
+      right: 44px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.92);
+      border: 1px solid var(--phyo-red);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      z-index: 50;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(20, 20, 24, 0.96);
+      border-top: 1px solid var(--phyo-border);
+      padding: 10px 16px;
+    }
+
+    .footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--phyo-muted);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .footer-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--phyo-surface);
+      color: #ffffff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Settings Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 42vw;
+      min-width: 195px;
+      max-width: 280px;
+      background: #16161b;
+      border-left: 1px solid var(--phyo-border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settings-drawer.closed {
+      transform: translateX(100%);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--phyo-border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .icon-close {
+      background: transparent;
+      border: none;
+      color: var(--phyo-muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .icon-close:hover {
+      color: #ffffff;
+    }
+
+    .drawer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--phyo-border-light);
+      background: #121216;
+      color: #f4f4f5;
+      display: block;
+    }
+
+    .drawer-btn:hover {
+      background: var(--phyo-surface);
+    }
+
+    .drawer-btn.amber {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .drawer-btn.red {
+      background: var(--phyo-red);
+      border-color: var(--phyo-red);
+      color: #ffffff;
+    }
+
+    .backup-card {
+      background: rgba(24, 24, 28, 0.9);
+      border: 1px solid var(--phyo-border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .backup-label {
+      font-size: 10px;
+      color: var(--phyo-muted);
+      font-weight: 600;
+    }
+
+    .dark-select, .dark-input {
+      width: 100%;
+      background: #0f0f11;
+      border: 1px solid var(--phyo-border-light);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .dark-select:focus, .dark-input:focus {
+      border-color: var(--phyo-red);
+    }
+
+    .btn-emerald {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: #047857;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-emerald:hover {
+      background: #059669;
+    }
+
+    .backup-status-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--phyo-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .backup-status-ok {
+      margin: 0;
+      font-size: 10px;
+      color: #34d399;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .backup-status-sub {
+      margin: 2px 0 0;
+      font-size: 10px;
+      color: var(--phyo-muted);
+    }
+
+    .backup-btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-card {
+      background: var(--phyo-card);
+      border: 1px solid var(--phyo-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-card.wide {
+      max-width: 680px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--phyo-border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-album-top {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--phyo-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edit-album-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger-soft {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #b91c1c;
+      background: rgba(127, 29, 29, 0.45);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .album-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(24, 24, 28, 0.9);
+      border: 1px solid var(--phyo-border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .album-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .album-thumb {
+      width: 44px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--phyo-surface);
+      flex-shrink: 0;
+    }
+
+    .album-item-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .album-item-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--phyo-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .album-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--phyo-border-light);
+      background: var(--phyo-surface);
+      color: #ffffff;
+    }
+
+    .btn-mini.amber {
+      background: rgba(217, 119, 6, 0.25);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fcd34d;
+    }
+
+    .btn-mini.red {
+      background: var(--phyo-red);
+      border-color: var(--phyo-red);
+      color: #ffffff;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--phyo-muted);
+      margin-bottom: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 24, 28, 0.85);
+      border: 1px solid var(--phyo-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .preview-img {
+      width: 144px;
+      height: 192px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #09090b;
+      border: 1px solid var(--phyo-border);
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: #111114;
+      border-radius: 12px;
+      border: 1px solid var(--phyo-border);
+    }
+
+    .detail-meta-box {
+      background: rgba(24, 24, 28, 0.9);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--phyo-border);
+      font-size: 12px;
+    }
+
+    .detail-meta-label {
+      display: block;
+      color: var(--phyo-muted);
+      margin-bottom: 2px;
+    }
+
+    .detail-size-val {
+      color: #ff4d4d;
     }
   </style>
 </head>
-<body class="min-h-screen pb-16 select-none">
+<body>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[#121216]/95 backdrop-blur border-b border-zinc-800 px-4 py-3">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <label class="relative cursor-pointer shrink-0 group" title="Change Logo">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <label class="logo-label" title="Change Logo">
           <img
             id="brandLogoImg"
             src="logo.png"
             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2240%22 fill=%22%23e60000%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2236%22 font-weight=%22bold%22>P</text></svg>'"
             alt="PHYO Logo"
-            class="w-11 h-11 rounded-full object-cover border-2 border-[#e60000]"
+            class="logo-img"
           />
           <input id="logoInput" type="file" accept="image/*" class="hidden" />
         </label>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
-            <span class="text-[#e60000]">PHYO</span> Game Album
+        <div style="min-width: 0;">
+          <h1 class="brand-title">
+            <span class="brand-accent">PHYO</span> Game Album
           </h1>
-          <p class="text-xs text-zinc-400 truncate">
-            Game Catalog • Category Browser
-          </p>
+          <p class="brand-sub">Game Catalog • Category Browser</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="openSettingsBtn"
-          type="button"
-          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
-        >
-          ⚙ Settings
-        </button>
-      </div>
+      <button id="openSettingsBtn" type="button" class="btn-primary">
+        ⚙ Settings
+      </button>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 pt-3 space-y-3 pr-8">
+  <main class="main-wrap">
 
     <!-- Search Bar -->
-    <div class="relative flex items-center gap-2">
+    <div class="search-row">
       <input
         id="searchInput"
         type="text"
         placeholder="Search by code (P50020 / DG-001 / P001 / VT001 / S001 / PS2-001), title..."
-        class="w-full bg-[#18181c] border border-zinc-800 focus:border-[#e60000] rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
+        class="search-input"
       />
-      <button
-        id="clearSearchBtn"
-        type="button"
-        class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 shrink-0 transition"
-      >
+      <button id="clearSearchBtn" type="button" class="btn-secondary hidden">
         Clear
       </button>
     </div>
 
     <!-- Progress Banner -->
-    <div id="scanProgressBar" class="hidden bg-[#18181c] border border-amber-500/40 rounded-xl p-3 space-y-2">
-      <div class="flex items-center justify-between text-xs gap-2">
-        <span id="scanProgressText" class="text-amber-300 font-semibold truncate">Processing...</span>
-        <button id="stopScanBtn" type="button" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] shrink-0">
-          Stop
-        </button>
+    <div id="scanProgressBar" class="progress-box hidden">
+      <div class="progress-top">
+        <span id="scanProgressText" class="progress-text">Processing...</span>
+        <button id="stopScanBtn" type="button" class="progress-stop">Stop</button>
       </div>
-      <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
-        <div id="scanProgressFill" class="h-full bg-amber-500 transition-all duration-200" style="width: 0%"></div>
+      <div class="progress-track">
+        <div id="scanProgressFill" class="progress-fill"></div>
       </div>
     </div>
 
     <!-- Sticky Platform + Category Filter Bars -->
-    <div class="sticky top-[68px] z-20 bg-[#0f0f11]/95 backdrop-blur py-2 -mx-2 px-2 space-y-2 border-b border-zinc-800/80">
-      <div id="platformTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    <div class="filter-sticky">
+      <div id="platformTabs" class="pill-row no-scrollbar"></div>
+      <div id="categoryPills" class="pill-row no-scrollbar"></div>
     </div>
 
     <!-- Game Grid -->
-    <div id="gameGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 pt-1 pb-6"></div>
+    <div id="gameGrid" class="game-grid"></div>
   </main>
 
   <!-- Fast-Scroll Bar -->
-  <div id="fastScrollTrack" class="fixed right-1 top-24 bottom-16 w-7 z-40 flex flex-col items-center justify-between select-none touch-none">
-    <div class="w-[3px] h-full bg-zinc-800/70 rounded-full relative">
-      <div
-        id="fastScrollThumb"
-        style="top: 0px; transform: translate(-50%, 0px);"
-        class="absolute left-1/2 w-6 h-11 bg-[#e60000] border-2 border-white rounded-full cursor-pointer flex items-center justify-center shadow-lg will-change-transform"
-      >
-        <div class="flex flex-col gap-0.5 pointer-events-none">
-          <div class="w-2.5 h-[2px] bg-white/90 rounded-full"></div>
-          <div class="w-2.5 h-[2px] bg-white/90 rounded-full"></div>
-          <div class="w-2.5 h-[2px] bg-white/90 rounded-full"></div>
+  <div id="fastScrollTrack" class="fast-scroll-track">
+    <div class="fast-scroll-rail">
+      <div id="fastScrollThumb" class="fast-scroll-thumb">
+        <div class="thumb-lines">
+          <div class="thumb-line"></div>
+          <div class="thumb-line"></div>
+          <div class="thumb-line"></div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Scroll Indicator Badge -->
-  <div id="scrollIndicator" class="fixed right-11 top-1/2 -translate-y-1/2 bg-black/90 border border-[#e60000] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xl hidden z-50 pointer-events-none"></div>
+  <div id="scrollIndicator" class="scroll-indicator hidden"></div>
 
   <!-- Bottom Status & Scroll-to-Top Bar -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 bg-[#141418]/95 backdrop-blur border-t border-zinc-800 px-4 py-2.5">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2 text-zinc-400 truncate">
-        <span id="footerPlatformBadge" class="px-2 py-0.5 rounded bg-zinc-800 text-white font-semibold">All</span>
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span id="footerPlatformBadge" class="footer-badge">All</span>
         <span id="footerCountText">0 games</span>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          id="resetFilterBtn"
-          type="button"
-          class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition"
-        >
-          Reset Filter
-        </button>
-        <button
-          id="scrollTopBtn"
-          type="button"
-          class="px-3 py-1 rounded-lg bg-[#e60000] hover:bg-red-700 text-white font-semibold transition"
-        >
-          ↑ Top
-        </button>
+      <div class="footer-actions">
+        <button id="resetFilterBtn" type="button" class="btn-secondary">Reset Filter</button>
+        <button id="scrollTopBtn" type="button" class="btn-primary">↑ Top</button>
       </div>
     </div>
   </footer>
 
   <!-- Right Slide-Out Settings Drawer -->
-  <div id="settingsBackdrop" class="fixed inset-0 z-50 hidden bg-black/55">
-    <aside
-      id="settingsDrawer"
-      class="fixed top-0 right-0 h-full w-[38vw] min-w-[175px] max-w-[270px] bg-[#16161b] border-l border-zinc-800 shadow-2xl p-3 flex flex-col justify-between translate-x-full overflow-y-auto"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-          <span class="text-xs font-bold text-white tracking-wide">Settings</span>
-          <button id="closeSettingsBtn" type="button" class="text-zinc-400 hover:text-white text-sm px-1.5 py-0.5">✕</button>
+  <div id="settingsBackdrop" class="drawer-backdrop hidden">
+    <aside id="settingsDrawer" class="settings-drawer closed">
+      <div>
+        <div class="drawer-head">
+          <span class="drawer-title">Settings</span>
+          <button id="closeSettingsBtn" type="button" class="icon-close">✕</button>
         </div>
 
-        <div class="flex flex-col gap-2">
-          <label class="cursor-pointer w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-center transition">
+        <div class="drawer-stack">
+          <label class="drawer-btn">
             <span>Import Photo</span>
             <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
           </label>
 
-          <button
-            id="scanInfoBtn"
-            type="button"
-            class="w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-300 text-center transition"
-          >
+          <button id="scanInfoBtn" type="button" class="drawer-btn amber">
             Scan Info
           </button>
 
-          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2 space-y-1.5">
-            <label for="backupPlatformSelect" class="block text-[10px] text-zinc-400 font-semibold">
+          <div class="backup-card">
+            <label for="backupPlatformSelect" class="backup-label">
               Backup Platform (Recommended for 1,000+ photos)
             </label>
-            <select id="backupPlatformSelect" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-1.5 text-[11px] text-white"></select>
-            <button
-              id="exportBackupBtn"
-              type="button"
-              class="w-full py-2 px-2.5 rounded-lg text-[11px] font-semibold bg-emerald-700 hover:bg-emerald-600 text-white text-center transition"
-            >
+            <select id="backupPlatformSelect" class="dark-select"></select>
+            <button id="exportBackupBtn" type="button" class="btn-emerald">
               Export Selected Backup
             </button>
           </div>
 
-          <label class="cursor-pointer w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-center transition">
+          <label class="drawer-btn">
             <span>Restore (.json)</span>
             <input id="restoreInput" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" />
           </label>
 
-          <button
-            id="openAddFromSettingsBtn"
-            type="button"
-            class="w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-[#e60000] hover:bg-red-700 text-white text-center transition"
-          >
+          <button id="openAddFromSettingsBtn" type="button" class="drawer-btn red">
             + Add Game
           </button>
 
-          <button
-            id="openEditAlbumBtn"
-            type="button"
-            class="w-full py-2.5 px-2.5 rounded-xl text-[11px] font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-zinc-100 text-center transition"
-          >
+          <button id="openEditAlbumBtn" type="button" class="drawer-btn">
             Edit Album
           </button>
         </div>
 
         <!-- Backup File Status / Share Box -->
-        <div id="backupBoxWrap" class="hidden space-y-2 pt-2 border-t border-zinc-800">
-          <div class="space-y-1">
-            <p id="backupStatusText" class="text-[10px] text-emerald-400 font-medium break-all">Backup file created</p>
-            <p id="backupSummaryText" class="text-[10px] text-zinc-400 break-words"></p>
+        <div id="backupBoxWrap" class="backup-status-box hidden">
+          <div>
+            <p id="backupStatusText" class="backup-status-ok">Backup file created</p>
+            <p id="backupSummaryText" class="backup-status-sub"></p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="shareBackupFileBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg bg-[#e60000] hover:bg-red-700 text-white text-[10px] font-semibold text-center">
+          <div class="backup-btn-row">
+            <button id="shareBackupFileBtn" type="button" class="btn-primary" style="flex: 1; padding: 6px 8px; font-size: 10px;">
               Save / Share .json
             </button>
-            <button id="downloadBackupFileBtn" type="button" class="py-1.5 px-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-white text-[10px] font-semibold text-center">
+            <button id="downloadBackupFileBtn" type="button" class="btn-secondary" style="padding: 6px 8px; font-size: 10px;">
               Download
             </button>
           </div>
@@ -238,24 +1105,20 @@
   </div>
 
   <!-- Edit Album Modal -->
-  <div id="editAlbumModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
-    <div class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
-        <h3 class="text-base font-bold text-white">Edit Album</h3>
-        <button id="closeEditAlbumBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+  <div id="editAlbumModal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 class="modal-title">Edit Album</h3>
+        <button id="closeEditAlbumBtn" type="button" class="icon-close">✕</button>
       </div>
 
-      <div class="p-4 space-y-2.5 border-b border-zinc-800">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
-            <label for="editPlatformSelect" class="text-xs text-zinc-300 font-semibold">Platform:</label>
-            <select id="editPlatformSelect" class="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-white"></select>
+      <div class="edit-album-top">
+        <div class="edit-album-controls">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <label for="editPlatformSelect" style="font-size: 12px; font-weight: 600; color: #d4d4d8;">Platform:</label>
+            <select id="editPlatformSelect" class="dark-select" style="width: auto;"></select>
           </div>
-          <button
-            id="deleteSelectedAlbumBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-900/50 hover:bg-red-800 border border-red-700 text-red-200 transition"
-          >
+          <button id="deleteSelectedAlbumBtn" type="button" class="btn-danger-soft">
             Delete All in Album
           </button>
         </div>
@@ -263,144 +1126,124 @@
           id="editAlbumSearchInput"
           type="text"
           placeholder="Filter in album by code or title..."
-          class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none focus:border-[#e60000]"
+          class="dark-input"
         />
-        <p id="editAlbumCount" class="text-xs text-zinc-400"></p>
+        <p id="editAlbumCount" style="margin: 0; font-size: 12px; color: var(--phyo-muted);"></p>
       </div>
 
-      <div id="editAlbumList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
+      <div id="editAlbumList" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Single Game Edit Modal (Rotate 90° + Single Scan) -->
-  <div id="editGameModal" class="fixed inset-0 z-50 hidden bg-black/85 p-4 flex items-center justify-center">
-    <form id="editGameForm" class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-md w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-        <h3 class="text-base font-bold text-white">Edit Game & Cover</h3>
-        <button id="closeEditGameBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+  <!-- Single Game Edit Modal -->
+  <div id="editGameModal" class="modal-backdrop hidden">
+    <form id="editGameForm" class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Edit Game & Cover</h3>
+        <button id="closeEditGameBtn" type="button" class="icon-close">✕</button>
       </div>
 
-      <div class="flex flex-col items-center gap-2 bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
-        <img
-          id="editCoverPreview"
-          src=""
-          alt="Cover Preview"
-          class="w-36 h-48 object-contain rounded-lg bg-zinc-950 border border-zinc-800"
-        />
-        <div class="flex items-center gap-2 flex-wrap justify-center">
-          <button
-            id="rotateCover90Btn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white transition"
-          >
-            ↻ Rotate 90°
-          </button>
-          <button
-            id="scanSingleEditBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
-          >
-            Scan Cover
-          </button>
+      <div class="modal-body">
+        <div class="preview-box">
+          <img id="editCoverPreview" src="" alt="Cover Preview" class="preview-img" />
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+            <button id="rotateCover90Btn" type="button" class="btn-secondary">↻ Rotate 90°</button>
+            <button id="scanSingleEditBtn" type="button" class="btn-mini amber">Scan Cover</button>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Code</label>
-          <input id="editCodeInput" name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Code</label>
+            <input id="editCodeInput" name="code" required class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Platform</label>
+            <select id="editGamePlatformSelect" name="platform" class="dark-select"></select>
+          </div>
         </div>
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Platform</label>
-          <select id="editGamePlatformSelect" name="platform" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white"></select>
-        </div>
-      </div>
 
-      <div>
-        <label class="text-xs text-zinc-400 block mb-1">Game Title</label>
-        <input id="editTitleInput" name="title" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
-      </div>
+        <div>
+          <label class="field-label">Game Title</label>
+          <input id="editTitleInput" name="title" required class="dark-input" />
+        </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Size (GB)</label>
-          <input id="editSizeInput" name="sizeGb" type="number" step="0.1" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        <div class="grid-3">
+          <div>
+            <label class="field-label">Size (GB)</label>
+            <input id="editSizeInput" name="sizeGb" type="number" step="0.1" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Genre</label>
+            <input id="editGenreInput" name="genre" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Players</label>
+            <select id="editPlayersInput" name="players" class="dark-select">
+              <option value="1P">1P</option>
+              <option value="2P">2P</option>
+            </select>
+          </div>
         </div>
+
         <div>
-          <label class="text-xs text-zinc-400 block mb-1">Genre</label>
-          <input id="editGenreInput" name="genre" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Players</label>
-          <select id="editPlayersInput" name="players" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
-            <option value="1P">1P</option>
-            <option value="2P">2P</option>
+          <label class="field-label">Category</label>
+          <select id="editCategoryInput" name="category" class="dark-select">
+            <option value="story">Story Mode</option>
+            <option value="two_players">2 Players</option>
+            <option value="shooting">Shooting</option>
+            <option value="racing">Racing</option>
+            <option value="kids_10">Kids 10 & Under</option>
+            <option value="under_18">Age / 18+</option>
+            <option value="popular">Popular Games</option>
+            <option value="rpg">RPG</option>
+            <option value="action">Action</option>
+            <option value="adventure">Adventure</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="sports">Sports</option>
+            <option value="horror">Horror</option>
+            <option value="fighting">Fighting</option>
           </select>
         </div>
-      </div>
 
-      <div>
-        <label class="text-xs text-zinc-400 block mb-1">Category</label>
-        <select id="editCategoryInput" name="category" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
-          <option value="story">Story Mode</option>
-          <option value="two_players">2 Players</option>
-          <option value="shooting">Shooting</option>
-          <option value="racing">Racing</option>
-          <option value="kids_10">Kids 10 & Under</option>
-          <option value="under_18">Age / 18+</option>
-          <option value="popular">Popular Games</option>
-          <option value="rpg">RPG</option>
-          <option value="action">Action</option>
-          <option value="adventure">Adventure</option>
-          <option value="puzzle">Puzzle</option>
-          <option value="sports">Sports</option>
-          <option value="horror">Horror</option>
-          <option value="fighting">Fighting</option>
-        </select>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+          Save Changes
+        </button>
       </div>
-
-      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#e60000] hover:bg-red-700 text-white transition">
-        Save Changes
-      </button>
     </form>
   </div>
 
   <!-- Game Detail Modal -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/85 p-4 flex items-center justify-center">
-    <div id="detailCard" class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-lg w-full overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
-        <div class="flex items-center gap-2">
-          <span id="detailCode" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#e60000] text-white"></span>
-          <span id="detailPlatform" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-zinc-800 text-zinc-200"></span>
-          <span id="detailCounter" class="text-xs text-zinc-400"></span>
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div id="detailCard" class="modal-card">
+      <div class="modal-head">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="detailCode" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--phyo-red); color: #fff;"></span>
+          <span id="detailPlatform" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--phyo-surface); color: #e4e4e7;"></span>
+          <span id="detailCounter" style="font-size: 12px; color: var(--phyo-muted);"></span>
         </div>
-        <button id="closeDetailBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+        <button id="closeDetailBtn" type="button" class="icon-close">✕</button>
       </div>
 
-      <div class="p-4 space-y-3 max-h-[82vh] overflow-y-auto">
-        <img
-          id="detailImg"
-          src=""
-          alt="Game Cover"
-          class="w-full h-72 object-contain bg-zinc-900 rounded-xl border border-zinc-800"
-        />
-        <h2 id="detailTitle" class="text-lg font-bold text-white"></h2>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <span class="text-zinc-400 block">Genre</span>
-            <strong id="detailGenre" class="text-zinc-100"></strong>
+      <div class="modal-body">
+        <img id="detailImg" src="" alt="Game Cover" class="detail-img" />
+        <h2 id="detailTitle" style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff;"></h2>
+        <div class="grid-2">
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Genre</span>
+            <strong id="detailGenre"></strong>
           </div>
-          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <span class="text-zinc-400 block">Size</span>
-            <strong id="detailSize" class="text-[#ff4d4d]"></strong>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Size</span>
+            <strong id="detailSize" class="detail-size-val"></strong>
           </div>
-          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <span class="text-zinc-400 block">Players</span>
-            <strong id="detailPlayers" class="text-zinc-100"></strong>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Players</span>
+            <strong id="detailPlayers"></strong>
           </div>
-          <div class="bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800">
-            <span class="text-zinc-400 block">Category</span>
-            <strong id="detailCategory" class="text-zinc-100"></strong>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Category</span>
+            <strong id="detailCategory"></strong>
           </div>
         </div>
       </div>
@@ -408,75 +1251,77 @@
   </div>
 
   <!-- Add Game Modal -->
-  <div id="addModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
-    <form id="addGameForm" class="bg-[#18181c] border border-zinc-800 rounded-2xl max-w-md w-full p-4 space-y-3">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-        <h3 class="text-base font-bold text-white">Add Game</h3>
-        <button id="closeAddBtn" type="button" class="text-zinc-400 hover:text-white text-lg px-2">✕</button>
+  <div id="addModal" class="modal-backdrop hidden">
+    <form id="addGameForm" class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Add Game</h3>
+        <button id="closeAddBtn" type="button" class="icon-close">✕</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Code (e.g. P50020 / S001 / DG-001)</label>
-          <input name="code" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Code (e.g. P50020 / S001 / DG-001)</label>
+            <input name="code" required class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Platform</label>
+            <select id="addPlatformSelect" name="platform" class="dark-select"></select>
+          </div>
         </div>
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Platform</label>
-          <select id="addPlatformSelect" name="platform" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white"></select>
-        </div>
-      </div>
 
-      <div>
-        <label class="text-xs text-zinc-400 block mb-1">Game Title</label>
-        <input name="title" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
-      </div>
+        <div>
+          <label class="field-label">Game Title</label>
+          <input name="title" required class="dark-input" />
+        </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Size (GB)</label>
-          <input name="sizeGb" type="number" step="0.1" value="20" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+        <div class="grid-3">
+          <div>
+            <label class="field-label">Size (GB)</label>
+            <input name="sizeGb" type="number" step="0.1" value="20" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Genre</label>
+            <input name="genre" value="Action" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Players</label>
+            <select name="players" class="dark-select">
+              <option value="1P">1P</option>
+              <option value="2P">2P</option>
+            </select>
+          </div>
         </div>
+
         <div>
-          <label class="text-xs text-zinc-400 block mb-1">Genre</label>
-          <input name="genre" value="Action" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
-        </div>
-        <div>
-          <label class="text-xs text-zinc-400 block mb-1">Players</label>
-          <select name="players" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
-            <option value="1P">1P</option>
-            <option value="2P">2P</option>
+          <label class="field-label">Category</label>
+          <select name="category" class="dark-select">
+            <option value="story">Story Mode</option>
+            <option value="two_players">2 Players</option>
+            <option value="shooting">Shooting</option>
+            <option value="racing">Racing</option>
+            <option value="kids_10">Kids 10 & Under</option>
+            <option value="under_18">Age / 18+</option>
+            <option value="popular">Popular Games</option>
+            <option value="rpg">RPG</option>
+            <option value="action">Action</option>
+            <option value="adventure">Adventure</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="sports">Sports</option>
+            <option value="horror">Horror</option>
+            <option value="fighting">Fighting</option>
           </select>
         </div>
-      </div>
 
-      <div>
-        <label class="text-xs text-zinc-400 block mb-1">Category</label>
-        <select name="category" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
-          <option value="story">Story Mode</option>
-          <option value="two_players">2 Players</option>
-          <option value="shooting">Shooting</option>
-          <option value="racing">Racing</option>
-          <option value="kids_10">Kids 10 & Under</option>
-          <option value="under_18">Age / 18+</option>
-          <option value="popular">Popular Games</option>
-          <option value="rpg">RPG</option>
-          <option value="action">Action</option>
-          <option value="adventure">Adventure</option>
-          <option value="puzzle">Puzzle</option>
-          <option value="sports">Sports</option>
-          <option value="horror">Horror</option>
-          <option value="fighting">Fighting</option>
-        </select>
-      </div>
+        <div>
+          <label class="field-label">Cover Image</label>
+          <input id="newGameCoverInput" type="file" accept="image/*" style="font-size: 12px; color: #d4d4d8;" />
+        </div>
 
-      <div>
-        <label class="text-xs text-zinc-400 block mb-1">Cover Image</label>
-        <input id="newGameCoverInput" type="file" accept="image/*" class="w-full text-xs text-zinc-300" />
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+          Save Game
+        </button>
       </div>
-
-      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#e60000] hover:bg-red-700 text-white transition">
-        Save Game
-      </button>
     </form>
   </div>
 
@@ -963,10 +1808,16 @@
     }
 
     async function getOcrWorker() {
+      if (!navigator.onLine || !window.__tesseractReady || typeof Tesseract === "undefined") {
+        return null;
+      }
       if (ocrWorker) return ocrWorker;
-      if (typeof Tesseract === "undefined") return null;
-      ocrWorker = await Tesseract.createWorker("eng");
-      return ocrWorker;
+      try {
+        ocrWorker = await Tesseract.createWorker("eng");
+        return ocrWorker;
+      } catch {
+        return null;
+      }
     }
 
     async function extractCoverInfoFull(dataUrl, titleText, platform = "PS4", fallbackCode = "") {
@@ -1064,9 +1915,7 @@
       const platformEl = document.getElementById("platformTabs");
       platformEl.innerHTML = PLATFORMS.map((p) => {
         const active = p === activePlatform;
-        return `<button data-platform="${p}" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-          active ? "bg-[#e60000] text-white" : "bg-[#18181c] text-zinc-300 border border-zinc-800 hover:border-zinc-600"
-        }">${p}</button>`;
+        return `<button data-platform="${p}" type="button" class="platform-pill ${active ? "active" : ""}">${p}</button>`;
       }).join("");
 
       platformEl.querySelectorAll("button").forEach((btn) => {
@@ -1095,9 +1944,7 @@
       catEl.classList.remove("hidden");
       catEl.innerHTML = CATEGORIES.map((c) => {
         const active = c.id === activeCategory;
-        return `<button data-cat="${c.id}" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${
-          active ? "bg-white text-black font-semibold" : "bg-[#18181c] text-zinc-300 border border-zinc-800 hover:border-zinc-600"
-        }">${c.label}</button>`;
+        return `<button data-cat="${c.id}" type="button" class="cat-pill ${active ? "active" : ""}">${c.label}</button>`;
       }).join("");
 
       catEl.querySelectorAll("button").forEach((btn) => {
@@ -1187,7 +2034,7 @@
       updateFooter(visibleList.length, fullList.length);
 
       if (!visibleList.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">No matching games found.</div>`;
+        grid.innerHTML = `<div class="empty-state">No matching games found.</div>`;
         updateFastScrollThumb();
         return;
       }
@@ -1197,16 +2044,16 @@
           const coverSrc = g.coverDataUrl || makePlaceholderCover(g);
           const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
           return `
-            <div class="bg-[#18181c] border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-zinc-600 transition" data-detail-index="${idx}">
+            <div class="game-card" data-detail-index="${idx}">
               <div>
-                <div class="relative aspect-[3/4] bg-zinc-900 overflow-hidden">
-                  <img src="${coverSrc}" alt="${displayTitle}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[11px] font-bold text-white">${g.code}</span>
-                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#e60000]/90 text-[10px] font-bold text-white">${g.platform}</span>
+                <div class="cover-wrap">
+                  <img src="${coverSrc}" alt="${displayTitle}" class="cover-img" loading="lazy" decoding="async" />
+                  <span class="badge-code">${g.code}</span>
+                  <span class="badge-platform">${g.platform}</span>
                 </div>
-                <div class="p-2.5">
-                  <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${displayTitle}</h3>
-                  <p class="text-[11px] text-zinc-400 mt-1">${formatCardSubtitle(g)}</p>
+                <div class="card-body">
+                  <h3 class="card-title">${displayTitle}</h3>
+                  <p class="card-sub">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
             </div>
@@ -1215,9 +2062,9 @@
         .join("");
 
       const showAllBanner = shouldCap
-        ? `<div class="col-span-full flex items-center justify-between gap-3 bg-[#18181c] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs">
-             <span class="text-zinc-300">Showing first ${SEARCH_RENDER_LIMIT} of ${fullList.length} matches for smooth typing.</span>
-             <button id="showAllSearchBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#e60000] hover:bg-red-700 text-white font-semibold shrink-0">
+        ? `<div class="show-all-bar">
+             <span>Showing first ${SEARCH_RENDER_LIMIT} of ${fullList.length} matches for smooth typing.</span>
+             <button id="showAllSearchBtn" type="button" class="btn-primary">
                Show All (${fullList.length})
              </button>
            </div>`
@@ -1303,14 +2150,14 @@
     function openSettingsDrawer() {
       settingsBackdrop.classList.remove("hidden");
       requestAnimationFrame(() => {
-        settingsDrawer.classList.remove("translate-x-full");
+        settingsDrawer.classList.remove("closed");
       });
     }
 
     function closeSettingsDrawer() {
-      settingsDrawer.classList.add("translate-x-full");
+      settingsDrawer.classList.add("closed");
       setTimeout(() => {
-        if (settingsDrawer.classList.contains("translate-x-full")) {
+        if (settingsDrawer.classList.contains("closed")) {
           settingsBackdrop.classList.add("hidden");
         }
       }, 240);
@@ -1362,7 +2209,7 @@
       countEl.textContent = `${selectedPlat} — Showing ${items.length} item(s)`;
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">No items in ${selectedPlat}.</div>`;
+        listEl.innerHTML = `<div class="empty-state">No items in ${selectedPlat}.</div>`;
         return;
       }
 
@@ -1373,39 +2220,21 @@
           const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
           const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
           const scanButtonHtml = showScanBtn
-            ? `<button
-                type="button"
-                data-scan-id="${g.id}"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/60 text-amber-300 transition"
-              >
-                Scan
-              </button>`
+            ? `<button type="button" data-scan-id="${g.id}" class="btn-mini amber">Scan</button>`
             : "";
           return `
-            <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <img src="${thumbSrc}" alt="${displayTitle}" class="w-11 h-14 object-cover rounded-lg bg-zinc-800 shrink-0" />
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-white truncate">${g.code} • ${displayTitle}</p>
-                  <p class="text-[11px] text-zinc-400 truncate">${formatCardSubtitle(g)}</p>
+            <div class="album-item-row">
+              <div class="album-item-left">
+                <img src="${thumbSrc}" alt="${displayTitle}" class="album-thumb" />
+                <div style="min-width: 0;">
+                  <p class="album-item-title">${g.code} • ${displayTitle}</p>
+                  <p class="album-item-sub">${formatCardSubtitle(g)}</p>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="album-item-actions">
                 ${scanButtonHtml}
-                <button
-                  type="button"
-                  data-edit-id="${g.id}"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white transition"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  data-delete-id="${g.id}"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#e60000] hover:bg-red-700 text-white transition"
-                >
-                  Delete
-                </button>
+                <button type="button" data-edit-id="${g.id}" class="btn-mini">Edit</button>
+                <button type="button" data-delete-id="${g.id}" class="btn-mini red">Delete</button>
               </div>
             </div>
           `;
