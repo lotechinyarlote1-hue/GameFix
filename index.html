@@ -190,7 +190,7 @@
     .main-wrap {
       max-width: 1152px;
       margin: 0 auto;
-      padding: calc(var(--top-shell-h) + 10px) 32px 16px 16px;
+      padding: calc(var(--top-shell-h) + 12px) 32px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1005,7 +1005,7 @@
   <main class="main-wrap">
 
     <!-- Search Bar -->
-    <div class="search-row">
+    <div id="searchRow" class="search-row">
       <input
         id="searchInput"
         type="text"
@@ -1808,7 +1808,6 @@
       const combinedUpper = `${title} ${prevGenre} ${ocrText} ${bannerText}`.toUpperCase();
       const bannerUpper = String(bannerText || "").toUpperCase();
 
-      // 1. Genre detection (keep Simulation for farming/life sims)
       let genre = prevGenre;
       if (FARM_SIM_REGEX.test(title)) {
         genre = "Simulation";
@@ -1855,7 +1854,6 @@
         else if (!genre || genre === gameLike.platform) genre = "Action";
       }
 
-      // 2. Primary category detection
       let category = "action";
       if (players === "2P") {
         category = "two_players";
@@ -2854,6 +2852,9 @@
       rebuildPlatformIndex();
       renderTabs();
       renderGames();
+      const searchRowEl = document.getElementById("searchRow");
+      if (searchRowEl) searchRowEl.classList.remove("hidden");
+      setTimeout(syncTopShellHeight, 120);
     }
 
     // Event Listeners
