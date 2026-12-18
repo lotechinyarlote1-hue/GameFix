@@ -26,7 +26,7 @@
       --phyo-text: #f4f4f5;
       --phyo-muted: #a1a1aa;
       --phyo-dim: #71717a;
-      --header-h: 69px;
+      --top-shell-h: 156px;
     }
 
     * {
@@ -61,14 +61,22 @@
       scrollbar-width: none;
     }
 
-    /* Sticky Top Header */
-    .app-header {
-      position: sticky;
+    /* Fixed Top Shell: Header + Platform Bar + Category Bar (Never scrolls away) */
+    .top-shell {
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 30;
-      background: rgba(18, 18, 22, 0.98);
+      background: rgba(15, 15, 17, 0.98);
       border-bottom: 1px solid var(--phyo-border);
-      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-header {
+      background: var(--phyo-header);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.8);
+      padding: 10px 16px;
     }
 
     .header-inner {
@@ -95,8 +103,8 @@
     }
 
     .logo-img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 9999px;
       object-fit: cover;
       border: 2px solid var(--phyo-red);
@@ -159,14 +167,8 @@
       background: #3f3f46;
     }
 
-    /* Sticky Platform + Category Filter Bars directly under Header */
-    .filter-sticky {
-      position: sticky;
-      top: var(--header-h);
-      z-index: 25;
-      background: rgba(15, 15, 17, 0.98);
+    .filter-bars {
       padding: 8px 16px;
-      border-bottom: 1px solid rgba(39, 39, 42, 0.9);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -179,14 +181,13 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-right: 16px;
     }
 
     /* Main Container */
     .main-wrap {
       max-width: 1152px;
       margin: 0 auto;
-      padding: 10px 32px 16px 16px;
+      padding: calc(var(--top-shell-h) + 10px) 32px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -451,7 +452,7 @@
     .fast-scroll-track {
       position: fixed;
       right: 4px;
-      top: 128px;
+      top: calc(var(--top-shell-h) + 12px);
       bottom: 64px;
       width: 28px;
       z-index: 40;
@@ -959,39 +960,40 @@
 </head>
 <body>
 
-  <!-- Sticky Top Header (Stays pinned) -->
-  <header id="appHeader" class="app-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <label class="logo-label" title="Change Logo">
-          <img
-            id="brandLogoImg"
-            src="logo.png"
-            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2240%22 fill=%22%23e60000%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2236%22 font-weight=%22bold%22>P</text></svg>'"
-            alt="PHYO Logo"
-            class="logo-img"
-          />
-          <input id="logoInput" type="file" accept="image/*" class="hidden" />
-        </label>
-        <div style="min-width: 0;">
-          <h1 class="brand-title">
-            <span class="brand-accent">PHYO</span> Game Album
-          </h1>
-          <p class="brand-sub">Game Catalog • Category Browser</p>
+  <!-- Pinned Top Shell: Header + Platform Bar + Category Bar -->
+  <div id="topShell" class="top-shell">
+    <header id="appHeader" class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <label class="logo-label" title="Change Logo">
+            <img
+              id="brandLogoImg"
+              src="logo.png"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2240%22 fill=%22%23e60000%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2236%22 font-weight=%22bold%22>P</text></svg>'"
+              alt="PHYO Logo"
+              class="logo-img"
+            />
+            <input id="logoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div style="min-width: 0;">
+            <h1 class="brand-title">
+              <span class="brand-accent">PHYO</span> Game Album
+            </h1>
+            <p class="brand-sub">Game Catalog • Category Browser</p>
+          </div>
         </div>
+
+        <button id="openSettingsBtn" type="button" class="btn-primary">
+          ⚙ Settings
+        </button>
       </div>
+    </header>
 
-      <button id="openSettingsBtn" type="button" class="btn-primary">
-        ⚙ Settings
-      </button>
-    </div>
-  </header>
-
-  <!-- Sticky Platform + Category Filter Bars (Stay pinned directly below Header) -->
-  <div class="filter-sticky">
-    <div class="filter-inner">
-      <div id="platformTabs" class="pill-row no-scrollbar"></div>
-      <div id="categoryPills" class="pill-row no-scrollbar"></div>
+    <div class="filter-bars">
+      <div class="filter-inner">
+        <div id="platformTabs" class="pill-row no-scrollbar"></div>
+        <div id="categoryPills" class="pill-row no-scrollbar"></div>
+      </div>
     </div>
   </div>
 
@@ -1401,19 +1403,11 @@
     let lastBackupFileName = "";
     let isExportingBackup = false;
 
-    function syncStickyOffsets() {
-      const header = document.getElementById("appHeader");
-      const filterSticky = document.querySelector(".filter-sticky");
-      const fastTrack = document.getElementById("fastScrollTrack");
-      if (!header) return;
-
-      const headerH = Math.round(header.getBoundingClientRect().height);
-      document.documentElement.style.setProperty("--header-h", `${headerH}px`);
-
-      const filterH = filterSticky ? Math.round(filterSticky.getBoundingClientRect().height) : 44;
-      if (fastTrack) {
-        fastTrack.style.top = `${headerH + filterH + 12}px`;
-      }
+    function syncTopShellHeight() {
+      const shell = document.getElementById("topShell");
+      if (!shell) return;
+      const h = Math.round(shell.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
     }
 
     function usesFullOcr(platform) {
@@ -1967,7 +1961,7 @@
       if (!shouldShowCategoryBar(activePlatform)) {
         catEl.classList.add("hidden");
         catEl.innerHTML = "";
-        syncStickyOffsets();
+        syncTopShellHeight();
         return;
       }
 
@@ -1986,7 +1980,7 @@
         });
       });
 
-      syncStickyOffsets();
+      syncTopShellHeight();
     }
 
     function matchesCategory(g, catId) {
@@ -2119,7 +2113,7 @@
         });
       }
 
-      syncStickyOffsets();
+      syncTopShellHeight();
       updateFastScrollThumb();
     }
 
@@ -2563,7 +2557,7 @@
     });
 
     window.addEventListener("resize", () => {
-      syncStickyOffsets();
+      syncTopShellHeight();
       updateFastScrollThumb();
     });
 
@@ -2655,7 +2649,7 @@
 
     async function initApp() {
       populatePlatformSelects();
-      syncStickyOffsets();
+      syncTopShellHeight();
       db = await openDB();
       const savedLogo = await getMeta("customLogo");
       if (savedLogo) {
