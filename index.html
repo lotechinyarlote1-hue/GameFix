@@ -29,9 +29,7 @@
       --top-shell-h: 156px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -49,23 +47,14 @@
       -webkit-user-select: none;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .top-shell {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 30;
       background: rgba(15, 15, 17, 0.72);
       backdrop-filter: blur(10px);
@@ -123,9 +112,7 @@
       text-overflow: ellipsis;
     }
 
-    .brand-accent {
-      color: var(--phyo-red);
-    }
+    .brand-accent { color: var(--phyo-red); }
 
     .brand-sub {
       margin: 2px 0 0;
@@ -148,9 +135,7 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--phyo-red-hover);
-    }
+    .btn-primary:hover { background: var(--phyo-red-hover); }
 
     .btn-secondary {
       background: rgba(39, 39, 42, 0.85);
@@ -164,9 +149,7 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-secondary:hover {
-      background: #3f3f46;
-    }
+    .btn-secondary:hover { background: #3f3f46; }
 
     .filter-bars {
       background: rgba(15, 15, 17, 0.56);
@@ -213,13 +196,8 @@
       outline: none;
     }
 
-    .search-input::placeholder {
-      color: var(--phyo-dim);
-    }
-
-    .search-input:focus {
-      border-color: var(--phyo-red);
-    }
+    .search-input::placeholder { color: var(--phyo-dim); }
+    .search-input:focus { border-color: var(--phyo-red); }
 
     .progress-box {
       background: var(--phyo-card);
@@ -328,21 +306,13 @@
     }
 
     @media (min-width: 640px) {
-      .game-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-
     @media (min-width: 768px) {
-      .game-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+      .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-
     @media (min-width: 1024px) {
-      .game-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
+      .game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
 
     .game-card {
@@ -372,8 +342,7 @@
 
     .badge-code {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 8px; left: 8px;
       padding: 2px 8px;
       border-radius: 6px;
       background: rgba(0, 0, 0, 0.82);
@@ -384,8 +353,7 @@
 
     .badge-platform {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 8px; right: 8px;
       padding: 2px 8px;
       border-radius: 6px;
       background: rgba(230, 0, 0, 0.92);
@@ -394,9 +362,7 @@
       color: #ffffff;
     }
 
-    .card-body {
-      padding: 10px;
-    }
+    .card-body { padding: 10px; }
 
     .card-title {
       margin: 0;
@@ -514,9 +480,7 @@
 
     .app-footer {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       z-index: 30;
       background: rgba(20, 20, 24, 0.96);
       border-top: 1px solid var(--phyo-border);
@@ -567,8 +531,7 @@
 
     .settings-drawer {
       position: fixed;
-      top: 0;
-      right: 0;
+      top: 0; right: 0;
       height: 100%;
       width: 42vw;
       min-width: 195px;
@@ -584,9 +547,7 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .settings-drawer.closed {
-      transform: translateX(100%);
-    }
+    .settings-drawer.closed { transform: translateX(100%); }
 
     .drawer-head {
       display: flex;
@@ -597,11 +558,7 @@
       margin-bottom: 10px;
     }
 
-    .drawer-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    .drawer-title { font-size: 13px; font-weight: 700; color: #ffffff; }
 
     .icon-close {
       background: transparent;
@@ -611,10 +568,7 @@
       cursor: pointer;
       padding: 2px 6px;
     }
-
-    .icon-close:hover {
-      color: #ffffff;
-    }
+    .icon-close:hover { color: #ffffff; }
 
     .drawer-stack {
       display: flex;
@@ -635,10 +589,7 @@
       color: #f4f4f5;
       display: block;
     }
-
-    .drawer-btn:hover {
-      background: var(--phyo-surface);
-    }
+    .drawer-btn:hover { background: var(--phyo-surface); }
 
     .drawer-btn.amber {
       background: rgba(217, 119, 6, 0.2);
@@ -668,11 +619,7 @@
       gap: 6px;
     }
 
-    .backup-label {
-      font-size: 10px;
-      color: var(--phyo-muted);
-      font-weight: 600;
-    }
+    .backup-label { font-size: 10px; color: var(--phyo-muted); font-weight: 600; }
 
     .dark-select, .dark-input {
       width: 100%;
@@ -684,10 +631,7 @@
       color: #ffffff;
       outline: none;
     }
-
-    .dark-select:focus, .dark-input:focus {
-      border-color: var(--phyo-red);
-    }
+    .dark-select:focus, .dark-input:focus { border-color: var(--phyo-red); }
 
     .btn-emerald {
       width: 100%;
@@ -700,10 +644,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .btn-emerald:hover {
-      background: #059669;
-    }
+    .btn-emerald:hover { background: #059669; }
 
     .backup-status-box {
       margin-top: 8px;
@@ -728,10 +669,7 @@
       color: var(--phyo-muted);
     }
 
-    .backup-btn-row {
-      display: flex;
-      gap: 6px;
-    }
+    .backup-btn-row { display: flex; gap: 6px; }
 
     .modal-backdrop {
       position: fixed;
@@ -756,9 +694,7 @@
       overflow: hidden;
     }
 
-    .modal-card.wide {
-      max-width: 680px;
-    }
+    .modal-card.wide { max-width: 680px; }
 
     .modal-head {
       display: flex;
@@ -768,12 +704,7 @@
       border-bottom: 1px solid var(--phyo-border);
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    .modal-title { margin: 0; font-size: 15px; font-weight: 700; color: #ffffff; }
 
     .modal-body {
       padding: 14px 16px;
@@ -948,9 +879,7 @@
       margin-bottom: 2px;
     }
 
-    .detail-size-val {
-      color: #ff4d4d;
-    }
+    .detail-size-val { color: #ff4d4d; }
   </style>
 </head>
 <body>
@@ -992,7 +921,7 @@
   </div>
 
   <main class="main-wrap">
-    <div id="searchRow" class="search-row hidden">
+    <div id="searchRow" class="search-row">
       <input
         id="searchInput"
         type="text"
@@ -1147,4 +1076,1913 @@
 
       <div class="modal-body">
         <div class="preview-box">
-          <img id="
+          <img id="editCoverPreview" src="" alt="Cover Preview" class="preview-img" />
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+            <button id="rotateCover90Btn" type="button" class="btn-secondary">↻ Rotate 90°</button>
+            <button id="scanSingleEditBtn" type="button" class="btn-mini amber">Scan Cover</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Code</label>
+            <input id="editCodeInput" name="code" required class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Platform</label>
+            <select id="editGamePlatformSelect" name="platform" class="dark-select"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Game Title</label>
+          <input id="editTitleInput" name="title" required class="dark-input" />
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label">Size (GB)</label>
+            <input id="editSizeInput" name="sizeGb" type="number" step="0.1" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Genre</label>
+            <input id="editGenreInput" name="genre" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Players</label>
+            <select id="editPlayersInput" name="players" class="dark-select">
+              <option value="1P">1P</option>
+              <option value="2P">2P</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Category</label>
+          <select id="editCategoryInput" name="category" class="dark-select">
+            <option value="story">Story Mode</option>
+            <option value="two_players">2 Players</option>
+            <option value="shooting">Shooting</option>
+            <option value="racing">Racing</option>
+            <option value="kids_10">Kids 10 & Under</option>
+            <option value="under_18">Age / 18+</option>
+            <option value="popular">Popular Games</option>
+            <option value="rpg">RPG</option>
+            <option value="action">Action</option>
+            <option value="adventure">Adventure</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="sports">Sports</option>
+            <option value="horror">Horror</option>
+            <option value="fighting">Fighting</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div id="detailCard" class="modal-card">
+      <div class="modal-head">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="detailCode" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--phyo-red); color: #fff;"></span>
+          <span id="detailPlatform" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--phyo-surface); color: #e4e4e7;"></span>
+          <span id="detailCounter" style="font-size: 12px; color: var(--phyo-muted);"></span>
+        </div>
+        <button id="closeDetailBtn" type="button" class="icon-close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <img id="detailImg" src="" alt="Game Cover" class="detail-img" />
+        <h2 id="detailTitle" style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff;"></h2>
+        <div class="grid-2">
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Genre</span>
+            <strong id="detailGenre"></strong>
+          </div>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Size</span>
+            <strong id="detailSize" class="detail-size-val"></strong>
+          </div>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Players</span>
+            <strong id="detailPlayers"></strong>
+          </div>
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Category</span>
+            <strong id="detailCategory"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="addModal" class="modal-backdrop hidden">
+    <form id="addGameForm" class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Add Game</h3>
+        <button id="closeAddBtn" type="button" class="icon-close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Code (e.g. P50020 / S001 / DG-001)</label>
+            <input name="code" required class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Platform</label>
+            <select id="addPlatformSelect" name="platform" class="dark-select"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Game Title</label>
+          <input name="title" required class="dark-input" />
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field-label">Size (GB)</label>
+            <input name="sizeGb" type="number" step="0.1" value="20" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Genre</label>
+            <input name="genre" value="Action" class="dark-input" />
+          </div>
+          <div>
+            <label class="field-label">Players</label>
+            <select name="players" class="dark-select">
+              <option value="1P">1P</option>
+              <option value="2P">2P</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Category</label>
+          <select name="category" class="dark-select">
+            <option value="story">Story Mode</option>
+            <option value="two_players">2 Players</option>
+            <option value="shooting">Shooting</option>
+            <option value="racing">Racing</option>
+            <option value="kids_10">Kids 10 & Under</option>
+            <option value="under_18">Age / 18+</option>
+            <option value="popular">Popular Games</option>
+            <option value="rpg">RPG</option>
+            <option value="action">Action</option>
+            <option value="adventure">Adventure</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="sports">Sports</option>
+            <option value="horror">Horror</option>
+            <option value="fighting">Fighting</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label">Cover Image</label>
+          <input id="newGameCoverInput" type="file" accept="image/*" style="font-size: 12px; color: #d4d4d8;" />
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+          Save Game
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const DB_NAME = "PHYO_GAME_ALBUM_DB";
+    const DB_VERSION = 1;
+    const STORE_GAMES = "games";
+    const STORE_META = "meta";
+
+    const PLATFORMS = ["PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
+    const CONSOLE_PLATFORMS = PLATFORMS.slice();
+    const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4"]);
+    const CATEGORY_BAR_PLATFORMS = new Set(["PS5", "PS4"]);
+
+    const CATEGORIES = [
+      { id: "all", label: "All Games" },
+      { id: "story", label: "Story Mode" },
+      { id: "two_players", label: "2 Players" },
+      { id: "shooting", label: "Shooting" },
+      { id: "racing", label: "Racing" },
+      { id: "kids_10", label: "Kids 10 & Under" },
+      { id: "under_18", label: "Age / 18+" },
+      { id: "popular", label: "Popular Games" },
+      { id: "rpg", label: "RPG" },
+      { id: "action", label: "Action" },
+      { id: "adventure", label: "Adventure" },
+      { id: "puzzle", label: "Puzzle" },
+      { id: "sports", label: "Sports" },
+      { id: "horror", label: "Horror" },
+      { id: "fighting", label: "Fighting" }
+    ];
+
+    const POPULAR_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|ELDEN\s*RING|CYBERPUNK|SPIDER-?MAN|GTA|GRAND\s*THEFT\s*AUTO|CALL\s*OF\s*DUTY|BLACK\s*OPS|MODERN\s*WARFARE|FC\s*2\d|FIFA|MINECRAFT|WITCHER|FINAL\s*FANTASY|UNCHARTED|HORIZON|DEATH\s*STRANDING|RESIDENT\s*EVIL|MONSTER\s*HUNTER|DRAGON\s*BALL|TEKKEN|MORTAL\s*KOMBAT|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|BLOODBORNE|DEMON'?S?\s*SOULS|ALAN\s*WAKE|SILENT\s*HILL)\b/i;
+
+    const STORY_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|UNCHARTED|HORIZON|DEATH\s*STRANDING|WITCHER|FINAL\s*FANTASY|PERSONA|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|CYBERPUNK|ALAN\s*WAKE|CONTROL|PLAGUE\s*A?TALE|DISHONORED|MAFIA|YAKUZA|LIKE\s*A\s*DRAGON|DETROIT|HEAVY\s*RAIN|LIFE\s*IS\s*STRANGE|STAR\s*WARS\s*JEDI|CHRONICLES|TALES|STORY)\b/i;
+
+    const FARM_SIM_REGEX = /\b(?:STORY\s*OF\s*SEASONS|HARVEST\s*MOON|RUNE\s*FACTORY|FARMING\s*SIMULATOR|STARDEW)\b/i;
+
+    const DEFAULT_GAMES = [
+      { id: "4001", code: "4001", platform: "PS4", title: "Call of Duty Black Ops 3 DLC", sizeGb: 95, genre: "Shooter FPS", players: "2P", category: "two_players", coverDataUrl: "" },
+      { id: "4002", code: "4002", platform: "PS4", title: "Dishonored 2", sizeGb: 35, genre: "Adventure FPS", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4003", code: "4003", platform: "PS4", title: "Dead Rising 2", sizeGb: 8, genre: "Adventure", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4004", code: "4004", platform: "PS4", title: "Dragon Ball Xenoverse 2", sizeGb: 11, genre: "Action", players: "2P", category: "two_players", coverDataUrl: "" },
+      { id: "4005", code: "4005", platform: "PS4", title: "Alien Isolation", sizeGb: 18, genre: "Action FPS", players: "1P", category: "story", coverDataUrl: "" },
+      { id: "4006", code: "4006", platform: "PS4", title: "Batman Return to Arkham", sizeGb: 18, genre: "Action", players: "1P", category: "popular", coverDataUrl: "" },
+      { id: "4007", code: "4007", platform: "PS4", title: "God of War 3", sizeGb: 40, genre: "Action", players: "1P", category: "popular", coverDataUrl: "" },
+      { id: "4008", code: "4008", platform: "PS4", title: "Assetto Corsa", sizeGb: 12, genre: "Racing", players: "1P", category: "racing", coverDataUrl: "" },
+      { id: "4009", code: "4009", platform: "PS4", title: "Sniper Elite 4", sizeGb: 30, genre: "Shooter TPS", players: "2P", category: "two_players", coverDataUrl: "" },
+      { id: "4010", code: "4010", platform: "PS4", title: "Rise of the Tomb Raider 20 Year Celebration", sizeGb: 16, genre: "Action", players: "1P", category: "story", coverDataUrl: "" }
+    ];
+
+    const PAGE_SIZE = 60;
+    const SEARCH_RENDER_LIMIT = 120;
+
+    let db = null;
+    let games = [];
+    let gamesByPlatform = new Map();
+    let activePlatform = "PS4";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let showAllSearchResults = false;
+    let renderLimit = PAGE_SIZE;
+    let pendingDragPct = null;
+    let searchDebounceTimer = null;
+    let editingGameId = null;
+    let editingCoverDataUrl = "";
+    let currentDetailList = [];
+    let currentDetailIndex = -1;
+    let ocrWorker = null;
+    let stopScanRequested = false;
+    let renderTimer = null;
+    let renderToken = 0;
+    let lastBackupBlob = null;
+    let lastBackupFileName = "";
+    let isExportingBackup = false;
+
+    function syncTopShellHeight() {
+      const shell = document.getElementById("topShell");
+      if (!shell) return;
+      const h = Math.round(shell.getBoundingClientRect().height);
+      const prev = document.documentElement.style.getPropertyValue("--top-shell-h");
+      if (prev !== `${h}px`) {
+        document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
+      }
+    }
+
+    function usesFullOcr(platform) { return FULL_OCR_PLATFORMS.has(platform); }
+    function shouldShowCategoryBar(platform) { return CATEGORY_BAR_PLATFORMS.has(platform); }
+
+    function normalizeCodePattern(rawCode, platform = "") {
+      const s = String(rawCode || "").trim().toUpperCase();
+      if (!s) return "";
+      const dgMatch = s.match(/^DG\s*[-_\s]*(\d+)$/);
+      if (dgMatch) return `DG-${dgMatch[1]}`;
+      const ps2Match = s.match(/^PS\s*2\s*[-_\s]*(\d+)$/);
+      if (ps2Match) return `PS2-${ps2Match[1]}`;
+      const ps5Match = s.match(/^P\s*5\s*[-_\s]*(\d+)$/);
+      if (ps5Match) return `P5${ps5Match[1]}`;
+      const vtMatch = s.match(/^VT\s*[-_\s]*(\d+)$/);
+      if (vtMatch) return `VT${vtMatch[1]}`;
+      const swMatch = s.match(/^S\s*[-_\s]*(\d+)$/);
+      if (swMatch) return `S${swMatch[1]}`;
+      const pspMatch = s.match(/^P\s*[-_\s]*(\d+)$/);
+      if (pspMatch) return `P${pspMatch[1]}`;
+      return s.replace(/\s+/g, "");
+    }
+
+    function stripLeadingCodeFromTitle(rawTitle, code = "") {
+      let t = String(rawTitle || "").replace(/_/g, " ").trim();
+      if (!t) return "";
+      const prefixPatterns = [
+        /^(?:DG|PS\s*2|P\s*5|VT|S|P)\s*(?:[-–—_]\s*|\s+)?\d+\s*[-–—:|]*\s*/i,
+        /^\d{2,}\s*[-–—:|]*\s*/
+      ];
+      for (const pat of prefixPatterns) t = t.replace(pat, "").trim();
+      if (code) {
+        const escapedCode = String(code).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        t = t.replace(new RegExp(`^${escapedCode}\\s*[-–—:|]*\\s*`, "i"), "").trim();
+      }
+      return t;
+    }
+
+    function parseCodeAndTitleFromFileName(fileName, fallbackIndex = 0, platform = "PS4") {
+      const baseName = String(fileName || "").replace(/\.[^/.]+$/, "").trim();
+      const platformCodePatterns = [
+        /^(DG\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(PS\s*2\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(P\s*5\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(VT\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(S\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(P\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
+        /^(\d{2,})\s*(.*)$/
+      ];
+      for (const pat of platformCodePatterns) {
+        const m = baseName.match(pat);
+        if (m) {
+          const codeTokenMatch = baseName.match(/^(DG\s*[-_\s]*\d+|PS\s*2\s*[-_\s]*\d+|P\s*5\s*[-_\s]*\d+|VT\s*[-_\s]*\d+|S\s*[-_\s]*\d+|P\s*[-_\s]*\d+|\d{2,})/i);
+          const rawCode = codeTokenMatch ? codeTokenMatch[1] : m[1];
+          const code = normalizeCodePattern(rawCode, platform);
+          const afterCode = baseName.slice(rawCode.length).trim();
+          const title = stripLeadingCodeFromTitle(afterCode, code);
+          return { code, title, hasExplicitTitle: Boolean(title) };
+        }
+      }
+      const cleanTitle = stripLeadingCodeFromTitle(baseName, "") || `Game ${fallbackIndex + 1}`;
+      return { code: String(fallbackIndex + 1).padStart(3, "0"), title: cleanTitle, hasExplicitTitle: true };
+    }
+
+    function extractCodeFromText(text, fallbackCode = "", platform = "PS4") {
+      const upper = String(text || "").toUpperCase();
+      if (platform === "PS5") {
+        const ps5Match = upper.match(/\bP\s*5\s*[-_\s]*(\d{3,6})\b/);
+        if (ps5Match) return `P5${ps5Match[1]}`;
+      }
+      return normalizeCodePattern(fallbackCode, platform);
+    }
+
+    function extractTitleFromOcrText(ocrText, fallbackTitle = "", detectedCode = "") {
+      if (fallbackTitle && fallbackTitle.trim()) {
+        return stripLeadingCodeFromTitle(fallbackTitle.trim(), detectedCode) || fallbackTitle.trim();
+      }
+      const lines = String(ocrText || "")
+        .split(/\r?\n/)
+        .map((l) => l.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      const noiseRegex = /^(?:PS5|PS4|ACTION|SHOOTER|SHOOTING|RACING|RPG|ADVENTURE|PUZZLE|SPORTS?|HORROR|FIGHTING|STORY MODE|2 PLAYERS?|POPULAR GAMES|MATURE\s*\d*\+?|PEGI\s*\d+|ESRB|[EMRT]\b|JEUNES ADULTES\s*\d*\+?|ASOBO|STUDIO|FOCUS|ENTERTAINMENT|INTERACTIVE|\d+(?:\.\d+)?\s*GB?|\d+P|\d+\.\d{2}|P5\d{3,6}|\d+)$/i;
+      const goodLines = [];
+      for (const line of lines) {
+        const cleaned = stripLeadingCodeFromTitle(line, detectedCode)
+          .replace(/\b\d{1,3}(?:\.\d+)?\s*GB?\b/ig, "")
+          .replace(/\b[12]P\b/ig, "")
+          .replace(/\b\d+\.\d{2}\b/g, "")
+          .replace(/^[-_=•|]+|[-_=•|]+$/g, "")
+          .trim();
+        if (cleaned.length >= 2 && /[A-Z0-9]/i.test(cleaned) && !noiseRegex.test(cleaned)) {
+          goodLines.push(cleaned);
+        }
+      }
+      if (goodLines.length > 0) {
+        return stripLeadingCodeFromTitle(goodLines.slice(0, 3).join(" ").replace(/\s+/g, " ").trim(), detectedCode);
+      }
+      return detectedCode || "Untitled Game";
+    }
+
+    function populatePlatformSelects() {
+      const addSelect = document.getElementById("addPlatformSelect");
+      const editSelect = document.getElementById("editPlatformSelect");
+      const editGamePlatformSelect = document.getElementById("editGamePlatformSelect");
+      const backupSelect = document.getElementById("backupPlatformSelect");
+      const consoleOpts = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      if (addSelect) addSelect.innerHTML = consoleOpts;
+      if (editSelect) editSelect.innerHTML = consoleOpts;
+      if (editGamePlatformSelect) editGamePlatformSelect.innerHTML = consoleOpts;
+      if (backupSelect) {
+        backupSelect.innerHTML = [
+          ...CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p} Only</option>`),
+          `<option value="All">All Platforms (Large)</option>`
+        ].join("");
+      }
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_GAMES)) {
+            database.createObjectStore(STORE_GAMES, { keyPath: "id" });
+          }
+          if (!database.objectStoreNames.contains(STORE_META)) {
+            database.createObjectStore(STORE_META, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putGame(game) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        tx.objectStore(STORE_GAMES).put(game);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function putGamesBatch(list) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        const store = tx.objectStore(STORE_GAMES);
+        for (const item of list) store.put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function deleteGameFromDB(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        tx.objectStore(STORE_GAMES).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function deleteGamesBatchFromDB(ids) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readwrite");
+        const store = tx.objectStore(STORE_GAMES);
+        for (const id of ids) store.delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAllGamesFromDB() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_GAMES, "readonly");
+        const req = tx.objectStore(STORE_GAMES).getAll();
+        req.onsuccess = () => resolve((req.result || []).filter((g) => g.platform !== "Xbox"));
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function setMeta(key, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_META, "readwrite");
+        tx.objectStore(STORE_META).put({ key, value });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getMeta(key) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_META, "readonly");
+        const req = tx.objectStore(STORE_META).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function compareGamesByCode(a, b) {
+      const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
+      const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
+      if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) return numA - numB;
+      return String(a.code || "").localeCompare(String(b.code || ""), undefined, { numeric: true });
+    }
+
+    function rebuildPlatformIndex() {
+      const map = new Map();
+      for (const p of PLATFORMS) map.set(p, []);
+      for (const g of games) {
+        if (!g || g.platform === "Xbox") continue;
+        const p = g.platform || "PS4";
+        if (!map.has(p)) map.set(p, []);
+        map.get(p).push(g);
+      }
+      for (const arr of map.values()) arr.sort(compareGamesByCode);
+      gamesByPlatform = map;
+    }
+
+    function compressImageFile(file, maxWidth = 360, quality = 0.55) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(reader.result);
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            try { resolve(canvas.toDataURL("image/jpeg", quality)); }
+            catch { resolve(reader.result); }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function rotateDataUrl90(dataUrl) {
+      return new Promise((resolve, reject) => {
+        if (!dataUrl) return reject(new Error("No cover image available."));
+        const img = new Image();
+        img.onerror = () => reject(new Error("Failed to load image for rotation."));
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.height;
+          canvas.height = img.width;
+          const ctx = canvas.getContext("2d");
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate((90 * Math.PI) / 180);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+          try { resolve(canvas.toDataURL("image/jpeg", 0.72)); }
+          catch (err) { reject(err); }
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function prepareFullCoverForOcr(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onerror = () => resolve(null);
+        img.onload = () => {
+          const maxW = 750;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.filter = "contrast(135%) grayscale(100%)";
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function prepareTopBannerForOcr(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onerror = () => resolve(null);
+        img.onload = () => {
+          const cropW = img.width;
+          const cropH = Math.max(48, Math.round(img.height * 0.24));
+          const targetW = 1000;
+          const scale = targetW / Math.max(1, cropW);
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = Math.max(90, Math.round(cropH * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.filter = "contrast(170%) brightness(112%) grayscale(100%)";
+          ctx.drawImage(img, 0, 0, cropW, cropH, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.85));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function extractSizeGbFlexible(combinedUpper) {
+      const matches = [...combinedUpper.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*G(?:B)?(?:\b|(?=[^A-Z0-9]))/gi)];
+      for (const m of matches) {
+        const val = parseFloat(m[1]);
+        if (val > 0 && val < 500) return val;
+      }
+      return 0;
+    }
+
+    function classifyGameRecord(gameLike, ocrText = "", bannerText = "") {
+      const title = String(gameLike.title || "");
+      const prevGenre = String(gameLike.genre || "");
+      const sizeGb = Number(gameLike.sizeGb) || 0;
+      const players = gameLike.players === "2P" ? "2P" : "1P";
+      const combinedUpper = `${title} ${prevGenre} ${ocrText} ${bannerText}`.toUpperCase();
+      const bannerUpper = String(bannerText || "").toUpperCase();
+
+      let genre = prevGenre;
+      if (FARM_SIM_REGEX.test(title)) {
+        genre = "Simulation";
+      } else {
+        const explicitGenreRules = [
+          { regex: /\b(?:SHOOTER|SHOOTING|FPS|TPS|SNIPER)\b/, label: "Shooter" },
+          { regex: /\b(?:RACING|RALLY|DRIVING|MOTORSPORT)\b/, label: "Racing" },
+          { regex: /\b(?:RPG|JRPG|ACTION RPG)\b/, label: "RPG" },
+          { regex: /\b(?:HORROR|SURVIVAL)\b/, label: "Horror" },
+          { regex: /\b(?:FIGHTING)\b/, label: "Fighting" },
+          { regex: /\b(?:SPORTS?|FOOTBALL|SOCCER)\b/, label: "Sports" },
+          { regex: /\b(?:PUZZLE)\b/, label: "Puzzle" },
+          { regex: /\b(?:ADVENTURE)\b/, label: "Adventure" },
+          { regex: /\b(?:ACTION)\b/, label: "Action" }
+        ];
+        let matched = "";
+        for (const r of explicitGenreRules) {
+          if (r.regex.test(bannerUpper)) { matched = r.label; break; }
+        }
+        if (!matched) {
+          const titleGenreRules = [
+            { regex: /\b(?:CALL OF DUTY|BATTLEFIELD|DOOM|METRO|FAR CRY|WOLFENSTEIN|SNIPER|SHOOTER|FPS|TPS)\b/i, label: "Shooter" },
+            { regex: /\b(?:GRAN TURISMO|NEED FOR SPEED|ASSETTO|DIRT|F1|CREW|BURNOUT|MOTO|RACING|RALLY)\b/i, label: "Racing" },
+            { regex: /\b(?:WITCHER|PERSONA|FINAL FANTASY|ELDER SCROLLS|FALLOUT|DARK SOULS|BLOODBORNE|MONSTER HUNTER|RPG)\b/i, label: "RPG" },
+            { regex: /\b(?:RESIDENT EVIL|SILENT HILL|ALIEN|OUTLAST|EVIL WITHIN|HORROR)\b/i, label: "Horror" },
+            { regex: /\b(?:TEKKEN|STREET FIGHTER|MORTAL KOMBAT|DRAGON BALL|GUILTY GEAR|SOULCALIBUR|FIGHTING)\b/i, label: "Fighting" },
+            { regex: /\b(?:FIFA|PES|FC\s*2\d|BASKETBALL|NBA|WWE|UFC|GOLF|TENNIS|SPORTS?)\b/i, label: "Sports" },
+            { regex: /\b(?:UNCHARTED|TOMB RAIDER|LAST OF US|RED DEAD|PLAGUE TALE|ADVENTURE)\b/i, label: "Adventure" },
+            { regex: /\b(?:LEGO|CRASH|SPYRO|RAYMAN|SONIC|KIDS|FAMILY)\b/i, label: "Kids / Family" },
+            { regex: /\b(?:GOD OF WAR|WUKONG|GHOST OF|SPIDER-?MAN|BATMAN|ACTION)\b/i, label: "Action" }
+          ];
+          for (const r of titleGenreRules) {
+            if (r.regex.test(`${title} ${combinedUpper}`)) { matched = r.label; break; }
+          }
+        }
+        if (matched) genre = matched;
+        else if (!genre || genre === gameLike.platform) genre = "Action";
+      }
+
+      let category = "action";
+      if (players === "2P") category = "two_players";
+      else if (FARM_SIM_REGEX.test(title)) category = "adventure";
+      else if (STORY_TITLE_REGEX.test(title)) category = "story";
+      else if (POPULAR_TITLE_REGEX.test(title) || sizeGb >= 65) category = "popular";
+      else if (/shoot|fps|tps/i.test(genre)) category = "shooting";
+      else if (/racing|rally|driving/i.test(genre)) category = "racing";
+      else if (/rpg/i.test(genre)) category = "rpg";
+      else if (/horror/i.test(genre)) category = "horror";
+      else if (/fight/i.test(genre)) category = "fighting";
+      else if (/sport/i.test(genre)) category = "sports";
+      else if (/puzzle/i.test(genre)) category = "puzzle";
+      else if (/kids|family/i.test(genre)) category = "kids_10";
+      else if (/adventure/i.test(genre)) category = "adventure";
+
+      return { genre, category, players, sizeGb };
+    }
+
+    function parseMetadataFromText(ocrText, titleText = "", bannerText = "") {
+      const combined = `${ocrText || ""} ${titleText || ""}`.replace(/\s+/g, " ").trim();
+      const bannerUpper = String(bannerText || "").replace(/\s+/g, " ").trim().toUpperCase();
+      const upper = combined.toUpperCase();
+      const sizeGb = extractSizeGbFlexible(`${bannerUpper} ${upper}`);
+      let players = "1P";
+      if (/\b(?:2P|1-2P|2-4P|2\s*PLAYERS?|TWO\s*PLAYERS?|CO-?OP|VERSUS|MULTIPLAYER)\b/.test(`${bannerUpper} ${upper}`)) {
+        players = "2P";
+      }
+      const classified = classifyGameRecord({ title: titleText, genre: "", sizeGb, players }, ocrText, bannerText);
+      return { sizeGb, players, genre: classified.genre, category: classified.category };
+    }
+
+    async function getOcrWorker() {
+      if (!navigator.onLine || !window.__tesseractReady || typeof Tesseract === "undefined") return null;
+      if (ocrWorker) return ocrWorker;
+      try {
+        ocrWorker = await Tesseract.createWorker("eng");
+        return ocrWorker;
+      } catch { return null; }
+    }
+
+    async function extractCoverInfoFull(dataUrl, titleText, platform = "PS4", fallbackCode = "") {
+      if (!usesFullOcr(platform)) {
+        return {
+          code: normalizeCodePattern(fallbackCode, platform),
+          title: stripLeadingCodeFromTitle(titleText, fallbackCode),
+          sizeGb: 0, players: "1P", genre: platform, category: "all"
+        };
+      }
+      try {
+        const worker = await getOcrWorker();
+        if (!worker) {
+          return {
+            code: normalizeCodePattern(fallbackCode, platform),
+            title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
+            ...parseMetadataFromText("", titleText, "")
+          };
+        }
+        const bannerPrepared = await prepareTopBannerForOcr(dataUrl);
+        let bannerText = "";
+        if (bannerPrepared) {
+          const bannerRes = await worker.recognize(bannerPrepared);
+          bannerText = bannerRes && bannerRes.data ? bannerRes.data.text : "";
+        }
+        const code = extractCodeFromText(`${bannerText}`, fallbackCode, platform);
+        const parsedBanner = parseMetadataFromText(bannerText, titleText, bannerText);
+        let fullText = "";
+        let title = titleText && titleText.trim() ? stripLeadingCodeFromTitle(titleText.trim(), code) : "";
+        if (!title || !parsedBanner.sizeGb) {
+          const fullPrepared = await prepareFullCoverForOcr(dataUrl);
+          if (fullPrepared) {
+            const fullRes = await worker.recognize(fullPrepared);
+            fullText = fullRes && fullRes.data ? fullRes.data.text : "";
+          }
+          if (!title) title = extractTitleFromOcrText(fullText, "", code);
+        }
+        const finalCode = extractCodeFromText(`${bannerText}\n${fullText}`, code, platform);
+        const finalTitle = stripLeadingCodeFromTitle(title, finalCode) || finalCode || "Untitled Game";
+        const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, finalTitle, bannerText);
+        if (!parsed.sizeGb || parsed.sizeGb <= 0) {
+          const bannerSize = extractSizeGbFlexible(`${bannerText} ${finalTitle || ""}`.toUpperCase());
+          if (bannerSize > 0) parsed.sizeGb = bannerSize;
+        }
+        return { code: finalCode, title: finalTitle, ...parsed };
+      } catch {
+        return {
+          code: normalizeCodePattern(fallbackCode, platform),
+          title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
+          ...parseMetadataFromText("", titleText, "")
+        };
+      }
+    }
+
+    function makePlaceholderCover(game) {
+      const titleEsc = (game.title || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+      const isFullPlat = usesFullOcr(game.platform);
+      const metaLine = isFullPlat
+        ? `#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}`
+        : `#${game.code || ""} • ${game.platform || ""}`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+        <rect width="300" height="420" fill="#18181c"/>
+        <rect width="300" height="56" fill="#00439c"/>
+        <text x="16" y="24" fill="#ffffff" font-size="14" font-weight="bold">${game.platform || "PS4"}</text>
+        <text x="284" y="24" text-anchor="end" fill="#e4e4e7" font-size="12">${isFullPlat ? (game.genre || "Game") : "Catalog"}</text>
+        <text x="16" y="46" fill="#facc15" font-size="13" font-weight="bold">${metaLine}</text>
+        <rect x="18" y="80" width="264" height="280" rx="12" fill="#27272a"/>
+        <text x="150" y="215" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold">${titleEsc.slice(0, 24)}</text>
+        <rect x="18" y="374" width="264" height="30" rx="8" fill="#e60000"/>
+        <text x="150" y="394" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">PHYO GAME ALBUM</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function renderTabs() {
+      const platformEl = document.getElementById("platformTabs");
+      platformEl.innerHTML = PLATFORMS.map((p) => {
+        const active = p === activePlatform;
+        return `<button data-platform="${p}" type="button" class="platform-pill ${active ? "active" : ""}">${p}</button>`;
+      }).join("");
+
+      platformEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextPlat = btn.dataset.platform;
+          if (nextPlat === activePlatform && !searchQuery.trim() && activeCategory === "all") return;
+          activePlatform = nextPlat;
+          showAllSearchResults = false;
+          renderLimit = PAGE_SIZE;
+          pendingDragPct = null;
+          if (!shouldShowCategoryBar(activePlatform)) activeCategory = "all";
+          const backupSel = document.getElementById("backupPlatformSelect");
+          if (backupSel) backupSel.value = activePlatform;
+          platformEl.querySelectorAll("button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.platform === activePlatform);
+          });
+          syncCategoryBar();
+          scheduleRenderGames(true);
+        });
+      });
+
+      syncCategoryBar();
+    }
+
+    function syncCategoryBar() {
+      const catEl = document.getElementById("categoryPills");
+      if (!shouldShowCategoryBar(activePlatform)) {
+        if (!catEl.classList.contains("hidden")) {
+          catEl.classList.add("hidden");
+          catEl.innerHTML = "";
+          syncTopShellHeight();
+        }
+        return;
+      }
+      const wasHidden = catEl.classList.contains("hidden");
+      catEl.classList.remove("hidden");
+      catEl.innerHTML = CATEGORIES.map((c) => {
+        const active = c.id === activeCategory;
+        return `<button data-cat="${c.id}" type="button" class="cat-pill ${active ? "active" : ""}">${c.label}</button>`;
+      }).join("");
+
+      catEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          showAllSearchResults = false;
+          renderLimit = PAGE_SIZE;
+          pendingDragPct = null;
+          catEl.querySelectorAll("button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.cat === activeCategory);
+          });
+          scheduleRenderGames(false);
+        });
+      });
+      if (wasHidden) syncTopShellHeight();
+    }
+
+    function matchesCategory(g, catId) {
+      if (!shouldShowCategoryBar(activePlatform)) return true;
+      if (catId === "all") return true;
+      const title = String(g.title || "");
+      const genre = String(g.genre || "");
+      const isFarmSim = FARM_SIM_REGEX.test(title);
+
+      if (catId === "popular") {
+        return g.category === "popular" || POPULAR_TITLE_REGEX.test(title) || (Number(g.sizeGb) || 0) >= 65;
+      }
+      if (catId === "story") {
+        if (isFarmSim) return false;
+        return g.category === "story" || STORY_TITLE_REGEX.test(title) || /adventure|rpg|horror/i.test(genre);
+      }
+      if (g.category === catId) return true;
+      if (catId === "two_players") return g.players === "2P";
+      if (catId === "shooting") return /shoot|fps|tps/i.test(genre);
+      if (catId === "racing") return /racing|rally|driving/i.test(genre);
+      if (catId === "kids_10") return /kids|family|lego|crash|spyro|sonic/i.test(`${genre} ${title}`);
+      if (catId === "rpg") return /rpg/i.test(genre);
+      if (catId === "action") return /action/i.test(genre);
+      if (catId === "adventure") return /adventure|simulation/i.test(genre);
+      if (catId === "puzzle") return /puzzle/i.test(genre);
+      if (catId === "sports") return /sport|football|soccer|fifa|fc/i.test(genre);
+      if (catId === "horror") return /horror/i.test(genre);
+      if (catId === "fighting") return /fight/i.test(genre);
+      return false;
+    }
+
+    async function reclassifyCurrentPlatformFast() {
+      const targetPlat = usesFullOcr(activePlatform) ? activePlatform : "PS5";
+      const targets = games.filter((g) => g.platform === targetPlat);
+      if (!targets.length) {
+        alert(`No games found in ${targetPlat}.`);
+        return;
+      }
+      const updated = [];
+      for (const g of targets) {
+        const res = classifyGameRecord(g);
+        g.genre = res.genre;
+        g.category = res.category;
+        updated.push(g);
+      }
+      await putGamesBatch(updated);
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      alert(`Re-classified ${updated.length} ${targetPlat} game(s) by title & metadata.`);
+    }
+
+    function getFilteredGames() {
+      const platformList = gamesByPlatform.get(activePlatform) || [];
+      const q = searchQuery.trim().toLowerCase();
+      const needCat = shouldShowCategoryBar(activePlatform) && activeCategory !== "all";
+      if (!needCat && !q) return platformList;
+      return platformList.filter((g) => {
+        if (needCat && !matchesCategory(g, activeCategory)) return false;
+        if (!q) return true;
+        return (
+          String(g.code || "").toLowerCase().includes(q) ||
+          String(g.title || "").toLowerCase().includes(q) ||
+          String(g.genre || "").toLowerCase().includes(q) ||
+          String(g.players || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function updateFooter(shownCount, totalCount) {
+      document.getElementById("footerPlatformBadge").textContent = activePlatform;
+      if (shownCount !== totalCount) {
+        document.getElementById("footerCountText").textContent = `${shownCount} / ${totalCount} games`;
+      } else {
+        document.getElementById("footerCountText").textContent = `${totalCount} ${totalCount === 1 ? "game" : "games"}`;
+      }
+    }
+
+    function scheduleRenderGames(resetScroll = false) {
+      if (renderTimer) clearTimeout(renderTimer);
+      const token = ++renderToken;
+      if (resetScroll && window.scrollY > 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+      renderTimer = setTimeout(() => {
+        if (token !== renderToken) return;
+        requestAnimationFrame(() => {
+          if (token !== renderToken) return;
+          renderGames();
+        });
+      }, 0);
+    }
+
+    function formatCardSubtitle(g) {
+      if (usesFullOcr(g.platform)) {
+        return `${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}`;
+      }
+      return `${g.platform || "Game"} • ${g.code || ""}`;
+    }
+
+    function escapeAttr(val) {
+      return String(val || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("gameGrid");
+      const fullList = getFilteredGames();
+      const hasSearch = Boolean(searchQuery.trim());
+      const cap = hasSearch ? (showAllSearchResults ? fullList.length : SEARCH_RENDER_LIMIT) : renderLimit;
+      const visibleList = fullList.length > cap ? fullList.slice(0, cap) : fullList;
+
+      currentDetailList = visibleList;
+      updateFooter(visibleList.length, fullList.length);
+
+      if (!visibleList.length) {
+        grid.innerHTML = `<div class="empty-state">No matching games found.</div>`;
+        updateFastScrollThumb();
+        return;
+      }
+
+      const cardsHtml = visibleList.map((g, idx) => {
+        const coverSrc = g.coverDataUrl || makePlaceholderCover(g);
+        const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
+        return `
+          <div class="game-card" data-detail-index="${idx}">
+            <div>
+              <div class="cover-wrap">
+                <img src="${coverSrc}" alt="${escapeAttr(displayTitle)}" class="cover-img" loading="lazy" decoding="async" />
+                <span class="badge-code">${escapeAttr(g.code)}</span>
+                <span class="badge-platform">${escapeAttr(g.platform)}</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${escapeAttr(displayTitle)}</h3>
+                <p class="card-sub">${escapeAttr(formatCardSubtitle(g))}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      let barHtml = "";
+      if (hasSearch && !showAllSearchResults && fullList.length > SEARCH_RENDER_LIMIT) {
+        barHtml = `<div class="show-all-bar">
+          <span>Showing first ${SEARCH_RENDER_LIMIT} of ${fullList.length} matches for smooth typing.</span>
+          <button id="showAllSearchBtn" type="button" class="btn-primary">Show All (${fullList.length})</button>
+        </div>`;
+      } else if (!hasSearch && fullList.length > visibleList.length) {
+        const remaining = fullList.length - visibleList.length;
+        barHtml = `<div class="show-all-bar">
+          <span>Showing ${visibleList.length} of ${fullList.length} games for fast switching.</span>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button id="loadMoreBtn" type="button" class="btn-secondary">+${Math.min(PAGE_SIZE, remaining)} More</button>
+            <button id="showAllPlatformBtn" type="button" class="btn-primary">Show All</button>
+          </div>
+        </div>`;
+      }
+
+      grid.innerHTML = cardsHtml + barHtml;
+
+      const showAllBtn = document.getElementById("showAllSearchBtn");
+      if (showAllBtn) showAllBtn.addEventListener("click", () => { showAllSearchResults = true; scheduleRenderGames(false); });
+
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      if (loadMoreBtn) loadMoreBtn.addEventListener("click", () => { renderLimit += PAGE_SIZE; scheduleRenderGames(false); });
+
+      const showAllPlatBtn = document.getElementById("showAllPlatformBtn");
+      if (showAllPlatBtn) showAllPlatBtn.addEventListener("click", () => { renderLimit = fullList.length; scheduleRenderGames(false); });
+
+      updateFastScrollThumb();
+    }
+
+    document.getElementById("gameGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-detail-index]");
+      if (!card) return;
+      const index = parseInt(card.dataset.detailIndex, 10);
+      if (!Number.isNaN(index)) openDetailByIndex(index);
+    });
+
+    function openDetailByIndex(index) {
+      if (!currentDetailList.length) return;
+      if (index < 0) index = currentDetailList.length - 1;
+      if (index >= currentDetailList.length) index = 0;
+      currentDetailIndex = index;
+      const g = currentDetailList[index];
+      if (!g) return;
+
+      const isFullPlat = usesFullOcr(g.platform);
+      const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
+      const catLabel = (CATEGORIES.find((c) => c.id === g.category) || {}).label || g.category || "-";
+
+      document.getElementById("detailCode").textContent = g.code;
+      document.getElementById("detailPlatform").textContent = g.platform;
+      document.getElementById("detailCounter").textContent = `${index + 1} / ${currentDetailList.length}`;
+      document.getElementById("detailImg").src = g.coverDataUrl || makePlaceholderCover(g);
+      document.getElementById("detailTitle").textContent = displayTitle;
+      document.getElementById("detailGenre").textContent = isFullPlat ? (g.genre || "-") : (g.platform || "-");
+      document.getElementById("detailSize").textContent = isFullPlat ? `${g.sizeGb || 0} GB` : "-";
+      document.getElementById("detailPlayers").textContent = isFullPlat ? (g.players || "1P") : "-";
+      document.getElementById("detailCategory").textContent = isFullPlat ? catLabel : "Code + Title";
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    const detailCard = document.getElementById("detailCard");
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+
+    detailCard.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    detailCard.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) openDetailByIndex(currentDetailIndex + 1);
+        else openDetailByIndex(currentDetailIndex - 1);
+      }
+    }, { passive: true });
+
+    const settingsBackdrop = document.getElementById("settingsBackdrop");
+    const settingsDrawer = document.getElementById("settingsDrawer");
+
+    function openSettingsDrawer() {
+      settingsBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => settingsDrawer.classList.remove("closed"));
+    }
+
+    function closeSettingsDrawer() {
+      settingsDrawer.classList.add("closed");
+      setTimeout(() => {
+        if (settingsDrawer.classList.contains("closed")) {
+          settingsBackdrop.classList.add("hidden");
+        }
+      }, 240);
+    }
+
+    function openEditGameModal(gameId) {
+      const target = games.find((g) => String(g.id) === String(gameId));
+      if (!target) return;
+      editingGameId = target.id;
+      editingCoverDataUrl = target.coverDataUrl || makePlaceholderCover(target);
+      document.getElementById("editCoverPreview").src = editingCoverDataUrl;
+      document.getElementById("editCodeInput").value = target.code || "";
+      document.getElementById("editGamePlatformSelect").value = target.platform || "PS4";
+      document.getElementById("editTitleInput").value = stripLeadingCodeFromTitle(target.title, target.code) || target.title || "";
+      document.getElementById("editSizeInput").value = target.sizeGb || 0;
+      document.getElementById("editGenreInput").value = target.genre || "Action";
+      document.getElementById("editPlayersInput").value = target.players || "1P";
+      document.getElementById("editCategoryInput").value = target.category || "story";
+      document.getElementById("editGameModal").classList.remove("hidden");
+    }
+
+    function renderEditAlbumList() {
+      const selectedPlat = document.getElementById("editPlatformSelect").value;
+      const filterText = (document.getElementById("editAlbumSearchInput").value || "").trim().toLowerCase();
+      const listEl = document.getElementById("editAlbumList");
+      const countEl = document.getElementById("editAlbumCount");
+
+      const items = (gamesByPlatform.get(selectedPlat) || []).filter((g) => {
+        if (!filterText) return true;
+        return (
+          String(g.code || "").toLowerCase().includes(filterText) ||
+          String(g.title || "").toLowerCase().includes(filterText)
+        );
+      });
+
+      countEl.textContent = `${selectedPlat} — Showing ${items.length} item(s)`;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state">No items in ${selectedPlat}.</div>`;
+        return;
+      }
+
+      const showScanBtn = usesFullOcr(selectedPlat);
+      listEl.innerHTML = items.map((g) => {
+        const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
+        const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
+        const scanButtonHtml = showScanBtn
+          ? `<button type="button" data-scan-id="${g.id}" class="btn-mini amber">Scan</button>`
+          : "";
+        return `
+          <div class="album-item-row">
+            <div class="album-item-left">
+              <img src="${thumbSrc}" alt="${escapeAttr(displayTitle)}" class="album-thumb" loading="lazy" />
+              <div style="min-width: 0;">
+                <p class="album-item-title">${escapeAttr(g.code)} • ${escapeAttr(displayTitle)}</p>
+                <p class="album-item-sub">${escapeAttr(formatCardSubtitle(g))}</p>
+              </div>
+            </div>
+            <div class="album-item-actions">
+              ${scanButtonHtml}
+              <button type="button" data-edit-id="${g.id}" class="btn-mini">Edit</button>
+              <button type="button" data-delete-id="${g.id}" class="btn-mini red">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-scan-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.scanId;
+          const target = games.find((item) => String(item.id) === String(id));
+          if (!target || !target.coverDataUrl) {
+            alert("No cover image found to scan.");
+            return;
+          }
+          const prevLabel = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "...";
+          try {
+            const parsed = await extractCoverInfoFull(target.coverDataUrl, target.title || "", target.platform, target.code || "");
+            if (parsed.code) target.code = parsed.code;
+            if (parsed.title) target.title = parsed.title;
+            if (parsed.sizeGb > 0) target.sizeGb = parsed.sizeGb;
+            target.players = parsed.players || target.players || "1P";
+            target.genre = parsed.genre || target.genre || "Action";
+            target.category = parsed.category || target.category || "story";
+            await putGame(target);
+            rebuildPlatformIndex();
+            renderEditAlbumList();
+            scheduleRenderGames(false);
+            alert(`${target.code} (${target.title}) — Size: ${target.sizeGb || 0} GB • ${target.genre}`);
+          } catch (err) {
+            alert("Scan failed: " + (err && err.message ? err.message : err));
+          } finally {
+            btn.disabled = false;
+            btn.textContent = prevLabel;
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openEditGameModal(btn.dataset.editId));
+      });
+
+      listEl.querySelectorAll("[data-delete-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.deleteId;
+          await deleteGameFromDB(id);
+          games = games.filter((item) => item.id !== id);
+          rebuildPlatformIndex();
+          renderEditAlbumList();
+          scheduleRenderGames(false);
+        });
+      });
+    }
+
+    async function handleBulkPhotos(files) {
+      const targetPlatform = activePlatform || "PS4";
+      const runFullOcr = usesFullOcr(targetPlatform);
+      const addedOrUpdated = [];
+      const bar = document.getElementById("scanProgressBar");
+      const fill = document.getElementById("scanProgressFill");
+      const txt = document.getElementById("scanProgressText");
+
+      stopScanRequested = false;
+      bar.classList.remove("hidden");
+
+      const chunkSize = runFullOcr ? 25 : 60;
+      for (let i = 0; i < files.length; i++) {
+        if (stopScanRequested) break;
+        const file = files[i];
+        const fileParsed = parseCodeAndTitleFromFileName(file.name, i, targetPlatform);
+        let code = fileParsed.code;
+        let title = fileParsed.title;
+
+        const pct = Math.round(((i + 1) / files.length) * 100);
+        fill.style.width = `${pct}%`;
+        txt.textContent = runFullOcr
+          ? `Importing & scanning (${i + 1}/${files.length}): ${title || code}`
+          : `Importing ${targetPlatform} (${i + 1}/${files.length}): ${code} ${title}`;
+
+        const dataUrl = await compressImageFile(file, 360, 0.55);
+        const parsed = runFullOcr
+          ? await extractCoverInfoFull(dataUrl, fileParsed.hasExplicitTitle ? title : "", targetPlatform, code)
+          : { code, title: title || code, sizeGb: 0, players: "1P", genre: targetPlatform, category: "all" };
+
+        if (parsed.code) code = parsed.code;
+        if (parsed.title) title = stripLeadingCodeFromTitle(parsed.title, code) || parsed.title;
+
+        const existingIndex = games.findIndex(
+          (g) => String(g.code) === String(code) && g.platform === targetPlatform
+        );
+
+        let record;
+        if (existingIndex >= 0) {
+          games[existingIndex].coverDataUrl = dataUrl;
+          games[existingIndex].code = code;
+          games[existingIndex].title = title;
+          if (runFullOcr) {
+            if (parsed.sizeGb > 0) games[existingIndex].sizeGb = parsed.sizeGb;
+            games[existingIndex].players = parsed.players;
+            games[existingIndex].genre = parsed.genre;
+            if (activeCategory === "all") games[existingIndex].category = parsed.category;
+          }
+          record = games[existingIndex];
+        } else {
+          record = {
+            id: `${targetPlatform}_${code}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            code,
+            platform: targetPlatform,
+            title,
+            sizeGb: runFullOcr ? parsed.sizeGb : 0,
+            genre: runFullOcr ? parsed.genre : targetPlatform,
+            players: runFullOcr ? parsed.players : "1P",
+            category: runFullOcr ? (activeCategory === "all" ? parsed.category : activeCategory) : "all",
+            coverDataUrl: dataUrl
+          };
+          games.push(record);
+        }
+
+        addedOrUpdated.push(record);
+        if (addedOrUpdated.length >= chunkSize || i === files.length - 1) {
+          await putGamesBatch(addedOrUpdated.splice(0, addedOrUpdated.length));
+        }
+      }
+
+      bar.classList.add("hidden");
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      alert(
+        runFullOcr
+          ? `Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`
+          : `Imported ${files.length} photo(s) into ${targetPlatform} (Code + Title).`
+      );
+    }
+
+    async function scanExistingGamesFull() {
+      const targets = games.filter((g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === activePlatform);
+      if (!targets.length) {
+        alert("Scan Info runs for PS5 and PS4 covers. Select PS5 or PS4 to scan.");
+        return;
+      }
+      const bar = document.getElementById("scanProgressBar");
+      const fill = document.getElementById("scanProgressFill");
+      const txt = document.getElementById("scanProgressText");
+      stopScanRequested = false;
+      bar.classList.remove("hidden");
+
+      let updatedCount = 0;
+      for (let i = 0; i < targets.length; i++) {
+        if (stopScanRequested) break;
+        const g = targets[i];
+        const pct = Math.round(((i + 1) / targets.length) * 100);
+        fill.style.width = `${pct}%`;
+        txt.textContent = `Scanning (${i + 1}/${targets.length}): ${g.code} ${g.title}`;
+
+        const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : stripLeadingCodeFromTitle(g.title, g.code);
+        const parsed = await extractCoverInfoFull(g.coverDataUrl, currentTitle, g.platform, g.code);
+        if (parsed.code) g.code = parsed.code;
+        if (parsed.title) g.title = stripLeadingCodeFromTitle(parsed.title, g.code) || parsed.title;
+        if (parsed.sizeGb > 0) g.sizeGb = parsed.sizeGb;
+        g.players = parsed.players;
+        g.genre = parsed.genre;
+        g.category = parsed.category;
+        await putGame(g);
+        updatedCount++;
+      }
+
+      bar.classList.add("hidden");
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      alert(`Scanned and categorized ${updatedCount} game(s).`);
+    }
+
+    const track = document.getElementById("fastScrollTrack");
+    const thumb = document.getElementById("fastScrollThumb");
+    const indicator = document.getElementById("scrollIndicator");
+    let isDragging = false;
+    let rafId = null;
+
+    function getScrollMetrics() {
+      const scrollTop =
+        window.scrollY || window.pageYOffset ||
+        document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const fullHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      const maxScroll = Math.max(0, fullHeight - window.innerHeight);
+      return { scrollTop, maxScroll };
+    }
+
+    function updateFastScrollThumb() {
+      const { scrollTop, maxScroll } = getScrollMetrics();
+      const trackHeight = Math.max(0, track.clientHeight - thumb.clientHeight);
+      if (maxScroll <= 0 || trackHeight <= 0) {
+        thumb.style.transform = "translate(-50%, 0px)";
+        return;
+      }
+      const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      thumb.style.transform = `translate(-50%, ${pct * trackHeight}px)`;
+    }
+
+    function applyThumbDrag(clientY) {
+      const rect = track.getBoundingClientRect();
+      const trackHeight = Math.max(1, rect.height - thumb.clientHeight);
+      let relativeY = clientY - rect.top - thumb.clientHeight / 2;
+      relativeY = Math.min(trackHeight, Math.max(0, relativeY));
+
+      const pct = relativeY / trackHeight;
+      pendingDragPct = pct;
+      thumb.style.transform = `translate(-50%, ${relativeY}px)`;
+
+      const { maxScroll } = getScrollMetrics();
+      const targetY = pct * maxScroll;
+      window.scrollTo({ top: targetY, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = targetY;
+      document.body.scrollTop = targetY;
+
+      const list = currentDetailList.length ? currentDetailList : getFilteredGames();
+      if (list.length > 0) {
+        const index = Math.min(list.length - 1, Math.floor(pct * list.length));
+        const currentItem = list[index];
+        indicator.textContent = `${currentItem.code} - ${(currentItem.title || "").slice(0, 18)}`;
+        indicator.classList.remove("hidden");
+      }
+    }
+
+    function onPointerMove(clientY) {
+      if (!isDragging) return;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => applyThumbDrag(clientY));
+    }
+
+    function stopPointerDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      indicator.classList.add("hidden");
+
+      const pct = pendingDragPct;
+      pendingDragPct = null;
+      const list = getFilteredGames();
+      if (pct !== null && !searchQuery.trim() && list.length > renderLimit) {
+        const needed = Math.min(list.length, Math.max(renderLimit, Math.ceil(pct * list.length) + PAGE_SIZE));
+        if (needed > renderLimit) {
+          renderLimit = needed;
+          renderGames();
+          const { maxScroll } = getScrollMetrics();
+          window.scrollTo({ top: pct * maxScroll, left: 0, behavior: "auto" });
+        }
+      }
+      updateFastScrollThumb();
+    }
+
+    thumb.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      applyThumbDrag(e.clientY);
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", (e) => onPointerMove(e.clientY));
+    window.addEventListener("mouseup", stopPointerDrag);
+
+    thumb.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      isDragging = true;
+      applyThumbDrag(e.touches[0].clientY);
+      e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!isDragging || !e.touches.length) return;
+      onPointerMove(e.touches[0].clientY);
+      e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener("touchend", stopPointerDrag);
+    window.addEventListener("touchcancel", stopPointerDrag);
+
+    window.addEventListener("scroll", () => {
+      if (!isDragging) updateFastScrollThumb();
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      syncTopShellHeight();
+      updateFastScrollThumb();
+    });
+
+    function hasNativeAndroidBackup() {
+      return Boolean(window.AndroidBackup && typeof window.AndroidBackup.saveJsonFile === "function");
+    }
+
+    function triggerBlobDownload(blob, fileName) {
+      try {
+        if (hasNativeAndroidBackup()) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const base64 = String(reader.result || "").split(",")[1] || "";
+              window.AndroidBackup.saveJsonFile(fileName, base64);
+            } catch (err) {
+              alert("Backup bridge error: " + (err && err.message ? err.message : err));
+            }
+          };
+          reader.readAsDataURL(blob);
+          return true;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 5000);
+        return false;
+      } catch { return false; }
+    }
+
+    async function shareBlobFile(blob, fileName) {
+      try {
+        if (hasNativeAndroidBackup()) {
+          triggerBlobDownload(blob, fileName);
+          return true;
+        }
+        if (typeof File === "undefined") return false;
+        const file = new File([blob], fileName, { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            title: fileName,
+            text: `PHYO Game Album Backup (${fileName})`,
+            files: [file]
+          });
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
+    async function buildBackupBlobForPlatform(selectedPlatform) {
+      const allGames = await getAllGamesFromDB();
+      const targetGames = !selectedPlatform || selectedPlatform === "All"
+        ? allGames
+        : allGames.filter((g) => g.platform === selectedPlatform);
+      const savedLogo = await getMeta("customLogo");
+      const platTag = (selectedPlatform || "ALL").toLowerCase();
+      const fileName = `phyo-${platTag}-backup-${Date.now()}.json`;
+
+      const parts = [
+        `{"exportedAt":"${new Date().toISOString()}","platform":"${selectedPlatform || "All"}","logo":${JSON.stringify(savedLogo || "")},"games":[`
+      ];
+      for (let i = 0; i < targetGames.length; i++) {
+        if (i > 0) parts.push(",");
+        parts.push(JSON.stringify(targetGames[i]));
+      }
+      parts.push(`]}`);
+
+      const blob = new Blob(parts, { type: "application/json" });
+      return {
+        blob,
+        fileName,
+        gameCount: targetGames.length,
+        sizeMb: (blob.size / (1024 * 1024)).toFixed(2)
+      };
+    }
+
+    async function initApp() {
+      populatePlatformSelects();
+      const backupSel = document.getElementById("backupPlatformSelect");
+      if (backupSel) backupSel.value = activePlatform;
+      syncTopShellHeight();
+
+      db = await openDB();
+      const savedLogo = await getMeta("customLogo");
+      if (savedLogo) document.getElementById("brandLogoImg").src = savedLogo;
+
+      const existing = await getAllGamesFromDB();
+      if (existing.length > 0) {
+        games = existing;
+      } else {
+        games = DEFAULT_GAMES.map((g) => ({ ...g }));
+        await putGamesBatch(games);
+      }
+
+      rebuildPlatformIndex();
+      renderTabs();
+      renderGames();
+      const searchRowEl = document.getElementById("searchRow");
+      if (searchRowEl) searchRowEl.classList.remove("hidden");
+      setTimeout(syncTopShellHeight, 120);
+    }
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsDrawer);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsDrawer);
+    settingsBackdrop.addEventListener("click", (e) => {
+      if (e.target === settingsBackdrop) closeSettingsDrawer();
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      activePlatform = "PS4";
+      activeCategory = "all";
+      searchQuery = "";
+      showAllSearchResults = false;
+      renderLimit = PAGE_SIZE;
+      pendingDragPct = null;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderTabs();
+      scheduleRenderGames(true);
+    });
+
+    document.getElementById("openAddFromSettingsBtn").addEventListener("click", () => {
+      closeSettingsDrawer();
+      document.getElementById("addPlatformSelect").value = activePlatform;
+      document.getElementById("addModal").classList.remove("hidden");
+    });
+
+    document.getElementById("openEditAlbumBtn").addEventListener("click", () => {
+      closeSettingsDrawer();
+      document.getElementById("editPlatformSelect").value = activePlatform;
+      document.getElementById("editAlbumSearchInput").value = "";
+      renderEditAlbumList();
+      document.getElementById("editAlbumModal").classList.remove("hidden");
+    });
+
+    document.getElementById("editPlatformSelect").addEventListener("change", renderEditAlbumList);
+    document.getElementById("editAlbumSearchInput").addEventListener("input", renderEditAlbumList);
+    document.getElementById("closeEditAlbumBtn").addEventListener("click", () => {
+      document.getElementById("editAlbumModal").classList.add("hidden");
+    });
+
+    document.getElementById("closeEditGameBtn").addEventListener("click", () => {
+      editingGameId = null;
+      editingCoverDataUrl = "";
+      document.getElementById("editGameModal").classList.add("hidden");
+    });
+
+    document.getElementById("rotateCover90Btn").addEventListener("click", async () => {
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
+        alert("No photo cover to rotate.");
+        return;
+      }
+      const btn = document.getElementById("rotateCover90Btn");
+      btn.disabled = true;
+      try {
+        editingCoverDataUrl = await rotateDataUrl90(editingCoverDataUrl);
+        document.getElementById("editCoverPreview").src = editingCoverDataUrl;
+      } catch (err) {
+        alert("Rotate failed: " + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("scanSingleEditBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("scanSingleEditBtn");
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
+        alert("No photo cover to scan.");
+        return;
+      }
+      const prevLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      try {
+        const platformSel = document.getElementById("editGamePlatformSelect").value || "PS4";
+        const codeInput = document.getElementById("editCodeInput").value || "";
+        const titleInput = document.getElementById("editTitleInput").value || "";
+        const parsed = await extractCoverInfoFull(editingCoverDataUrl, titleInput, platformSel, codeInput);
+        if (parsed.code) document.getElementById("editCodeInput").value = parsed.code;
+        if (parsed.title) document.getElementById("editTitleInput").value = parsed.title;
+        if (parsed.sizeGb > 0) document.getElementById("editSizeInput").value = parsed.sizeGb;
+        if (parsed.players) document.getElementById("editPlayersInput").value = parsed.players;
+        if (parsed.genre) document.getElementById("editGenreInput").value = parsed.genre;
+        if (parsed.category) document.getElementById("editCategoryInput").value = parsed.category;
+        alert(`${parsed.code || codeInput} — ${parsed.title || titleInput}\nSize: ${parsed.sizeGb || 0} GB • ${parsed.genre || ""}`);
+      } catch (err) {
+        alert("Scan failed: " + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
+    });
+
+    document.getElementById("editGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingGameId) return;
+      const target = games.find((g) => String(g.id) === String(editingGameId));
+      if (!target) return;
+
+      const newCode = normalizeCodePattern(document.getElementById("editCodeInput").value, target.platform);
+      const newPlatform = document.getElementById("editGamePlatformSelect").value || target.platform;
+      const newTitle =
+        stripLeadingCodeFromTitle(document.getElementById("editTitleInput").value, newCode) ||
+        document.getElementById("editTitleInput").value;
+
+      target.code = newCode;
+      target.platform = newPlatform;
+      target.title = newTitle;
+      target.sizeGb = parseFloat(document.getElementById("editSizeInput").value) || 0;
+      target.genre = document.getElementById("editGenreInput").value || "Action";
+      target.players = document.getElementById("editPlayersInput").value || "1P";
+      target.category = document.getElementById("editCategoryInput").value || "story";
+      if (editingCoverDataUrl) target.coverDataUrl = editingCoverDataUrl;
+
+      await putGame(target);
+      rebuildPlatformIndex();
+      editingGameId = null;
+      editingCoverDataUrl = "";
+      document.getElementById("editGameModal").classList.add("hidden");
+      renderEditAlbumList();
+      scheduleRenderGames(false);
+    });
+
+    document.getElementById("addGameForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const rawCode = String(fd.get("code") || "").trim();
+      const platform = String(fd.get("platform") || activePlatform || "PS4");
+      const code = normalizeCodePattern(rawCode, platform);
+      if (!code) {
+        alert("Please enter a valid code.");
+        return;
+      }
+
+      const rawTitle = String(fd.get("title") || "").trim();
+      const title = stripLeadingCodeFromTitle(rawTitle, code) || rawTitle || code;
+
+      const existingIndex = games.findIndex(
+        (g) => String(g.code) === String(code) && g.platform === platform
+      );
+      if (existingIndex >= 0) {
+        if (!confirm(`${platform} ${code} already exists ("${games[existingIndex].title}"). Overwrite?`)) {
+          return;
+        }
+      }
+
+      const fileInput = document.getElementById("newGameCoverInput");
+      let coverDataUrl = "";
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        coverDataUrl = await compressImageFile(fileInput.files[0], 360, 0.55);
+      }
+
+      const record = {
+        id: `${platform}_${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        code,
+        platform,
+        title,
+        sizeGb: parseFloat(fd.get("sizeGb")) || 0,
+        genre: String(fd.get("genre") || "Action"),
+        players: String(fd.get("players") || "1P"),
+        category: String(fd.get("category") || "story"),
+        coverDataUrl
+      };
+
+      if (existingIndex >= 0) {
+        record.id = games[existingIndex].id;
+        if (!coverDataUrl) record.coverDataUrl = games[existingIndex].coverDataUrl || "";
+        games[existingIndex] = record;
+      } else {
+        games.push(record);
+      }
+
+      await putGame(record);
+      rebuildPlatformIndex();
+      form.reset();
+      document.getElementById("addModal").classList.add("hidden");
+      scheduleRenderGames(false);
+      alert(`${platform} ${code} saved.`);
+    });
+
+    document.getElementById("closeAddBtn").addEventListener("click", () => {
+      document.getElementById("addModal").classList.add("hidden");
+    });
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.add("hidden");
+    });
+
+    document.getElementById("bulkPhotosInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+      closeSettingsDrawer();
+      await handleBulkPhotos(files);
+    });
+
+    document.getElementById("stopScanBtn").addEventListener("click", () => {
+      stopScanRequested = true;
+      const txt = document.getElementById("scanProgressText");
+      if (txt) txt.textContent = "Stopping...";
+    });
+
+    document.getElementById("reclassifyBtn").addEventListener("click", async () => {
+      closeSettingsDrawer();
+      await reclassifyCurrentPlatformFast();
+    });
+
+    document.getElementById("scanInfoBtn").addEventListener("click", async () => {
+      closeSettingsDrawer();
+      await scanExistingGamesFull();
+    });
+
+    document.getElementById("logoInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 128, 0.8);
+        document.getElementById("brandLogoImg").src = dataUrl;
+        await setMeta("customLogo", dataUrl);
+      } catch (err) {
+        alert("Logo update failed: " + (err && err.message ? err.message : err));
+      }
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+      if (isExportingBackup) return;
+      isExportingBackup = true;
+      const btn = document.getElementById("exportBackupBtn");
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Building backup...";
+      try {
+        const sel = document.getElementById("backupPlatformSelect").value || activePlatform;
+        const { blob, fileName, gameCount, sizeMb } = await buildBackupBlobForPlatform(sel);
+        lastBackupBlob = blob;
+        lastBackupFileName = fileName;
+
+        const wrap = document.getElementById("backupBoxWrap");
+        document.getElementById("backupStatusText").textContent = `Backup ready: ${fileName}`;
+        document.getElementById("backupSummaryText").textContent = `${gameCount} game(s) • ${sizeMb} MB • platform: ${sel}`;
+        wrap.classList.remove("hidden");
+
+        triggerBlobDownload(blob, fileName);
+      } catch (err) {
+        alert("Backup failed: " + (err && err.message ? err.message : err));
+      } finally {
+        isExportingBackup = false;
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+
+    document.getElementById("shareBackupFileBtn").addEventListener("click", async () => {
+      if (!lastBackupBlob || !lastBackupFileName) {
+        alert("No backup file in memory. Export a backup first.");
+        return;
+      }
+      const shared = await shareBlobFile(lastBackupBlob, lastBackupFileName);
+      if (!shared) triggerBlobDownload(lastBackupBlob, lastBackupFileName);
+    });
+
+    document.getElementById("downloadBackupFileBtn").addEventListener("click", () => {
+      if (!lastBackupBlob || !lastBackupFileName) {
+        alert("No backup file in memory. Export a backup first.");
+        return;
+      }
+      triggerBlobDownload(lastBackupBlob, lastBackupFileName);
+    });
+
+    document.getElementById("restoreInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (!files.length) return;
+
+      let restoredGames = 0;
+      let logoRestored = false;
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          const incoming = Array.isArray(data) ? data : (data.games || []);
+          if (!Array.isArray(incoming)) {
+            alert(`Skipping ${file.name}: no games array found.`);
+            continue;
+          }
+          if (data.logo && typeof data.logo === "string" && data.logo.startsWith("data:image")) {
+            document.getElementById("brandLogoImg").src = data.logo;
+            await setMeta("customLogo", data.logo);
+            logoRestored = true;
+          }
+          const batch = [];
+          for (const raw of incoming) {
+            if (!raw || !raw.code) continue;
+            const platform = raw.platform || "PS4";
+            if (platform === "Xbox") continue;
+            const code = normalizeCodePattern(raw.code, platform);
+            const title = stripLeadingCodeFromTitle(raw.title || "", code) || raw.title || code;
+            const id = raw.id || `${platform}_${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+            const record = {
+              id, code, platform, title,
+              sizeGb: Number(raw.sizeGb) || 0,
+              genre: raw.genre || (usesFullOcr(platform) ? "Action" : platform),
+              players: raw.players === "2P" ? "2P" : "1P",
+              category: raw.category || "all",
+              coverDataUrl: raw.coverDataUrl || ""
+            };
+            const idxById = games.findIndex((g) => String(g.id) === String(id));
+            const idxByCode = games.findIndex((g) => String(g.code) === String(code) && g.platform === platform);
+            if (idxById >= 0) games[idxById] = record;
+            else if (idxByCode >= 0) { record.id = games[idxByCode].id; games[idxByCode] = record; }
+            else games.push(record);
+            batch.push(record);
+            restoredGames++;
+          }
+          if (batch.length) await putGamesBatch(batch);
+        } catch (err) {
+          alert(`Failed to restore ${file.name}: ${err && err.message ? err.message : err}`);
+        }
+      }
+
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      closeSettingsDrawer();
+      alert(`Restore complete: ${restoredGames} game(s) restored.` + (logoRestored ? " Logo restored." : ""));
+    });
+
+    document.getElementById("deleteSelectedAlbumBtn").addEventListener("click", async () => {
+      const plat = document.getElementById("editPlatformSelect").value;
+      const list = gamesByPlatform.get(plat) || [];
+      if (!list.length) {
+        alert(`No games to delete in ${plat}.`);
+        return;
+      }
+      const filterText = (document.getElementById("editAlbumSearchInput").value || "").trim().toLowerCase();
+      const targets = filterText
+        ? list.filter((g) =>
+            String(g.code || "").toLowerCase().includes(filterText) ||
+            String(g.title || "").toLowerCase().includes(filterText)
+          )
+        : list;
+      if (!targets.length) {
+        alert("No matching games to delete.");
+        return;
+      }
+      if (!confirm(`Delete ${targets.length} game(s) from ${plat}? This cannot be undone.`)) return;
+      const ids = targets.map((g) => g.id);
+      await deleteGamesBatchFromDB(ids);
+      const idSet = new Set(ids.map(String));
+      games = games.filter((g) => !idSet.has(String(g.id)));
+      rebuildPlatformIndex();
+      renderEditAlbumList();
+      scheduleRenderGames(false);
+      alert(`Deleted ${ids.length} game(s) from ${plat}.`);
+    });
+
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+
+    function applySearchInput() {
+      const val = searchInputEl.value || "";
+      searchQuery = val;
+      showAllSearchResults = false;
+      renderLimit = PAGE_SIZE;
+      pendingDragPct = null;
+      clearSearchBtnEl.classList.toggle("hidden", !val.trim());
+      scheduleRenderGames(true);
+    }
+
+    searchInputEl.addEventListener("input", () => {
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      clearSearchBtnEl.classList.toggle("hidden", !(searchInputEl.value || "").trim());
+      searchDebounceTimer = setTimeout(applySearchInput, 180);
+    });
+
+    searchInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        applySearchInput();
+        searchInputEl.blur();
+      }
+    });
+
+    clearSearchBtnEl.addEventListener("click", () => {
+      searchInputEl.value = "";
+      applySearchInput();
+      searchInputEl.focus();
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.add("hidden");
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
+      if (openModals.length) {
+        openModals[openModals.length - 1].classList.add("hidden");
+        return;
+      }
+      if (!settingsBackdrop.classList.contains("hidden")) closeSettingsDrawer();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const detailOpen = !document.getElementById("detailModal").classList.contains("hidden");
+      if (!detailOpen) return;
+      if (e.key === "ArrowRight") openDetailByIndex(currentDetailIndex + 1);
+      else if (e.key === "ArrowLeft") openDetailByIndex(currentDetailIndex - 1);
+    });
+
+    document.getElementById("gameGrid").addEventListener("load", () => {
+      if (!isDragging) updateFastScrollThumb();
+    }, true);
+
+    initApp().catch((err) => {
+      console.error(err);
+      alert("Failed to initialize: " + (err && err.message ? err.message : err));
+    });
+  </script>
+</body>
+</html>
