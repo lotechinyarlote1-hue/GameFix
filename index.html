@@ -28,858 +28,390 @@
       --phyo-dim: #71717a;
       --top-shell-h: 156px;
     }
-
     * { box-sizing: border-box; }
-
     html, body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background-color: var(--phyo-dark);
       color: var(--phyo-text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100vh; overflow-x: hidden;
     }
-
-    body {
-      padding-bottom: 68px;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
+    body { padding-bottom: 68px; user-select: none; -webkit-user-select: none; }
     .hidden { display: none !important; }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
     .top-shell {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 30;
-      background: rgba(15, 15, 17, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(63, 63, 70, 0.45);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15,15,17,0.72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(63,63,70,0.45);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.32);
     }
-
     .app-header {
-      background: rgba(18, 18, 22, 0.78);
-      border-bottom: 1px solid rgba(39, 39, 42, 0.55);
+      background: rgba(18,18,22,0.78);
+      border-bottom: 1px solid rgba(39,39,42,0.55);
       padding: 10px 16px;
     }
-
     .header-inner {
-      max-width: 1152px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1152px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .logo-label {
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: inline-flex;
-    }
-
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-label { position: relative; cursor: pointer; flex-shrink: 0; display: inline-flex; }
     .logo-img {
-      width: 42px;
-      height: 42px;
-      border-radius: 9999px;
-      object-fit: cover;
-      border: 2px solid var(--phyo-red);
-      background: var(--phyo-card);
-      display: block;
+      width: 42px; height: 42px; border-radius: 9999px; object-fit: cover;
+      border: 2px solid var(--phyo-red); background: var(--phyo-card); display: block;
     }
-
     .brand-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0; font-size: 17px; font-weight: 700;
+      letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .brand-accent { color: var(--phyo-red); }
-
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--phyo-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 2px 0 0; font-size: 12px; color: var(--phyo-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .btn-primary {
-      background: var(--phyo-red);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--phyo-red); color: #fff; border: none; border-radius: 10px;
+      padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
       transition: background-color 0.15s ease;
     }
-
     .btn-primary:hover { background: var(--phyo-red-hover); }
-
     .btn-secondary {
-      background: rgba(39, 39, 42, 0.85);
-      color: #e4e4e7;
-      border: 1px solid var(--phyo-border-light);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      background: rgba(39,39,42,0.85); color: #e4e4e7;
+      border: 1px solid var(--phyo-border-light); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-
     .btn-secondary:hover { background: #3f3f46; }
-
     .filter-bars {
-      background: rgba(15, 15, 17, 0.56);
-      padding: 8px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: rgba(15,15,17,0.56); padding: 8px 16px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-
     .filter-inner {
-      max-width: 1152px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      max-width: 1152px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 8px;
     }
-
     .main-wrap {
-      max-width: 1152px;
-      margin: 0 auto;
+      max-width: 1152px; margin: 0 auto;
       padding: calc(var(--top-shell-h) + 12px) 32px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-
-    .search-row {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .search-row { position: relative; z-index: 10; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-input {
-      width: 100%;
-      background: var(--phyo-card);
-      border: 1px solid var(--phyo-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
-      color: #ffffff;
-      outline: none;
+      flex: 1; min-width: 180px; background: var(--phyo-card);
+      border: 1px solid var(--phyo-border); border-radius: 12px;
+      padding: 10px 14px; font-size: 14px; color: #fff; outline: none;
     }
-
     .search-input::placeholder { color: var(--phyo-dim); }
     .search-input:focus { border-color: var(--phyo-red); }
-
+    .sort-select {
+      background: var(--phyo-card); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 10px 10px; font-size: 12px; color: #e4e4e7; outline: none;
+    }
     .progress-box {
-      background: var(--phyo-card);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--phyo-card); border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
     }
-
     .progress-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 12px;
     }
-
     .progress-text {
-      color: #fcd34d;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      color: #fcd34d; font-weight: 600;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-
     .progress-stop {
-      background: var(--phyo-surface);
-      color: #e4e4e7;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 11px;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--phyo-surface); color: #e4e4e7; border: none;
+      border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer; flex-shrink: 0;
     }
-
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--phyo-surface);
-      border-radius: 9999px;
-      overflow: hidden;
+      width: 100%; height: 8px; background: var(--phyo-surface);
+      border-radius: 9999px; overflow: hidden;
     }
-
     .progress-fill {
-      height: 100%;
-      background: #f59e0b;
-      width: 0%;
-      transition: width 0.2s ease;
+      height: 100%; background: #f59e0b; width: 0%; transition: width 0.2s ease;
     }
-
-    .pill-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
+    .pill-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; }
     .platform-pill {
-      padding: 6px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(24, 24, 28, 0.72);
-      color: #e4e4e7;
-      cursor: pointer;
-      flex-shrink: 0;
+      padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(24,24,28,0.72); color: #e4e4e7; cursor: pointer; flex-shrink: 0;
     }
-
     .platform-pill.active {
-      background: rgba(230, 0, 0, 0.92);
-      border-color: var(--phyo-red);
-      color: #ffffff;
+      background: rgba(230,0,0,0.92); border-color: var(--phyo-red); color: #fff;
     }
-
     .cat-pill {
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(24, 24, 28, 0.72);
-      color: #e4e4e7;
-      cursor: pointer;
-      flex-shrink: 0;
+      padding: 6px 12px; border-radius: 12px; font-size: 12px; font-weight: 500;
+      white-space: nowrap; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(24,24,28,0.72); color: #e4e4e7; cursor: pointer; flex-shrink: 0;
     }
-
     .cat-pill.active {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: #ffffff;
-      color: #09090b;
-      font-weight: 600;
+      background: rgba(255,255,255,0.92); border-color: #fff; color: #09090b; font-weight: 600;
     }
-
     .game-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 4px;
-      padding-bottom: 24px;
+      display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px; padding-top: 4px; padding-bottom: 24px;
     }
-
-    @media (min-width: 640px) {
-      .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (min-width: 768px) {
-      .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      .game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    }
-
+    @media (min-width: 640px) { .game-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (min-width: 768px) { .game-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    @media (min-width: 1024px) { .game-grid { grid-template-columns: repeat(5, minmax(0,1fr)); } }
     .game-card {
-      background: var(--phyo-card);
-      border: 1px solid var(--phyo-border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
+      background: var(--phyo-card); border: 1px solid var(--phyo-border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; cursor: pointer;
     }
-
     .cover-wrap {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: #111114;
-      overflow: hidden;
+      position: relative; aspect-ratio: 3/4; background: #111114; overflow: hidden;
     }
-
-    .cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge-code {
-      position: absolute;
-      top: 8px; left: 8px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.82);
-      font-size: 11px;
-      font-weight: 700;
-      color: #ffffff;
+      position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 6px;
+      background: rgba(0,0,0,0.82); font-size: 11px; font-weight: 700; color: #fff;
     }
-
     .badge-platform {
-      position: absolute;
-      top: 8px; right: 8px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(230, 0, 0, 0.92);
-      font-size: 10px;
-      font-weight: 700;
-      color: #ffffff;
+      position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 6px;
+      background: rgba(230,0,0,0.92); font-size: 10px; font-weight: 700; color: #fff;
     }
-
     .card-body { padding: 10px; }
-
     .card-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      margin: 0; font-size: 13px; font-weight: 600; color: #fff; line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-
     .card-sub {
-      margin: 4px 0 0;
-      font-size: 11px;
-      color: var(--phyo-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 4px 0 0; font-size: 11px; color: var(--phyo-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 16px;
-      font-size: 14px;
-      color: var(--phyo-muted);
+      grid-column: 1/-1; text-align: center; padding: 48px 16px;
+      font-size: 14px; color: var(--phyo-muted);
     }
-
     .show-all-bar {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--phyo-card);
-      border: 1px solid var(--phyo-border);
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 12px;
-      color: #d4d4d8;
+      grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--phyo-card); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 10px 16px; font-size: 12px; color: #d4d4d8;
     }
-
     .fast-scroll-track {
-      position: fixed;
-      right: 4px;
-      top: calc(var(--top-shell-h) + 12px);
-      bottom: 64px;
-      width: 28px;
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      touch-action: none;
+      position: fixed; right: 4px; top: calc(var(--top-shell-h) + 12px);
+      bottom: 64px; width: 28px; z-index: 40;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; touch-action: none;
     }
-
     .fast-scroll-rail {
-      width: 3px;
-      height: 100%;
-      background: rgba(39, 39, 42, 0.75);
-      border-radius: 9999px;
-      position: relative;
+      width: 3px; height: 100%; background: rgba(39,39,42,0.75);
+      border-radius: 9999px; position: relative;
     }
-
     .fast-scroll-thumb {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      transform: translate(-50%, 0px);
-      width: 24px;
-      height: 44px;
-      background: var(--phyo-red);
-      border: 2px solid #ffffff;
-      border-radius: 9999px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-      will-change: transform;
+      position: absolute; left: 50%; top: 0; transform: translate(-50%,0px);
+      width: 24px; height: 44px; background: var(--phyo-red);
+      border: 2px solid #fff; border-radius: 9999px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.55); will-change: transform;
     }
-
-    .thumb-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      pointer-events: none;
-    }
-
-    .thumb-line {
-      width: 10px;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 9999px;
-    }
-
+    .thumb-lines { display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+    .thumb-line { width: 10px; height: 2px; background: rgba(255,255,255,0.9); border-radius: 9999px; }
     .scroll-indicator {
-      position: fixed;
-      right: 44px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0, 0, 0, 0.92);
-      border: 1px solid var(--phyo-red);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
-      z-index: 50;
-      pointer-events: none;
-      white-space: nowrap;
+      position: fixed; right: 44px; top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.92); border: 1px solid var(--phyo-red);
+      color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px;
+      border-radius: 8px; z-index: 50; pointer-events: none; white-space: nowrap;
     }
-
     .app-footer {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 30;
-      background: rgba(20, 20, 24, 0.96);
-      border-top: 1px solid var(--phyo-border);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(20,20,24,0.96); border-top: 1px solid var(--phyo-border);
       padding: 10px 16px;
     }
-
     .footer-inner {
-      max-width: 1152px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
+      max-width: 1152px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 12px;
     }
-
     .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--phyo-muted);
-      min-width: 0;
-      overflow: hidden;
+      display: flex; align-items: center; gap: 8px; color: var(--phyo-muted);
+      min-width: 0; overflow: hidden;
     }
-
     .footer-badge {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--phyo-surface);
-      color: #ffffff;
-      font-weight: 600;
-      flex-shrink: 0;
+      padding: 2px 8px; border-radius: 6px; background: var(--phyo-surface);
+      color: #fff; font-weight: 600; flex-shrink: 0;
     }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.6);
-    }
-
+    .footer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); }
     .settings-drawer {
-      position: fixed;
-      top: 0; right: 0;
-      height: 100%;
-      width: 42vw;
-      min-width: 195px;
-      max-width: 280px;
-      background: #16161b;
-      border-left: 1px solid var(--phyo-border);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-      transform: translateX(0);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: fixed; top: 0; right: 0; height: 100%; width: 46vw;
+      min-width: 210px; max-width: 300px; background: #16161b;
+      border-left: 1px solid var(--phyo-border); padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow-y: auto; transform: translateX(0);
+      transition: transform 0.24s cubic-bezier(0.22,1,0.36,1);
     }
-
     .settings-drawer.closed { transform: translateX(100%); }
-
     .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--phyo-border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--phyo-border); padding-bottom: 8px; margin-bottom: 10px;
     }
-
-    .drawer-title { font-size: 13px; font-weight: 700; color: #ffffff; }
-
+    .drawer-title { font-size: 13px; font-weight: 700; color: #fff; }
     .icon-close {
-      background: transparent;
-      border: none;
-      color: var(--phyo-muted);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 2px 6px;
+      background: transparent; border: none; color: var(--phyo-muted);
+      font-size: 16px; cursor: pointer; padding: 2px 6px;
     }
-    .icon-close:hover { color: #ffffff; }
-
-    .drawer-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .icon-close:hover { color: #fff; }
+    .drawer-stack { display: flex; flex-direction: column; gap: 8px; }
     .drawer-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-      border: 1px solid var(--phyo-border-light);
-      background: #121216;
-      color: #f4f4f5;
-      display: block;
+      width: 100%; padding: 10px; border-radius: 12px; font-size: 11px;
+      font-weight: 600; text-align: center; cursor: pointer;
+      border: 1px solid var(--phyo-border-light); background: #121216;
+      color: #f4f4f5; display: block;
     }
     .drawer-btn:hover { background: var(--phyo-surface); }
-
     .drawer-btn.amber {
-      background: rgba(217, 119, 6, 0.2);
-      border-color: rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
+      background: rgba(217,119,6,0.2); border-color: rgba(245,158,11,0.5); color: #fcd34d;
     }
-
     .drawer-btn.emerald {
-      background: rgba(4, 120, 87, 0.28);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #6ee7b7;
+      background: rgba(4,120,87,0.28); border-color: rgba(16,185,129,0.55); color: #6ee7b7;
     }
-
-    .drawer-btn.red {
-      background: var(--phyo-red);
-      border-color: var(--phyo-red);
-      color: #ffffff;
-    }
-
+    .drawer-btn.red { background: var(--phyo-red); border-color: var(--phyo-red); color: #fff; }
     .backup-card {
-      background: rgba(24, 24, 28, 0.9);
-      border: 1px solid var(--phyo-border);
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: rgba(24,24,28,0.9); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
     }
-
     .backup-label { font-size: 10px; color: var(--phyo-muted); font-weight: 600; }
-
     .dark-select, .dark-input {
-      width: 100%;
-      background: #0f0f11;
-      border: 1px solid var(--phyo-border-light);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      color: #ffffff;
-      outline: none;
+      width: 100%; background: #0f0f11; border: 1px solid var(--phyo-border-light);
+      border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #fff; outline: none;
     }
     .dark-select:focus, .dark-input:focus { border-color: var(--phyo-red); }
-
     .btn-emerald {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: none;
-      background: #047857;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: none;
+      background: #047857; color: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .btn-emerald:hover { background: #059669; }
-
     .backup-status-box {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--phyo-border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--phyo-border);
+      display: flex; flex-direction: column; gap: 8px;
     }
-
     .backup-status-ok {
-      margin: 0;
-      font-size: 10px;
-      color: #34d399;
-      font-weight: 600;
-      word-break: break-all;
+      margin: 0; font-size: 10px; color: #34d399; font-weight: 600; word-break: break-all;
     }
-
-    .backup-status-sub {
-      margin: 2px 0 0;
-      font-size: 10px;
-      color: var(--phyo-muted);
-    }
-
+    .backup-status-sub { margin: 2px 0 0; font-size: 10px; color: var(--phyo-muted); }
     .backup-btn-row { display: flex; gap: 6px; }
 
+    /* Restore Queue Box */
+    .restore-queue-box {
+      background: rgba(24,24,28,0.9); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .restore-queue-list {
+      max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+    }
+    .restore-queue-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #121216; border: 1px solid var(--phyo-border);
+      border-radius: 6px; padding: 4px 6px; font-size: 10px; color: #d4d4d8;
+    }
+    .restore-queue-item span {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
+    }
+    .restore-queue-item button {
+      background: transparent; border: none; color: #f87171;
+      cursor: pointer; font-size: 11px; padding: 0 4px;
+    }
+    .restore-mode-row {
+      display: flex; gap: 6px; font-size: 10px; color: var(--phyo-muted);
+    }
+    .restore-mode-row label {
+      display: flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.85);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.85);
+      padding: 16px; display: flex; align-items: center; justify-content: center;
     }
-
     .modal-card {
-      background: var(--phyo-card);
-      border: 1px solid var(--phyo-border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      background: var(--phyo-card); border: 1px solid var(--phyo-border);
+      border-radius: 16px; width: 100%; max-width: 480px; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-
     .modal-card.wide { max-width: 680px; }
-
     .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--phyo-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--phyo-border);
     }
-
-    .modal-title { margin: 0; font-size: 15px; font-weight: 700; color: #ffffff; }
-
+    .modal-title { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
     .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 14px 16px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
     }
-
     .edit-album-top {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--phyo-border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--phyo-border);
+      display: flex; flex-direction: column; gap: 10px;
     }
-
     .edit-album-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
     }
-
     .btn-danger-soft {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid #b91c1c;
-      background: rgba(127, 29, 29, 0.45);
-      color: #fecaca;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 6px 12px; border-radius: 8px; border: 1px solid #b91c1c;
+      background: rgba(127,29,29,0.45); color: #fecaca;
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
-
     .album-item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(24, 24, 28, 0.9);
-      border: 1px solid var(--phyo-border);
-      border-radius: 12px;
-      padding: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(24,24,28,0.9); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 8px;
     }
-
-    .album-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .album-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .album-thumb {
-      width: 44px;
-      height: 56px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: var(--phyo-surface);
-      flex-shrink: 0;
+      width: 44px; height: 56px; object-fit: cover; border-radius: 8px;
+      background: var(--phyo-surface); flex-shrink: 0;
     }
-
     .album-item-title {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0; font-size: 12px; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .album-item-sub {
-      margin: 2px 0 0;
-      font-size: 11px;
-      color: var(--phyo-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 2px 0 0; font-size: 11px; color: var(--phyo-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .album-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .album-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-mini {
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--phyo-border-light);
-      background: var(--phyo-surface);
-      color: #ffffff;
+      padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--phyo-border-light);
+      background: var(--phyo-surface); color: #fff;
     }
-
     .btn-mini.amber {
-      background: rgba(217, 119, 6, 0.25);
-      border-color: rgba(245, 158, 11, 0.6);
-      color: #fcd34d;
+      background: rgba(217,119,6,0.25); border-color: rgba(245,158,11,0.6); color: #fcd34d;
     }
-
-    .btn-mini.red {
-      background: var(--phyo-red);
-      border-color: var(--phyo-red);
-      color: #ffffff;
-    }
-
+    .btn-mini.red { background: var(--phyo-red); border-color: var(--phyo-red); color: #fff; }
     .field-label {
-      display: block;
-      font-size: 12px;
-      color: var(--phyo-muted);
-      margin-bottom: 4px;
+      display: block; font-size: 12px; color: var(--phyo-muted); margin-bottom: 4px;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
     .preview-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      background: rgba(24, 24, 28, 0.85);
-      border: 1px solid var(--phyo-border);
-      border-radius: 12px;
-      padding: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: rgba(24,24,28,0.85); border: 1px solid var(--phyo-border);
+      border-radius: 12px; padding: 12px;
     }
-
     .preview-img {
-      width: 144px;
-      height: 192px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #09090b;
-      border: 1px solid var(--phyo-border);
+      width: 144px; height: 192px; object-fit: contain; border-radius: 8px;
+      background: #09090b; border: 1px solid var(--phyo-border);
     }
-
     .detail-img {
-      width: 100%;
-      height: 280px;
-      object-fit: contain;
-      background: #111114;
-      border-radius: 12px;
-      border: 1px solid var(--phyo-border);
+      width: 100%; height: 280px; object-fit: contain; background: #111114;
+      border-radius: 12px; border: 1px solid var(--phyo-border);
     }
-
     .detail-meta-box {
-      background: rgba(24, 24, 28, 0.9);
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--phyo-border);
-      font-size: 12px;
+      background: rgba(24,24,28,0.9); padding: 10px; border-radius: 8px;
+      border: 1px solid var(--phyo-border); font-size: 12px;
     }
-
-    .detail-meta-label {
-      display: block;
-      color: var(--phyo-muted);
-      margin-bottom: 2px;
-    }
-
+    .detail-meta-label { display: block; color: var(--phyo-muted); margin-bottom: 2px; }
     .detail-size-val { color: #ff4d4d; }
+    .detail-actions {
+      display: flex; gap: 8px; margin-top: 4px;
+    }
+    .detail-actions .btn-secondary { flex: 1; text-align: center; }
+    .detail-actions .btn-danger-soft { flex: 1; text-align: center; }
+
+    mark.hl { background: rgba(230,0,0,0.6); color: #fff; padding: 0 2px; border-radius: 3px; }
   </style>
 </head>
 <body>
@@ -905,10 +437,7 @@
             <p class="brand-sub">Game Catalog • Category Browser</p>
           </div>
         </div>
-
-        <button id="openSettingsBtn" type="button" class="btn-primary">
-          ⚙ Settings
-        </button>
+        <button id="openSettingsBtn" type="button" class="btn-primary">⚙ Settings</button>
       </div>
     </header>
 
@@ -928,9 +457,12 @@
         placeholder="Search by code (P50020 / DG-001 / P001 / VT001 / S001 / PS2-001), title..."
         class="search-input"
       />
-      <button id="clearSearchBtn" type="button" class="btn-secondary hidden">
-        Clear
-      </button>
+      <select id="sortSelect" class="sort-select" title="Sort">
+        <option value="code">Code ↑</option>
+        <option value="title">Title A-Z</option>
+        <option value="size">Size ↓</option>
+      </select>
+      <button id="clearSearchBtn" type="button" class="btn-secondary hidden">Clear</button>
     </div>
 
     <div id="scanProgressBar" class="progress-box hidden">
@@ -1005,10 +537,33 @@
             </button>
           </div>
 
-          <label class="drawer-btn">
-            <span>Restore (.json)</span>
-            <input id="restoreInput" type="file" accept=".json,application/json,text/plain,*/*" multiple class="hidden" />
-          </label>
+          <!-- RESTORE QUEUE (Multi-file supported on Android + Desktop) -->
+          <div class="restore-queue-box">
+            <label for="restoreInput" class="backup-label">
+              Restore (.json) — select one or many
+            </label>
+            <input
+              id="restoreInput"
+              type="file"
+              multiple
+              style="font-size: 10px; color: #d4d4d8; width: 100%;"
+            />
+            <div class="restore-mode-row">
+              <label><input type="radio" name="restoreMode" value="merge" checked /> Merge</label>
+              <label><input type="radio" name="restoreMode" value="replace" /> Replace by code</label>
+            </div>
+            <div id="restoreQueueBox" class="hidden">
+              <div id="restoreQueueList" class="restore-queue-list"></div>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <button id="runRestoreQueueBtn" type="button" class="btn-emerald" style="flex:1;">
+                  Restore Now
+                </button>
+                <button id="clearRestoreQueueBtn" type="button" class="btn-secondary" style="padding:6px 10px;font-size:10px;">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
 
           <button id="openAddFromSettingsBtn" type="button" class="drawer-btn red">
             + Add Game
@@ -1025,10 +580,10 @@
             <p id="backupSummaryText" class="backup-status-sub"></p>
           </div>
           <div class="backup-btn-row">
-            <button id="shareBackupFileBtn" type="button" class="btn-primary" style="flex: 1; padding: 6px 8px; font-size: 10px;">
+            <button id="shareBackupFileBtn" type="button" class="btn-primary" style="flex:1;padding:6px 8px;font-size:10px;">
               Save / Share .json
             </button>
-            <button id="downloadBackupFileBtn" type="button" class="btn-secondary" style="padding: 6px 8px; font-size: 10px;">
+            <button id="downloadBackupFileBtn" type="button" class="btn-secondary" style="padding:6px 8px;font-size:10px;">
               Download
             </button>
           </div>
@@ -1043,12 +598,11 @@
         <h3 class="modal-title">Edit Album</h3>
         <button id="closeEditAlbumBtn" type="button" class="icon-close">✕</button>
       </div>
-
       <div class="edit-album-top">
         <div class="edit-album-controls">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <label for="editPlatformSelect" style="font-size: 12px; font-weight: 600; color: #d4d4d8;">Platform:</label>
-            <select id="editPlatformSelect" class="dark-select" style="width: auto;"></select>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="editPlatformSelect" style="font-size:12px;font-weight:600;color:#d4d4d8;">Platform:</label>
+            <select id="editPlatformSelect" class="dark-select" style="width:auto;"></select>
           </div>
           <button id="deleteSelectedAlbumBtn" type="button" class="btn-danger-soft">
             Delete All in Album
@@ -1060,9 +614,8 @@
           placeholder="Filter in album by code or title..."
           class="dark-input"
         />
-        <p id="editAlbumCount" style="margin: 0; font-size: 12px; color: var(--phyo-muted);"></p>
+        <p id="editAlbumCount" style="margin:0;font-size:12px;color:var(--phyo-muted);"></p>
       </div>
-
       <div id="editAlbumList" class="modal-body"></div>
     </div>
   </div>
@@ -1073,16 +626,14 @@
         <h3 class="modal-title">Edit Game & Cover</h3>
         <button id="closeEditGameBtn" type="button" class="icon-close">✕</button>
       </div>
-
       <div class="modal-body">
         <div class="preview-box">
           <img id="editCoverPreview" src="" alt="Cover Preview" class="preview-img" />
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <button id="rotateCover90Btn" type="button" class="btn-secondary">↻ Rotate 90°</button>
             <button id="scanSingleEditBtn" type="button" class="btn-mini amber">Scan Cover</button>
           </div>
         </div>
-
         <div class="grid-2">
           <div>
             <label class="field-label">Code</label>
@@ -1093,12 +644,10 @@
             <select id="editGamePlatformSelect" name="platform" class="dark-select"></select>
           </div>
         </div>
-
         <div>
           <label class="field-label">Game Title</label>
           <input id="editTitleInput" name="title" required class="dark-input" />
         </div>
-
         <div class="grid-3">
           <div>
             <label class="field-label">Size (GB)</label>
@@ -1116,7 +665,6 @@
             </select>
           </div>
         </div>
-
         <div>
           <label class="field-label">Category</label>
           <select id="editCategoryInput" name="category" class="dark-select">
@@ -1136,8 +684,7 @@
             <option value="fighting">Fighting</option>
           </select>
         </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;font-size:13px;">
           Save Changes
         </button>
       </div>
@@ -1147,17 +694,16 @@
   <div id="detailModal" class="modal-backdrop hidden">
     <div id="detailCard" class="modal-card">
       <div class="modal-head">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span id="detailCode" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--phyo-red); color: #fff;"></span>
-          <span id="detailPlatform" style="padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--phyo-surface); color: #e4e4e7;"></span>
-          <span id="detailCounter" style="font-size: 12px; color: var(--phyo-muted);"></span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="detailCode" style="padding:2px 10px;border-radius:6px;font-size:12px;font-weight:700;background:var(--phyo-red);color:#fff;"></span>
+          <span id="detailPlatform" style="padding:2px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--phyo-surface);color:#e4e4e7;"></span>
+          <span id="detailCounter" style="font-size:12px;color:var(--phyo-muted);"></span>
         </div>
         <button id="closeDetailBtn" type="button" class="icon-close">✕</button>
       </div>
-
       <div class="modal-body">
         <img id="detailImg" src="" alt="Game Cover" class="detail-img" />
-        <h2 id="detailTitle" style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff;"></h2>
+        <h2 id="detailTitle" style="margin:0;font-size:18px;font-weight:700;color:#fff;"></h2>
         <div class="grid-2">
           <div class="detail-meta-box">
             <span class="detail-meta-label">Genre</span>
@@ -1176,6 +722,10 @@
             <strong id="detailCategory"></strong>
           </div>
         </div>
+        <div class="detail-actions">
+          <button id="detailEditBtn" type="button" class="btn-secondary">Edit</button>
+          <button id="detailDeleteBtn" type="button" class="btn-danger-soft">Delete</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1186,7 +736,6 @@
         <h3 class="modal-title">Add Game</h3>
         <button id="closeAddBtn" type="button" class="icon-close">✕</button>
       </div>
-
       <div class="modal-body">
         <div class="grid-2">
           <div>
@@ -1198,12 +747,10 @@
             <select id="addPlatformSelect" name="platform" class="dark-select"></select>
           </div>
         </div>
-
         <div>
           <label class="field-label">Game Title</label>
           <input name="title" required class="dark-input" />
         </div>
-
         <div class="grid-3">
           <div>
             <label class="field-label">Size (GB)</label>
@@ -1221,7 +768,6 @@
             </select>
           </div>
         </div>
-
         <div>
           <label class="field-label">Category</label>
           <select name="category" class="dark-select">
@@ -1241,13 +787,11 @@
             <option value="fighting">Fighting</option>
           </select>
         </div>
-
         <div>
           <label class="field-label">Cover Image</label>
-          <input id="newGameCoverInput" type="file" accept="image/*" style="font-size: 12px; color: #d4d4d8;" />
+          <input id="newGameCoverInput" type="file" accept="image/*" style="font-size:12px;color:#d4d4d8;" />
         </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; font-size: 13px;">
+        <button type="submit" class="btn-primary" style="width:100%;padding:10px;font-size:13px;">
           Save Game
         </button>
       </div>
@@ -1260,10 +804,10 @@
     const STORE_GAMES = "games";
     const STORE_META = "meta";
 
-    const PLATFORMS = ["PS5", "PS4", "PS3", "PS2", "PSP", "PSVita", "Switch", "PC"];
+    const PLATFORMS = ["PS5","PS4","PS3","PS2","PSP","PSVita","Switch","PC"];
     const CONSOLE_PLATFORMS = PLATFORMS.slice();
-    const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4"]);
-    const CATEGORY_BAR_PLATFORMS = new Set(["PS5", "PS4"]);
+    const FULL_OCR_PLATFORMS = new Set(["PS5","PS4"]);
+    const CATEGORY_BAR_PLATFORMS = new Set(["PS5","PS4"]);
 
     const CATEGORIES = [
       { id: "all", label: "All Games" },
@@ -1311,6 +855,7 @@
     let activePlatform = "PS4";
     let activeCategory = "all";
     let searchQuery = "";
+    let sortMode = "code";
     let showAllSearchResults = false;
     let renderLimit = PAGE_SIZE;
     let pendingDragPct = null;
@@ -1326,35 +871,28 @@
     let lastBackupBlob = null;
     let lastBackupFileName = "";
     let isExportingBackup = false;
+    let restoreQueue = [];   // Array of File objects waiting to be restored
 
+    /* ---------- Utility helpers ---------- */
     function syncTopShellHeight() {
       const shell = document.getElementById("topShell");
       if (!shell) return;
       const h = Math.round(shell.getBoundingClientRect().height);
       const prev = document.documentElement.style.getPropertyValue("--top-shell-h");
-      if (prev !== `${h}px`) {
-        document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
-      }
+      if (prev !== `${h}px`) document.documentElement.style.setProperty("--top-shell-h", `${h}px`);
     }
-
     function usesFullOcr(platform) { return FULL_OCR_PLATFORMS.has(platform); }
     function shouldShowCategoryBar(platform) { return CATEGORY_BAR_PLATFORMS.has(platform); }
 
     function normalizeCodePattern(rawCode, platform = "") {
       const s = String(rawCode || "").trim().toUpperCase();
       if (!s) return "";
-      const dgMatch = s.match(/^DG\s*[-_\s]*(\d+)$/);
-      if (dgMatch) return `DG-${dgMatch[1]}`;
-      const ps2Match = s.match(/^PS\s*2\s*[-_\s]*(\d+)$/);
-      if (ps2Match) return `PS2-${ps2Match[1]}`;
-      const ps5Match = s.match(/^P\s*5\s*[-_\s]*(\d+)$/);
-      if (ps5Match) return `P5${ps5Match[1]}`;
-      const vtMatch = s.match(/^VT\s*[-_\s]*(\d+)$/);
-      if (vtMatch) return `VT${vtMatch[1]}`;
-      const swMatch = s.match(/^S\s*[-_\s]*(\d+)$/);
-      if (swMatch) return `S${swMatch[1]}`;
-      const pspMatch = s.match(/^P\s*[-_\s]*(\d+)$/);
-      if (pspMatch) return `P${pspMatch[1]}`;
+      const dgMatch = s.match(/^DG\s*[-_\s]*(\d+)$/); if (dgMatch) return `DG-${dgMatch[1]}`;
+      const ps2Match = s.match(/^PS\s*2\s*[-_\s]*(\d+)$/); if (ps2Match) return `PS2-${ps2Match[1]}`;
+      const ps5Match = s.match(/^P\s*5\s*[-_\s]*(\d+)$/); if (ps5Match) return `P5${ps5Match[1]}`;
+      const vtMatch = s.match(/^VT\s*[-_\s]*(\d+)$/); if (vtMatch) return `VT${vtMatch[1]}`;
+      const swMatch = s.match(/^S\s*[-_\s]*(\d+)$/); if (swMatch) return `S${swMatch[1]}`;
+      const pspMatch = s.match(/^P\s*[-_\s]*(\d+)$/); if (pspMatch) return `P${pspMatch[1]}`;
       return s.replace(/\s+/g, "");
     }
 
@@ -1375,7 +913,7 @@
 
     function parseCodeAndTitleFromFileName(fileName, fallbackIndex = 0, platform = "PS4") {
       const baseName = String(fileName || "").replace(/\.[^/.]+$/, "").trim();
-      const platformCodePatterns = [
+      const patterns = [
         /^(DG\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
         /^(PS\s*2\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
         /^(P\s*5\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
@@ -1384,14 +922,14 @@
         /^(P\s*(?:[-_]\s*|\s+))\d+\s*(.*)$/i,
         /^(\d{2,})\s*(.*)$/
       ];
-      for (const pat of platformCodePatterns) {
+      for (const pat of patterns) {
         const m = baseName.match(pat);
         if (m) {
-          const codeTokenMatch = baseName.match(/^(DG\s*[-_\s]*\d+|PS\s*2\s*[-_\s]*\d+|P\s*5\s*[-_\s]*\d+|VT\s*[-_\s]*\d+|S\s*[-_\s]*\d+|P\s*[-_\s]*\d+|\d{2,})/i);
-          const rawCode = codeTokenMatch ? codeTokenMatch[1] : m[1];
+          const codeToken = baseName.match(/^(DG\s*[-_\s]*\d+|PS\s*2\s*[-_\s]*\d+|P\s*5\s*[-_\s]*\d+|VT\s*[-_\s]*\d+|S\s*[-_\s]*\d+|P\s*[-_\s]*\d+|\d{2,})/i);
+          const rawCode = codeToken ? codeToken[1] : m[1];
           const code = normalizeCodePattern(rawCode, platform);
-          const afterCode = baseName.slice(rawCode.length).trim();
-          const title = stripLeadingCodeFromTitle(afterCode, code);
+          const after = baseName.slice(rawCode.length).trim();
+          const title = stripLeadingCodeFromTitle(after, code);
           return { code, title, hasExplicitTitle: Boolean(title) };
         }
       }
@@ -1402,8 +940,8 @@
     function extractCodeFromText(text, fallbackCode = "", platform = "PS4") {
       const upper = String(text || "").toUpperCase();
       if (platform === "PS5") {
-        const ps5Match = upper.match(/\bP\s*5\s*[-_\s]*(\d{3,6})\b/);
-        if (ps5Match) return `P5${ps5Match[1]}`;
+        const m = upper.match(/\bP\s*5\s*[-_\s]*(\d{3,6})\b/);
+        if (m) return `P5${m[1]}`;
       }
       return normalizeCodePattern(fallbackCode, platform);
     }
@@ -1412,10 +950,7 @@
       if (fallbackTitle && fallbackTitle.trim()) {
         return stripLeadingCodeFromTitle(fallbackTitle.trim(), detectedCode) || fallbackTitle.trim();
       }
-      const lines = String(ocrText || "")
-        .split(/\r?\n/)
-        .map((l) => l.replace(/\s+/g, " ").trim())
-        .filter(Boolean);
+      const lines = String(ocrText || "").split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
       const noiseRegex = /^(?:PS5|PS4|ACTION|SHOOTER|SHOOTING|RACING|RPG|ADVENTURE|PUZZLE|SPORTS?|HORROR|FIGHTING|STORY MODE|2 PLAYERS?|POPULAR GAMES|MATURE\s*\d*\+?|PEGI\s*\d+|ESRB|[EMRT]\b|JEUNES ADULTES\s*\d*\+?|ASOBO|STUDIO|FOCUS|ENTERTAINMENT|INTERACTIVE|\d+(?:\.\d+)?\s*GB?|\d+P|\d+\.\d{2}|P5\d{3,6}|\d+)$/i;
       const goodLines = [];
       for (const line of lines) {
@@ -1425,9 +960,7 @@
           .replace(/\b\d+\.\d{2}\b/g, "")
           .replace(/^[-_=•|]+|[-_=•|]+$/g, "")
           .trim();
-        if (cleaned.length >= 2 && /[A-Z0-9]/i.test(cleaned) && !noiseRegex.test(cleaned)) {
-          goodLines.push(cleaned);
-        }
+        if (cleaned.length >= 2 && /[A-Z0-9]/i.test(cleaned) && !noiseRegex.test(cleaned)) goodLines.push(cleaned);
       }
       if (goodLines.length > 0) {
         return stripLeadingCodeFromTitle(goodLines.slice(0, 3).join(" ").replace(/\s+/g, " ").trim(), detectedCode);
@@ -1438,12 +971,12 @@
     function populatePlatformSelects() {
       const addSelect = document.getElementById("addPlatformSelect");
       const editSelect = document.getElementById("editPlatformSelect");
-      const editGamePlatformSelect = document.getElementById("editGamePlatformSelect");
+      const editGameSelect = document.getElementById("editGamePlatformSelect");
       const backupSelect = document.getElementById("backupPlatformSelect");
-      const consoleOpts = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
-      if (addSelect) addSelect.innerHTML = consoleOpts;
-      if (editSelect) editSelect.innerHTML = consoleOpts;
-      if (editGamePlatformSelect) editGamePlatformSelect.innerHTML = consoleOpts;
+      const opts = CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
+      if (addSelect) addSelect.innerHTML = opts;
+      if (editSelect) editSelect.innerHTML = opts;
+      if (editGameSelect) editGameSelect.innerHTML = opts;
       if (backupSelect) {
         backupSelect.innerHTML = [
           ...CONSOLE_PLATFORMS.map((p) => `<option value="${p}">${p} Only</option>`),
@@ -1452,23 +985,19 @@
       }
     }
 
+    /* ---------- IndexedDB ---------- */
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_GAMES)) {
-            database.createObjectStore(STORE_GAMES, { keyPath: "id" });
-          }
-          if (!database.objectStoreNames.contains(STORE_META)) {
-            database.createObjectStore(STORE_META, { keyPath: "key" });
-          }
+          if (!database.objectStoreNames.contains(STORE_GAMES)) database.createObjectStore(STORE_GAMES, { keyPath: "id" });
+          if (!database.objectStoreNames.contains(STORE_META)) database.createObjectStore(STORE_META, { keyPath: "key" });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
-
     function putGame(game) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readwrite");
@@ -1477,7 +1006,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function putGamesBatch(list) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readwrite");
@@ -1487,7 +1015,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function deleteGameFromDB(id) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readwrite");
@@ -1496,7 +1023,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function deleteGamesBatchFromDB(ids) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readwrite");
@@ -1506,7 +1032,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function getAllGamesFromDB() {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_GAMES, "readonly");
@@ -1515,7 +1040,6 @@
         req.onerror = () => reject(req.error);
       });
     }
-
     function setMeta(key, value) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_META, "readwrite");
@@ -1524,7 +1048,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function getMeta(key) {
       return new Promise((resolve) => {
         const tx = db.transaction(STORE_META, "readonly");
@@ -1535,10 +1058,16 @@
     }
 
     function compareGamesByCode(a, b) {
-      const numA = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
-      const numB = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
-      if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) return numA - numB;
+      const na = parseInt(String(a.code || "").replace(/\D/g, ""), 10);
+      const nb = parseInt(String(b.code || "").replace(/\D/g, ""), 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
       return String(a.code || "").localeCompare(String(b.code || ""), undefined, { numeric: true });
+    }
+    function compareGamesByTitle(a, b) {
+      return String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" });
+    }
+    function compareGamesBySizeDesc(a, b) {
+      return (Number(b.sizeGb) || 0) - (Number(a.sizeGb) || 0);
     }
 
     function rebuildPlatformIndex() {
@@ -1554,6 +1083,7 @@
       gamesByPlatform = map;
     }
 
+    /* ---------- Image helpers ---------- */
     function compressImageFile(file, maxWidth = 360, quality = 0.55) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1562,18 +1092,13 @@
           const img = new Image();
           img.onerror = () => resolve(reader.result);
           img.onload = () => {
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            try { resolve(canvas.toDataURL("image/jpeg", quality)); }
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            try { resolve(c.toDataURL("image/jpeg", quality)); }
             catch { resolve(reader.result); }
           };
           img.src = reader.result;
@@ -1581,27 +1106,23 @@
         reader.readAsDataURL(file);
       });
     }
-
     function rotateDataUrl90(dataUrl) {
       return new Promise((resolve, reject) => {
         if (!dataUrl) return reject(new Error("No cover image available."));
         const img = new Image();
         img.onerror = () => reject(new Error("Failed to load image for rotation."));
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.height;
-          canvas.height = img.width;
-          const ctx = canvas.getContext("2d");
-          ctx.translate(canvas.width / 2, canvas.height / 2);
+          const c = document.createElement("canvas");
+          c.width = img.height; c.height = img.width;
+          const ctx = c.getContext("2d");
+          ctx.translate(c.width / 2, c.height / 2);
           ctx.rotate((90 * Math.PI) / 180);
           ctx.drawImage(img, -img.width / 2, -img.height / 2);
-          try { resolve(canvas.toDataURL("image/jpeg", 0.72)); }
-          catch (err) { reject(err); }
+          try { resolve(c.toDataURL("image/jpeg", 0.72)); } catch (err) { reject(err); }
         };
         img.src = dataUrl;
       });
     }
-
     function prepareFullCoverForOcr(dataUrl) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1609,20 +1130,17 @@
         img.onload = () => {
           const maxW = 750;
           const scale = img.width > maxW ? maxW / img.width : 1;
-          const w = Math.round(img.width * scale);
-          const h = Math.round(img.height * scale);
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
+          const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
           ctx.filter = "contrast(135%) grayscale(100%)";
           ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.78));
+          resolve(c.toDataURL("image/jpeg", 0.78));
         };
         img.src = dataUrl;
       });
     }
-
     function prepareTopBannerForOcr(dataUrl) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1632,18 +1150,18 @@
           const cropH = Math.max(48, Math.round(img.height * 0.24));
           const targetW = 1000;
           const scale = targetW / Math.max(1, cropW);
-          const canvas = document.createElement("canvas");
-          canvas.width = targetW;
-          canvas.height = Math.max(90, Math.round(cropH * scale));
-          const ctx = canvas.getContext("2d");
+          const c = document.createElement("canvas");
+          c.width = targetW; c.height = Math.max(90, Math.round(cropH * scale));
+          const ctx = c.getContext("2d");
           ctx.filter = "contrast(170%) brightness(112%) grayscale(100%)";
-          ctx.drawImage(img, 0, 0, cropW, cropH, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.85));
+          ctx.drawImage(img, 0, 0, cropW, cropH, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.85));
         };
         img.src = dataUrl;
       });
     }
 
+    /* ---------- Classification ---------- */
     function extractSizeGbFlexible(combinedUpper) {
       const matches = [...combinedUpper.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*G(?:B)?(?:\b|(?=[^A-Z0-9]))/gi)];
       for (const m of matches) {
@@ -1652,7 +1170,6 @@
       }
       return 0;
     }
-
     function classifyGameRecord(gameLike, ocrText = "", bannerText = "") {
       const title = String(gameLike.title || "");
       const prevGenre = String(gameLike.genre || "");
@@ -1660,12 +1177,11 @@
       const players = gameLike.players === "2P" ? "2P" : "1P";
       const combinedUpper = `${title} ${prevGenre} ${ocrText} ${bannerText}`.toUpperCase();
       const bannerUpper = String(bannerText || "").toUpperCase();
-
       let genre = prevGenre;
       if (FARM_SIM_REGEX.test(title)) {
         genre = "Simulation";
       } else {
-        const explicitGenreRules = [
+        const explicit = [
           { regex: /\b(?:SHOOTER|SHOOTING|FPS|TPS|SNIPER)\b/, label: "Shooter" },
           { regex: /\b(?:RACING|RALLY|DRIVING|MOTORSPORT)\b/, label: "Racing" },
           { regex: /\b(?:RPG|JRPG|ACTION RPG)\b/, label: "RPG" },
@@ -1677,11 +1193,9 @@
           { regex: /\b(?:ACTION)\b/, label: "Action" }
         ];
         let matched = "";
-        for (const r of explicitGenreRules) {
-          if (r.regex.test(bannerUpper)) { matched = r.label; break; }
-        }
+        for (const r of explicit) if (r.regex.test(bannerUpper)) { matched = r.label; break; }
         if (!matched) {
-          const titleGenreRules = [
+          const titleRules = [
             { regex: /\b(?:CALL OF DUTY|BATTLEFIELD|DOOM|METRO|FAR CRY|WOLFENSTEIN|SNIPER|SHOOTER|FPS|TPS)\b/i, label: "Shooter" },
             { regex: /\b(?:GRAN TURISMO|NEED FOR SPEED|ASSETTO|DIRT|F1|CREW|BURNOUT|MOTO|RACING|RALLY)\b/i, label: "Racing" },
             { regex: /\b(?:WITCHER|PERSONA|FINAL FANTASY|ELDER SCROLLS|FALLOUT|DARK SOULS|BLOODBORNE|MONSTER HUNTER|RPG)\b/i, label: "RPG" },
@@ -1692,14 +1206,11 @@
             { regex: /\b(?:LEGO|CRASH|SPYRO|RAYMAN|SONIC|KIDS|FAMILY)\b/i, label: "Kids / Family" },
             { regex: /\b(?:GOD OF WAR|WUKONG|GHOST OF|SPIDER-?MAN|BATMAN|ACTION)\b/i, label: "Action" }
           ];
-          for (const r of titleGenreRules) {
-            if (r.regex.test(`${title} ${combinedUpper}`)) { matched = r.label; break; }
-          }
+          for (const r of titleRules) if (r.regex.test(`${title} ${combinedUpper}`)) { matched = r.label; break; }
         }
         if (matched) genre = matched;
         else if (!genre || genre === gameLike.platform) genre = "Action";
       }
-
       let category = "action";
       if (players === "2P") category = "two_players";
       else if (FARM_SIM_REGEX.test(title)) category = "adventure";
@@ -1714,19 +1225,15 @@
       else if (/puzzle/i.test(genre)) category = "puzzle";
       else if (/kids|family/i.test(genre)) category = "kids_10";
       else if (/adventure/i.test(genre)) category = "adventure";
-
       return { genre, category, players, sizeGb };
     }
-
     function parseMetadataFromText(ocrText, titleText = "", bannerText = "") {
       const combined = `${ocrText || ""} ${titleText || ""}`.replace(/\s+/g, " ").trim();
       const bannerUpper = String(bannerText || "").replace(/\s+/g, " ").trim().toUpperCase();
       const upper = combined.toUpperCase();
       const sizeGb = extractSizeGbFlexible(`${bannerUpper} ${upper}`);
       let players = "1P";
-      if (/\b(?:2P|1-2P|2-4P|2\s*PLAYERS?|TWO\s*PLAYERS?|CO-?OP|VERSUS|MULTIPLAYER)\b/.test(`${bannerUpper} ${upper}`)) {
-        players = "2P";
-      }
+      if (/\b(?:2P|1-2P|2-4P|2\s*PLAYERS?|TWO\s*PLAYERS?|CO-?OP|VERSUS|MULTIPLAYER)\b/.test(`${bannerUpper} ${upper}`)) players = "2P";
       const classified = classifyGameRecord({ title: titleText, genre: "", sizeGb, players }, ocrText, bannerText);
       return { sizeGb, players, genre: classified.genre, category: classified.category };
     }
@@ -1734,10 +1241,8 @@
     async function getOcrWorker() {
       if (!navigator.onLine || !window.__tesseractReady || typeof Tesseract === "undefined") return null;
       if (ocrWorker) return ocrWorker;
-      try {
-        ocrWorker = await Tesseract.createWorker("eng");
-        return ocrWorker;
-      } catch { return null; }
+      try { ocrWorker = await Tesseract.createWorker("eng"); return ocrWorker; }
+      catch { return null; }
     }
 
     async function extractCoverInfoFull(dataUrl, titleText, platform = "PS4", fallbackCode = "") {
@@ -1760,18 +1265,18 @@
         const bannerPrepared = await prepareTopBannerForOcr(dataUrl);
         let bannerText = "";
         if (bannerPrepared) {
-          const bannerRes = await worker.recognize(bannerPrepared);
-          bannerText = bannerRes && bannerRes.data ? bannerRes.data.text : "";
+          const res = await worker.recognize(bannerPrepared);
+          bannerText = res && res.data ? res.data.text : "";
         }
-        const code = extractCodeFromText(`${bannerText}`, fallbackCode, platform);
+        const code = extractCodeFromText(bannerText, fallbackCode, platform);
         const parsedBanner = parseMetadataFromText(bannerText, titleText, bannerText);
         let fullText = "";
         let title = titleText && titleText.trim() ? stripLeadingCodeFromTitle(titleText.trim(), code) : "";
         if (!title || !parsedBanner.sizeGb) {
           const fullPrepared = await prepareFullCoverForOcr(dataUrl);
           if (fullPrepared) {
-            const fullRes = await worker.recognize(fullPrepared);
-            fullText = fullRes && fullRes.data ? fullRes.data.text : "";
+            const res = await worker.recognize(fullPrepared);
+            fullText = res && res.data ? res.data.text : "";
           }
           if (!title) title = extractTitleFromOcrText(fullText, "", code);
         }
@@ -1779,8 +1284,8 @@
         const finalTitle = stripLeadingCodeFromTitle(title, finalCode) || finalCode || "Untitled Game";
         const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, finalTitle, bannerText);
         if (!parsed.sizeGb || parsed.sizeGb <= 0) {
-          const bannerSize = extractSizeGbFlexible(`${bannerText} ${finalTitle || ""}`.toUpperCase());
-          if (bannerSize > 0) parsed.sizeGb = bannerSize;
+          const bs = extractSizeGbFlexible(`${bannerText} ${finalTitle || ""}`.toUpperCase());
+          if (bs > 0) parsed.sizeGb = bs;
         }
         return { code: finalCode, title: finalTitle, ...parsed };
       } catch {
@@ -1794,10 +1299,7 @@
 
     function makePlaceholderCover(game) {
       const titleEsc = (game.title || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const isFullPlat = usesFullOcr(game.platform);
       const metaLine = isFullPlat
         ? `#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}`
@@ -1816,14 +1318,14 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
+    /* ---------- Rendering ---------- */
     function renderTabs() {
-      const platformEl = document.getElementById("platformTabs");
-      platformEl.innerHTML = PLATFORMS.map((p) => {
+      const el = document.getElementById("platformTabs");
+      el.innerHTML = PLATFORMS.map((p) => {
         const active = p === activePlatform;
         return `<button data-platform="${p}" type="button" class="platform-pill ${active ? "active" : ""}">${p}</button>`;
       }).join("");
-
-      platformEl.querySelectorAll("button").forEach((btn) => {
+      el.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
           const nextPlat = btn.dataset.platform;
           if (nextPlat === activePlatform && !searchQuery.trim() && activeCategory === "all") return;
@@ -1834,14 +1336,11 @@
           if (!shouldShowCategoryBar(activePlatform)) activeCategory = "all";
           const backupSel = document.getElementById("backupPlatformSelect");
           if (backupSel) backupSel.value = activePlatform;
-          platformEl.querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.platform === activePlatform);
-          });
+          el.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.platform === activePlatform));
           syncCategoryBar();
           scheduleRenderGames(true);
         });
       });
-
       syncCategoryBar();
     }
 
@@ -1861,16 +1360,13 @@
         const active = c.id === activeCategory;
         return `<button data-cat="${c.id}" type="button" class="cat-pill ${active ? "active" : ""}">${c.label}</button>`;
       }).join("");
-
       catEl.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.cat;
           showAllSearchResults = false;
           renderLimit = PAGE_SIZE;
           pendingDragPct = null;
-          catEl.querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.cat === activeCategory);
-          });
+          catEl.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.cat === activeCategory));
           scheduleRenderGames(false);
         });
       });
@@ -1883,10 +1379,7 @@
       const title = String(g.title || "");
       const genre = String(g.genre || "");
       const isFarmSim = FARM_SIM_REGEX.test(title);
-
-      if (catId === "popular") {
-        return g.category === "popular" || POPULAR_TITLE_REGEX.test(title) || (Number(g.sizeGb) || 0) >= 65;
-      }
+      if (catId === "popular") return g.category === "popular" || POPULAR_TITLE_REGEX.test(title) || (Number(g.sizeGb) || 0) >= 65;
       if (catId === "story") {
         if (isFarmSim) return false;
         return g.category === "story" || STORY_TITLE_REGEX.test(title) || /adventure|rpg|horror/i.test(genre);
@@ -1909,15 +1402,11 @@
     async function reclassifyCurrentPlatformFast() {
       const targetPlat = usesFullOcr(activePlatform) ? activePlatform : "PS5";
       const targets = games.filter((g) => g.platform === targetPlat);
-      if (!targets.length) {
-        alert(`No games found in ${targetPlat}.`);
-        return;
-      }
+      if (!targets.length) { alert(`No games found in ${targetPlat}.`); return; }
       const updated = [];
       for (const g of targets) {
         const res = classifyGameRecord(g);
-        g.genre = res.genre;
-        g.category = res.category;
+        g.genre = res.genre; g.category = res.category;
         updated.push(g);
       }
       await putGamesBatch(updated);
@@ -1927,37 +1416,38 @@
     }
 
     function getFilteredGames() {
-      const platformList = gamesByPlatform.get(activePlatform) || [];
+      const platformList = (gamesByPlatform.get(activePlatform) || []).slice();
       const q = searchQuery.trim().toLowerCase();
       const needCat = shouldShowCategoryBar(activePlatform) && activeCategory !== "all";
-      if (!needCat && !q) return platformList;
-      return platformList.filter((g) => {
-        if (needCat && !matchesCategory(g, activeCategory)) return false;
-        if (!q) return true;
-        return (
-          String(g.code || "").toLowerCase().includes(q) ||
-          String(g.title || "").toLowerCase().includes(q) ||
-          String(g.genre || "").toLowerCase().includes(q) ||
-          String(g.players || "").toLowerCase().includes(q)
-        );
-      });
+      let list = platformList;
+      if (needCat || q) {
+        list = platformList.filter((g) => {
+          if (needCat && !matchesCategory(g, activeCategory)) return false;
+          if (!q) return true;
+          return (
+            String(g.code || "").toLowerCase().includes(q) ||
+            String(g.title || "").toLowerCase().includes(q) ||
+            String(g.genre || "").toLowerCase().includes(q) ||
+            String(g.players || "").toLowerCase().includes(q)
+          );
+        });
+      }
+      if (sortMode === "title") list.sort(compareGamesByTitle);
+      else if (sortMode === "size") list.sort(compareGamesBySizeDesc);
+      else list.sort(compareGamesByCode);
+      return list;
     }
 
     function updateFooter(shownCount, totalCount) {
       document.getElementById("footerPlatformBadge").textContent = activePlatform;
-      if (shownCount !== totalCount) {
-        document.getElementById("footerCountText").textContent = `${shownCount} / ${totalCount} games`;
-      } else {
-        document.getElementById("footerCountText").textContent = `${totalCount} ${totalCount === 1 ? "game" : "games"}`;
-      }
+      document.getElementById("footerCountText").textContent =
+        shownCount !== totalCount ? `${shownCount} / ${totalCount} games` : `${totalCount} ${totalCount === 1 ? "game" : "games"}`;
     }
 
     function scheduleRenderGames(resetScroll = false) {
       if (renderTimer) clearTimeout(renderTimer);
       const token = ++renderToken;
-      if (resetScroll && window.scrollY > 0) {
-        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      }
+      if (resetScroll && window.scrollY > 0) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       renderTimer = setTimeout(() => {
         if (token !== renderToken) return;
         requestAnimationFrame(() => {
@@ -1968,14 +1458,19 @@
     }
 
     function formatCardSubtitle(g) {
-      if (usesFullOcr(g.platform)) {
-        return `${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}`;
-      }
+      if (usesFullOcr(g.platform)) return `${g.sizeGb || 0} GB • ${g.players || "1P"} • ${g.genre || "Action"}`;
       return `${g.platform || "Game"} • ${g.code || ""}`;
     }
 
     function escapeAttr(val) {
       return String(val || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeAttr(text);
+      if (!query) return safe;
+      const q = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${q})`, "ig"), "<mark class='hl'>$1</mark>");
     }
 
     function renderGames() {
@@ -1984,7 +1479,6 @@
       const hasSearch = Boolean(searchQuery.trim());
       const cap = hasSearch ? (showAllSearchResults ? fullList.length : SEARCH_RENDER_LIMIT) : renderLimit;
       const visibleList = fullList.length > cap ? fullList.slice(0, cap) : fullList;
-
       currentDetailList = visibleList;
       updateFooter(visibleList.length, fullList.length);
 
@@ -1994,6 +1488,7 @@
         return;
       }
 
+      const q = searchQuery.trim();
       const cardsHtml = visibleList.map((g, idx) => {
         const coverSrc = g.coverDataUrl || makePlaceholderCover(g);
         const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
@@ -2006,7 +1501,7 @@
                 <span class="badge-platform">${escapeAttr(g.platform)}</span>
               </div>
               <div class="card-body">
-                <h3 class="card-title">${escapeAttr(displayTitle)}</h3>
+                <h3 class="card-title">${highlightMatch(displayTitle, q)}</h3>
                 <p class="card-sub">${escapeAttr(formatCardSubtitle(g))}</p>
               </div>
             </div>
@@ -2030,18 +1525,14 @@
           </div>
         </div>`;
       }
-
       grid.innerHTML = cardsHtml + barHtml;
 
       const showAllBtn = document.getElementById("showAllSearchBtn");
       if (showAllBtn) showAllBtn.addEventListener("click", () => { showAllSearchResults = true; scheduleRenderGames(false); });
-
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       if (loadMoreBtn) loadMoreBtn.addEventListener("click", () => { renderLimit += PAGE_SIZE; scheduleRenderGames(false); });
-
       const showAllPlatBtn = document.getElementById("showAllPlatformBtn");
       if (showAllPlatBtn) showAllPlatBtn.addEventListener("click", () => { renderLimit = fullList.length; scheduleRenderGames(false); });
-
       updateFastScrollThumb();
     }
 
@@ -2059,11 +1550,9 @@
       currentDetailIndex = index;
       const g = currentDetailList[index];
       if (!g) return;
-
       const isFullPlat = usesFullOcr(g.platform);
       const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
       const catLabel = (CATEGORIES.find((c) => c.id === g.category) || {}).label || g.category || "-";
-
       document.getElementById("detailCode").textContent = g.code;
       document.getElementById("detailPlatform").textContent = g.platform;
       document.getElementById("detailCounter").textContent = `${index + 1} / ${currentDetailList.length}`;
@@ -2076,16 +1565,31 @@
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
-    const detailCard = document.getElementById("detailCard");
-    let swipeStartX = 0;
-    let swipeStartY = 0;
+    /* Detail Edit/Delete */
+    document.getElementById("detailEditBtn").addEventListener("click", () => {
+      const g = currentDetailList[currentDetailIndex];
+      if (!g) return;
+      document.getElementById("detailModal").classList.add("hidden");
+      openEditGameModal(g.id);
+    });
+    document.getElementById("detailDeleteBtn").addEventListener("click", async () => {
+      const g = currentDetailList[currentDetailIndex];
+      if (!g) return;
+      if (!confirm(`Delete ${g.code} (${g.title})?`)) return;
+      await deleteGameFromDB(g.id);
+      games = games.filter((item) => item.id !== g.id);
+      rebuildPlatformIndex();
+      document.getElementById("detailModal").classList.add("hidden");
+      scheduleRenderGames(false);
+    });
 
+    const detailCard = document.getElementById("detailCard");
+    let swipeStartX = 0, swipeStartY = 0;
     detailCard.addEventListener("touchstart", (e) => {
       if (!e.touches.length) return;
       swipeStartX = e.touches[0].clientX;
       swipeStartY = e.touches[0].clientY;
     }, { passive: true });
-
     detailCard.addEventListener("touchend", (e) => {
       if (!e.changedTouches.length) return;
       const dx = e.changedTouches[0].clientX - swipeStartX;
@@ -2096,23 +1600,21 @@
       }
     }, { passive: true });
 
+    /* ---------- Settings Drawer ---------- */
     const settingsBackdrop = document.getElementById("settingsBackdrop");
     const settingsDrawer = document.getElementById("settingsDrawer");
-
     function openSettingsDrawer() {
       settingsBackdrop.classList.remove("hidden");
       requestAnimationFrame(() => settingsDrawer.classList.remove("closed"));
     }
-
     function closeSettingsDrawer() {
       settingsDrawer.classList.add("closed");
       setTimeout(() => {
-        if (settingsDrawer.classList.contains("closed")) {
-          settingsBackdrop.classList.add("hidden");
-        }
+        if (settingsDrawer.classList.contains("closed")) settingsBackdrop.classList.add("hidden");
       }, 240);
     }
 
+    /* ---------- Edit / Album ---------- */
     function openEditGameModal(gameId) {
       const target = games.find((g) => String(g.id) === String(gameId));
       if (!target) return;
@@ -2134,58 +1636,40 @@
       const filterText = (document.getElementById("editAlbumSearchInput").value || "").trim().toLowerCase();
       const listEl = document.getElementById("editAlbumList");
       const countEl = document.getElementById("editAlbumCount");
-
       const items = (gamesByPlatform.get(selectedPlat) || []).filter((g) => {
         if (!filterText) return true;
-        return (
-          String(g.code || "").toLowerCase().includes(filterText) ||
-          String(g.title || "").toLowerCase().includes(filterText)
-        );
+        return String(g.code || "").toLowerCase().includes(filterText) || String(g.title || "").toLowerCase().includes(filterText);
       });
-
       countEl.textContent = `${selectedPlat} — Showing ${items.length} item(s)`;
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="empty-state">No items in ${selectedPlat}.</div>`;
-        return;
-      }
-
+      if (!items.length) { listEl.innerHTML = `<div class="empty-state">No items in ${selectedPlat}.</div>`; return; }
       const showScanBtn = usesFullOcr(selectedPlat);
       listEl.innerHTML = items.map((g) => {
-        const thumbSrc = g.coverDataUrl || makePlaceholderCover(g);
+        const thumb = g.coverDataUrl || makePlaceholderCover(g);
         const displayTitle = stripLeadingCodeFromTitle(g.title, g.code) || g.title;
-        const scanButtonHtml = showScanBtn
-          ? `<button type="button" data-scan-id="${g.id}" class="btn-mini amber">Scan</button>`
-          : "";
+        const scanBtn = showScanBtn ? `<button type="button" data-scan-id="${g.id}" class="btn-mini amber">Scan</button>` : "";
         return `
           <div class="album-item-row">
             <div class="album-item-left">
-              <img src="${thumbSrc}" alt="${escapeAttr(displayTitle)}" class="album-thumb" loading="lazy" />
-              <div style="min-width: 0;">
+              <img src="${thumb}" alt="${escapeAttr(displayTitle)}" class="album-thumb" loading="lazy" />
+              <div style="min-width:0;">
                 <p class="album-item-title">${escapeAttr(g.code)} • ${escapeAttr(displayTitle)}</p>
                 <p class="album-item-sub">${escapeAttr(formatCardSubtitle(g))}</p>
               </div>
             </div>
             <div class="album-item-actions">
-              ${scanButtonHtml}
+              ${scanBtn}
               <button type="button" data-edit-id="${g.id}" class="btn-mini">Edit</button>
               <button type="button" data-delete-id="${g.id}" class="btn-mini red">Delete</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
 
       listEl.querySelectorAll("[data-scan-id]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.scanId;
           const target = games.find((item) => String(item.id) === String(id));
-          if (!target || !target.coverDataUrl) {
-            alert("No cover image found to scan.");
-            return;
-          }
-          const prevLabel = btn.textContent;
-          btn.disabled = true;
-          btn.textContent = "...";
+          if (!target || !target.coverDataUrl) { alert("No cover image found to scan."); return; }
+          const prev = btn.textContent; btn.disabled = true; btn.textContent = "...";
           try {
             const parsed = await extractCoverInfoFull(target.coverDataUrl, target.title || "", target.platform, target.code || "");
             if (parsed.code) target.code = parsed.code;
@@ -2199,19 +1683,11 @@
             renderEditAlbumList();
             scheduleRenderGames(false);
             alert(`${target.code} (${target.title}) — Size: ${target.sizeGb || 0} GB • ${target.genre}`);
-          } catch (err) {
-            alert("Scan failed: " + (err && err.message ? err.message : err));
-          } finally {
-            btn.disabled = false;
-            btn.textContent = prevLabel;
-          }
+          } catch (err) { alert("Scan failed: " + (err && err.message ? err.message : err)); }
+          finally { btn.disabled = false; btn.textContent = prev; }
         });
       });
-
-      listEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
-        btn.addEventListener("click", () => openEditGameModal(btn.dataset.editId));
-      });
-
+      listEl.querySelectorAll("[data-edit-id]").forEach((btn) => btn.addEventListener("click", () => openEditGameModal(btn.dataset.editId)));
       listEl.querySelectorAll("[data-delete-id]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.deleteId;
@@ -2224,6 +1700,7 @@
       });
     }
 
+    /* ---------- Bulk import + OCR scan ---------- */
     async function handleBulkPhotos(files) {
       const targetPlatform = activePlatform || "PS4";
       const runFullOcr = usesFullOcr(targetPlatform);
@@ -2231,36 +1708,26 @@
       const bar = document.getElementById("scanProgressBar");
       const fill = document.getElementById("scanProgressFill");
       const txt = document.getElementById("scanProgressText");
-
       stopScanRequested = false;
       bar.classList.remove("hidden");
-
       const chunkSize = runFullOcr ? 25 : 60;
       for (let i = 0; i < files.length; i++) {
         if (stopScanRequested) break;
         const file = files[i];
         const fileParsed = parseCodeAndTitleFromFileName(file.name, i, targetPlatform);
-        let code = fileParsed.code;
-        let title = fileParsed.title;
-
+        let code = fileParsed.code, title = fileParsed.title;
         const pct = Math.round(((i + 1) / files.length) * 100);
         fill.style.width = `${pct}%`;
         txt.textContent = runFullOcr
           ? `Importing & scanning (${i + 1}/${files.length}): ${title || code}`
           : `Importing ${targetPlatform} (${i + 1}/${files.length}): ${code} ${title}`;
-
         const dataUrl = await compressImageFile(file, 360, 0.55);
         const parsed = runFullOcr
           ? await extractCoverInfoFull(dataUrl, fileParsed.hasExplicitTitle ? title : "", targetPlatform, code)
           : { code, title: title || code, sizeGb: 0, players: "1P", genre: targetPlatform, category: "all" };
-
         if (parsed.code) code = parsed.code;
         if (parsed.title) title = stripLeadingCodeFromTitle(parsed.title, code) || parsed.title;
-
-        const existingIndex = games.findIndex(
-          (g) => String(g.code) === String(code) && g.platform === targetPlatform
-        );
-
+        const existingIndex = games.findIndex((g) => String(g.code) === String(code) && g.platform === targetPlatform);
         let record;
         if (existingIndex >= 0) {
           games[existingIndex].coverDataUrl = dataUrl;
@@ -2276,9 +1743,7 @@
         } else {
           record = {
             id: `${targetPlatform}_${code}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
-            code,
-            platform: targetPlatform,
-            title,
+            code, platform: targetPlatform, title,
             sizeGb: runFullOcr ? parsed.sizeGb : 0,
             genre: runFullOcr ? parsed.genre : targetPlatform,
             players: runFullOcr ? parsed.players : "1P",
@@ -2287,35 +1752,27 @@
           };
           games.push(record);
         }
-
         addedOrUpdated.push(record);
         if (addedOrUpdated.length >= chunkSize || i === files.length - 1) {
           await putGamesBatch(addedOrUpdated.splice(0, addedOrUpdated.length));
         }
       }
-
       bar.classList.add("hidden");
       rebuildPlatformIndex();
       scheduleRenderGames(false);
-      alert(
-        runFullOcr
-          ? `Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`
-          : `Imported ${files.length} photo(s) into ${targetPlatform} (Code + Title).`
-      );
+      alert(runFullOcr
+        ? `Imported & scanned ${files.length} photo(s) into ${targetPlatform}.`
+        : `Imported ${files.length} photo(s) into ${targetPlatform} (Code + Title).`);
     }
 
     async function scanExistingGamesFull() {
       const targets = games.filter((g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === activePlatform);
-      if (!targets.length) {
-        alert("Scan Info runs for PS5 and PS4 covers. Select PS5 or PS4 to scan.");
-        return;
-      }
+      if (!targets.length) { alert("Scan Info runs for PS5 and PS4 covers. Select PS5 or PS4 to scan."); return; }
       const bar = document.getElementById("scanProgressBar");
       const fill = document.getElementById("scanProgressFill");
       const txt = document.getElementById("scanProgressText");
       stopScanRequested = false;
       bar.classList.remove("hidden");
-
       let updatedCount = 0;
       for (let i = 0; i < targets.length; i++) {
         if (stopScanRequested) break;
@@ -2323,7 +1780,6 @@
         const pct = Math.round(((i + 1) / targets.length) * 100);
         fill.style.width = `${pct}%`;
         txt.textContent = `Scanning (${i + 1}/${targets.length}): ${g.code} ${g.title}`;
-
         const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : stripLeadingCodeFromTitle(g.title, g.code);
         const parsed = await extractCoverInfoFull(g.coverDataUrl, currentTitle, g.platform, g.code);
         if (parsed.code) g.code = parsed.code;
@@ -2335,76 +1791,61 @@
         await putGame(g);
         updatedCount++;
       }
-
       bar.classList.add("hidden");
       rebuildPlatformIndex();
       scheduleRenderGames(false);
       alert(`Scanned and categorized ${updatedCount} game(s).`);
     }
 
+    /* ---------- Fast Scroll ---------- */
     const track = document.getElementById("fastScrollTrack");
     const thumb = document.getElementById("fastScrollThumb");
     const indicator = document.getElementById("scrollIndicator");
-    let isDragging = false;
-    let rafId = null;
+    let isDragging = false, rafId = null;
 
     function getScrollMetrics() {
-      const scrollTop =
-        window.scrollY || window.pageYOffset ||
-        document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
       const fullHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-      const maxScroll = Math.max(0, fullHeight - window.innerHeight);
-      return { scrollTop, maxScroll };
+      return { scrollTop, maxScroll: Math.max(0, fullHeight - window.innerHeight) };
     }
-
     function updateFastScrollThumb() {
       const { scrollTop, maxScroll } = getScrollMetrics();
       const trackHeight = Math.max(0, track.clientHeight - thumb.clientHeight);
-      if (maxScroll <= 0 || trackHeight <= 0) {
-        thumb.style.transform = "translate(-50%, 0px)";
-        return;
-      }
+      if (maxScroll <= 0 || trackHeight <= 0) { thumb.style.transform = "translate(-50%, 0px)"; return; }
       const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
       thumb.style.transform = `translate(-50%, ${pct * trackHeight}px)`;
     }
-
     function applyThumbDrag(clientY) {
       const rect = track.getBoundingClientRect();
       const trackHeight = Math.max(1, rect.height - thumb.clientHeight);
       let relativeY = clientY - rect.top - thumb.clientHeight / 2;
       relativeY = Math.min(trackHeight, Math.max(0, relativeY));
-
       const pct = relativeY / trackHeight;
       pendingDragPct = pct;
       thumb.style.transform = `translate(-50%, ${relativeY}px)`;
-
       const { maxScroll } = getScrollMetrics();
       const targetY = pct * maxScroll;
       window.scrollTo({ top: targetY, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = targetY;
       document.body.scrollTop = targetY;
-
       const list = currentDetailList.length ? currentDetailList : getFilteredGames();
       if (list.length > 0) {
         const index = Math.min(list.length - 1, Math.floor(pct * list.length));
-        const currentItem = list[index];
-        indicator.textContent = `${currentItem.code} - ${(currentItem.title || "").slice(0, 18)}`;
+        const item = list[index];
+        indicator.textContent = `${item.code} - ${(item.title || "").slice(0, 18)}`;
         indicator.classList.remove("hidden");
       }
     }
-
     function onPointerMove(clientY) {
       if (!isDragging) return;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => applyThumbDrag(clientY));
     }
-
     function stopPointerDrag() {
       if (!isDragging) return;
       isDragging = false;
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       indicator.classList.add("hidden");
-
       const pct = pendingDragPct;
       pendingDragPct = null;
       const list = getFilteredGames();
@@ -2419,44 +1860,26 @@
       }
       updateFastScrollThumb();
     }
-
-    thumb.addEventListener("mousedown", (e) => {
-      isDragging = true;
-      applyThumbDrag(e.clientY);
-      e.preventDefault();
-    });
+    thumb.addEventListener("mousedown", (e) => { isDragging = true; applyThumbDrag(e.clientY); e.preventDefault(); });
     window.addEventListener("mousemove", (e) => onPointerMove(e.clientY));
     window.addEventListener("mouseup", stopPointerDrag);
-
     thumb.addEventListener("touchstart", (e) => {
       if (!e.touches.length) return;
-      isDragging = true;
-      applyThumbDrag(e.touches[0].clientY);
-      e.preventDefault();
+      isDragging = true; applyThumbDrag(e.touches[0].clientY); e.preventDefault();
     }, { passive: false });
-
     window.addEventListener("touchmove", (e) => {
       if (!isDragging || !e.touches.length) return;
-      onPointerMove(e.touches[0].clientY);
-      e.preventDefault();
+      onPointerMove(e.touches[0].clientY); e.preventDefault();
     }, { passive: false });
-
     window.addEventListener("touchend", stopPointerDrag);
     window.addEventListener("touchcancel", stopPointerDrag);
+    window.addEventListener("scroll", () => { if (!isDragging) updateFastScrollThumb(); }, { passive: true });
+    window.addEventListener("resize", () => { syncTopShellHeight(); updateFastScrollThumb(); });
 
-    window.addEventListener("scroll", () => {
-      if (!isDragging) updateFastScrollThumb();
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      syncTopShellHeight();
-      updateFastScrollThumb();
-    });
-
+    /* ---------- Backup / Restore ---------- */
     function hasNativeAndroidBackup() {
       return Boolean(window.AndroidBackup && typeof window.AndroidBackup.saveJsonFile === "function");
     }
-
     function triggerBlobDownload(blob, fileName) {
       try {
         if (hasNativeAndroidBackup()) {
@@ -2465,32 +1888,22 @@
             try {
               const base64 = String(reader.result || "").split(",")[1] || "";
               window.AndroidBackup.saveJsonFile(fileName, base64);
-            } catch (err) {
-              alert("Backup bridge error: " + (err && err.message ? err.message : err));
-            }
+            } catch (err) { alert("Backup bridge error: " + (err && err.message ? err.message : err)); }
           };
           reader.readAsDataURL(blob);
           return true;
         }
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        a.rel = "noopener";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = fileName; a.rel = "noopener";
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 5000);
         return false;
       } catch { return false; }
     }
-
     async function shareBlobFile(blob, fileName) {
       try {
-        if (hasNativeAndroidBackup()) {
-          triggerBlobDownload(blob, fileName);
-          return true;
-        }
+        if (hasNativeAndroidBackup()) { triggerBlobDownload(blob, fileName); return true; }
         if (typeof File === "undefined") return false;
         const file = new File([blob], fileName, { type: "application/json" });
         if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
@@ -2504,7 +1917,6 @@
       } catch {}
       return false;
     }
-
     async function buildBackupBlobForPlatform(selectedPlatform) {
       const allGames = await getAllGamesFromDB();
       const targetGames = !selectedPlatform || selectedPlatform === "All"
@@ -2513,7 +1925,6 @@
       const savedLogo = await getMeta("customLogo");
       const platTag = (selectedPlatform || "ALL").toLowerCase();
       const fileName = `phyo-${platTag}-backup-${Date.now()}.json`;
-
       const parts = [
         `{"exportedAt":"${new Date().toISOString()}","platform":"${selectedPlatform || "All"}","logo":${JSON.stringify(savedLogo || "")},"games":[`
       ];
@@ -2522,34 +1933,118 @@
         parts.push(JSON.stringify(targetGames[i]));
       }
       parts.push(`]}`);
-
       const blob = new Blob(parts, { type: "application/json" });
-      return {
-        blob,
-        fileName,
-        gameCount: targetGames.length,
-        sizeMb: (blob.size / (1024 * 1024)).toFixed(2)
-      };
+      return { blob, fileName, gameCount: targetGames.length, sizeMb: (blob.size / (1024 * 1024)).toFixed(2) };
     }
 
+    /* --- Restore Queue --- */
+    function renderRestoreQueue() {
+      const box = document.getElementById("restoreQueueBox");
+      const listEl = document.getElementById("restoreQueueList");
+      const runBtn = document.getElementById("runRestoreQueueBtn");
+      if (!restoreQueue.length) {
+        box.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      listEl.innerHTML = restoreQueue.map((f, i) => `
+        <div class="restore-queue-item">
+          <span>${escapeAttr(f.name)}</span>
+          <button data-remove-restore="${i}" title="Remove">✕</button>
+        </div>
+      `).join("");
+      listEl.querySelectorAll("[data-remove-restore]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.removeRestore, 10);
+          restoreQueue.splice(idx, 1);
+          renderRestoreQueue();
+        });
+      });
+      runBtn.textContent = `Restore Now (${restoreQueue.length} file${restoreQueue.length === 1 ? "" : "s"})`;
+    }
+
+    function getRestoreMode() {
+      const checked = document.querySelector('input[name="restoreMode"]:checked');
+      return checked ? checked.value : "merge";
+    }
+
+    async function processRestoreQueue() {
+      if (!restoreQueue.length) { alert("No files in restore queue."); return; }
+      const mode = getRestoreMode();
+      let restoredGames = 0, logoRestored = false, failedFiles = 0;
+
+      for (const file of restoreQueue) {
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          const incoming = Array.isArray(data) ? data : (data.games || []);
+          if (!Array.isArray(incoming)) { failedFiles++; continue; }
+          if (data.logo && typeof data.logo === "string" && data.logo.startsWith("data:image")) {
+            document.getElementById("brandLogoImg").src = data.logo;
+            await setMeta("customLogo", data.logo);
+            logoRestored = true;
+          }
+          const batch = [];
+          for (const raw of incoming) {
+            if (!raw || !raw.code) continue;
+            const platform = raw.platform || "PS4";
+            if (platform === "Xbox") continue;
+            const code = normalizeCodePattern(raw.code, platform);
+            const title = stripLeadingCodeFromTitle(raw.title || "", code) || raw.title || code;
+            const id = raw.id || `${platform}_${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+            const record = {
+              id, code, platform, title,
+              sizeGb: Number(raw.sizeGb) || 0,
+              genre: raw.genre || (usesFullOcr(platform) ? "Action" : platform),
+              players: raw.players === "2P" ? "2P" : "1P",
+              category: raw.category || "all",
+              coverDataUrl: raw.coverDataUrl || ""
+            };
+            const idxById = games.findIndex((g) => String(g.id) === String(id));
+            const idxByCode = games.findIndex((g) => String(g.code) === String(code) && g.platform === platform);
+            if (mode === "replace") {
+              if (idxById >= 0) games[idxById] = record;
+              else if (idxByCode >= 0) { record.id = games[idxByCode].id; games[idxByCode] = record; }
+              else games.push(record);
+            } else {
+              if (idxById >= 0) games[idxById] = record;
+              else if (idxByCode >= 0) { record.id = games[idxByCode].id; games[idxByCode] = record; }
+              else games.push(record);
+            }
+            batch.push(record);
+            restoredGames++;
+          }
+          if (batch.length) await putGamesBatch(batch);
+        } catch (err) {
+          console.error(err);
+          failedFiles++;
+        }
+      }
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      restoreQueue = [];
+      renderRestoreQueue();
+      closeSettingsDrawer();
+      alert(
+        `Restore complete: ${restoredGames} game(s) restored.` +
+        (logoRestored ? " Logo restored." : "") +
+        (failedFiles ? ` (${failedFiles} file(s) failed)` : "")
+      );
+    }
+
+    /* ---------- Init ---------- */
     async function initApp() {
       populatePlatformSelects();
       const backupSel = document.getElementById("backupPlatformSelect");
       if (backupSel) backupSel.value = activePlatform;
       syncTopShellHeight();
-
       db = await openDB();
       const savedLogo = await getMeta("customLogo");
       if (savedLogo) document.getElementById("brandLogoImg").src = savedLogo;
-
       const existing = await getAllGamesFromDB();
-      if (existing.length > 0) {
-        games = existing;
-      } else {
-        games = DEFAULT_GAMES.map((g) => ({ ...g }));
-        await putGamesBatch(games);
-      }
-
+      if (existing.length > 0) games = existing;
+      else { games = DEFAULT_GAMES.map((g) => ({ ...g })); await putGamesBatch(games); }
       rebuildPlatformIndex();
       renderTabs();
       renderGames();
@@ -2558,15 +2053,12 @@
       setTimeout(syncTopShellHeight, 120);
     }
 
+    /* ---------- Event Listeners ---------- */
     document.getElementById("openSettingsBtn").addEventListener("click", openSettingsDrawer);
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsDrawer);
-    settingsBackdrop.addEventListener("click", (e) => {
-      if (e.target === settingsBackdrop) closeSettingsDrawer();
-    });
+    settingsBackdrop.addEventListener("click", (e) => { if (e.target === settingsBackdrop) closeSettingsDrawer(); });
 
-    document.getElementById("scrollTopBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    });
+    document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, left: 0, behavior: "smooth" }));
 
     document.getElementById("resetFilterBtn").addEventListener("click", () => {
       activePlatform = "PS4";
@@ -2597,42 +2089,27 @@
 
     document.getElementById("editPlatformSelect").addEventListener("change", renderEditAlbumList);
     document.getElementById("editAlbumSearchInput").addEventListener("input", renderEditAlbumList);
-    document.getElementById("closeEditAlbumBtn").addEventListener("click", () => {
-      document.getElementById("editAlbumModal").classList.add("hidden");
-    });
-
+    document.getElementById("closeEditAlbumBtn").addEventListener("click", () => document.getElementById("editAlbumModal").classList.add("hidden"));
     document.getElementById("closeEditGameBtn").addEventListener("click", () => {
-      editingGameId = null;
-      editingCoverDataUrl = "";
+      editingGameId = null; editingCoverDataUrl = "";
       document.getElementById("editGameModal").classList.add("hidden");
     });
 
     document.getElementById("rotateCover90Btn").addEventListener("click", async () => {
-      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
-        alert("No photo cover to rotate.");
-        return;
-      }
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) { alert("No photo cover to rotate."); return; }
       const btn = document.getElementById("rotateCover90Btn");
       btn.disabled = true;
       try {
         editingCoverDataUrl = await rotateDataUrl90(editingCoverDataUrl);
         document.getElementById("editCoverPreview").src = editingCoverDataUrl;
-      } catch (err) {
-        alert("Rotate failed: " + (err && err.message ? err.message : err));
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { alert("Rotate failed: " + (err && err.message ? err.message : err)); }
+      finally { btn.disabled = false; }
     });
 
     document.getElementById("scanSingleEditBtn").addEventListener("click", async () => {
       const btn = document.getElementById("scanSingleEditBtn");
-      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) {
-        alert("No photo cover to scan.");
-        return;
-      }
-      const prevLabel = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Scanning...";
+      if (!editingCoverDataUrl || editingCoverDataUrl.startsWith("data:image/svg+xml")) { alert("No photo cover to scan."); return; }
+      const prev = btn.textContent; btn.disabled = true; btn.textContent = "Scanning...";
       try {
         const platformSel = document.getElementById("editGamePlatformSelect").value || "PS4";
         const codeInput = document.getElementById("editCodeInput").value || "";
@@ -2645,12 +2122,8 @@
         if (parsed.genre) document.getElementById("editGenreInput").value = parsed.genre;
         if (parsed.category) document.getElementById("editCategoryInput").value = parsed.category;
         alert(`${parsed.code || codeInput} — ${parsed.title || titleInput}\nSize: ${parsed.sizeGb || 0} GB • ${parsed.genre || ""}`);
-      } catch (err) {
-        alert("Scan failed: " + (err && err.message ? err.message : err));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prevLabel;
-      }
+      } catch (err) { alert("Scan failed: " + (err && err.message ? err.message : err)); }
+      finally { btn.disabled = false; btn.textContent = prev; }
     });
 
     document.getElementById("editGameForm").addEventListener("submit", async (e) => {
@@ -2658,26 +2131,18 @@
       if (!editingGameId) return;
       const target = games.find((g) => String(g.id) === String(editingGameId));
       if (!target) return;
-
       const newCode = normalizeCodePattern(document.getElementById("editCodeInput").value, target.platform);
       const newPlatform = document.getElementById("editGamePlatformSelect").value || target.platform;
-      const newTitle =
-        stripLeadingCodeFromTitle(document.getElementById("editTitleInput").value, newCode) ||
-        document.getElementById("editTitleInput").value;
-
-      target.code = newCode;
-      target.platform = newPlatform;
-      target.title = newTitle;
+      const newTitle = stripLeadingCodeFromTitle(document.getElementById("editTitleInput").value, newCode) || document.getElementById("editTitleInput").value;
+      target.code = newCode; target.platform = newPlatform; target.title = newTitle;
       target.sizeGb = parseFloat(document.getElementById("editSizeInput").value) || 0;
       target.genre = document.getElementById("editGenreInput").value || "Action";
       target.players = document.getElementById("editPlayersInput").value || "1P";
       target.category = document.getElementById("editCategoryInput").value || "story";
       if (editingCoverDataUrl) target.coverDataUrl = editingCoverDataUrl;
-
       await putGame(target);
       rebuildPlatformIndex();
-      editingGameId = null;
-      editingCoverDataUrl = "";
+      editingGameId = null; editingCoverDataUrl = "";
       document.getElementById("editGameModal").classList.add("hidden");
       renderEditAlbumList();
       scheduleRenderGames(false);
@@ -2690,49 +2155,28 @@
       const rawCode = String(fd.get("code") || "").trim();
       const platform = String(fd.get("platform") || activePlatform || "PS4");
       const code = normalizeCodePattern(rawCode, platform);
-      if (!code) {
-        alert("Please enter a valid code.");
-        return;
-      }
-
+      if (!code) { alert("Please enter a valid code."); return; }
       const rawTitle = String(fd.get("title") || "").trim();
       const title = stripLeadingCodeFromTitle(rawTitle, code) || rawTitle || code;
-
-      const existingIndex = games.findIndex(
-        (g) => String(g.code) === String(code) && g.platform === platform
-      );
-      if (existingIndex >= 0) {
-        if (!confirm(`${platform} ${code} already exists ("${games[existingIndex].title}"). Overwrite?`)) {
-          return;
-        }
-      }
-
+      const existingIndex = games.findIndex((g) => String(g.code) === String(code) && g.platform === platform);
+      if (existingIndex >= 0 && !confirm(`${platform} ${code} already exists ("${games[existingIndex].title}"). Overwrite?`)) return;
       const fileInput = document.getElementById("newGameCoverInput");
       let coverDataUrl = "";
-      if (fileInput && fileInput.files && fileInput.files[0]) {
-        coverDataUrl = await compressImageFile(fileInput.files[0], 360, 0.55);
-      }
-
+      if (fileInput && fileInput.files && fileInput.files[0]) coverDataUrl = await compressImageFile(fileInput.files[0], 360, 0.55);
       const record = {
         id: `${platform}_${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        code,
-        platform,
-        title,
+        code, platform, title,
         sizeGb: parseFloat(fd.get("sizeGb")) || 0,
         genre: String(fd.get("genre") || "Action"),
         players: String(fd.get("players") || "1P"),
         category: String(fd.get("category") || "story"),
         coverDataUrl
       };
-
       if (existingIndex >= 0) {
         record.id = games[existingIndex].id;
         if (!coverDataUrl) record.coverDataUrl = games[existingIndex].coverDataUrl || "";
         games[existingIndex] = record;
-      } else {
-        games.push(record);
-      }
-
+      } else games.push(record);
       await putGame(record);
       rebuildPlatformIndex();
       form.reset();
@@ -2741,13 +2185,8 @@
       alert(`${platform} ${code} saved.`);
     });
 
-    document.getElementById("closeAddBtn").addEventListener("click", () => {
-      document.getElementById("addModal").classList.add("hidden");
-    });
-
-    document.getElementById("closeDetailBtn").addEventListener("click", () => {
-      document.getElementById("detailModal").classList.add("hidden");
-    });
+    document.getElementById("closeAddBtn").addEventListener("click", () => document.getElementById("addModal").classList.add("hidden"));
+    document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
 
     document.getElementById("bulkPhotosInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
@@ -2763,15 +2202,8 @@
       if (txt) txt.textContent = "Stopping...";
     });
 
-    document.getElementById("reclassifyBtn").addEventListener("click", async () => {
-      closeSettingsDrawer();
-      await reclassifyCurrentPlatformFast();
-    });
-
-    document.getElementById("scanInfoBtn").addEventListener("click", async () => {
-      closeSettingsDrawer();
-      await scanExistingGamesFull();
-    });
+    document.getElementById("reclassifyBtn").addEventListener("click", async () => { closeSettingsDrawer(); await reclassifyCurrentPlatformFast(); });
+    document.getElementById("scanInfoBtn").addEventListener("click", async () => { closeSettingsDrawer(); await scanExistingGamesFull(); });
 
     document.getElementById("logoInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
@@ -2781,132 +2213,66 @@
         const dataUrl = await compressImageFile(file, 128, 0.8);
         document.getElementById("brandLogoImg").src = dataUrl;
         await setMeta("customLogo", dataUrl);
-      } catch (err) {
-        alert("Logo update failed: " + (err && err.message ? err.message : err));
-      }
+      } catch (err) { alert("Logo update failed: " + (err && err.message ? err.message : err)); }
     });
 
     document.getElementById("exportBackupBtn").addEventListener("click", async () => {
       if (isExportingBackup) return;
       isExportingBackup = true;
       const btn = document.getElementById("exportBackupBtn");
-      const prev = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Building backup...";
+      const prev = btn.textContent; btn.disabled = true; btn.textContent = "Building backup...";
       try {
         const sel = document.getElementById("backupPlatformSelect").value || activePlatform;
         const { blob, fileName, gameCount, sizeMb } = await buildBackupBlobForPlatform(sel);
-        lastBackupBlob = blob;
-        lastBackupFileName = fileName;
-
-        const wrap = document.getElementById("backupBoxWrap");
+        lastBackupBlob = blob; lastBackupFileName = fileName;
         document.getElementById("backupStatusText").textContent = `Backup ready: ${fileName}`;
         document.getElementById("backupSummaryText").textContent = `${gameCount} game(s) • ${sizeMb} MB • platform: ${sel}`;
-        wrap.classList.remove("hidden");
-
+        document.getElementById("backupBoxWrap").classList.remove("hidden");
         triggerBlobDownload(blob, fileName);
-      } catch (err) {
-        alert("Backup failed: " + (err && err.message ? err.message : err));
-      } finally {
-        isExportingBackup = false;
-        btn.disabled = false;
-        btn.textContent = prev;
-      }
+      } catch (err) { alert("Backup failed: " + (err && err.message ? err.message : err)); }
+      finally { isExportingBackup = false; btn.disabled = false; btn.textContent = prev; }
     });
 
     document.getElementById("shareBackupFileBtn").addEventListener("click", async () => {
-      if (!lastBackupBlob || !lastBackupFileName) {
-        alert("No backup file in memory. Export a backup first.");
-        return;
-      }
+      if (!lastBackupBlob || !lastBackupFileName) { alert("No backup file in memory. Export a backup first."); return; }
       const shared = await shareBlobFile(lastBackupBlob, lastBackupFileName);
       if (!shared) triggerBlobDownload(lastBackupBlob, lastBackupFileName);
     });
-
     document.getElementById("downloadBackupFileBtn").addEventListener("click", () => {
-      if (!lastBackupBlob || !lastBackupFileName) {
-        alert("No backup file in memory. Export a backup first.");
-        return;
-      }
+      if (!lastBackupBlob || !lastBackupFileName) { alert("No backup file in memory. Export a backup first."); return; }
       triggerBlobDownload(lastBackupBlob, lastBackupFileName);
     });
 
-    document.getElementById("restoreInput").addEventListener("change", async (e) => {
+    /* --- Restore Queue Event Listeners --- */
+    document.getElementById("restoreInput").addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
+      // Reset input so user can select same file again if needed
       e.target.value = "";
       if (!files.length) return;
-
-      let restoredGames = 0;
-      let logoRestored = false;
-
-      for (const file of files) {
-        try {
-          const text = await file.text();
-          const data = JSON.parse(text);
-          const incoming = Array.isArray(data) ? data : (data.games || []);
-          if (!Array.isArray(incoming)) {
-            alert(`Skipping ${file.name}: no games array found.`);
-            continue;
-          }
-          if (data.logo && typeof data.logo === "string" && data.logo.startsWith("data:image")) {
-            document.getElementById("brandLogoImg").src = data.logo;
-            await setMeta("customLogo", data.logo);
-            logoRestored = true;
-          }
-          const batch = [];
-          for (const raw of incoming) {
-            if (!raw || !raw.code) continue;
-            const platform = raw.platform || "PS4";
-            if (platform === "Xbox") continue;
-            const code = normalizeCodePattern(raw.code, platform);
-            const title = stripLeadingCodeFromTitle(raw.title || "", code) || raw.title || code;
-            const id = raw.id || `${platform}_${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-            const record = {
-              id, code, platform, title,
-              sizeGb: Number(raw.sizeGb) || 0,
-              genre: raw.genre || (usesFullOcr(platform) ? "Action" : platform),
-              players: raw.players === "2P" ? "2P" : "1P",
-              category: raw.category || "all",
-              coverDataUrl: raw.coverDataUrl || ""
-            };
-            const idxById = games.findIndex((g) => String(g.id) === String(id));
-            const idxByCode = games.findIndex((g) => String(g.code) === String(code) && g.platform === platform);
-            if (idxById >= 0) games[idxById] = record;
-            else if (idxByCode >= 0) { record.id = games[idxByCode].id; games[idxByCode] = record; }
-            else games.push(record);
-            batch.push(record);
-            restoredGames++;
-          }
-          if (batch.length) await putGamesBatch(batch);
-        } catch (err) {
-          alert(`Failed to restore ${file.name}: ${err && err.message ? err.message : err}`);
-        }
+      for (const f of files) {
+        const dup = restoreQueue.some((q) => q.name === f.name && q.size === f.size);
+        if (!dup) restoreQueue.push(f);
       }
+      renderRestoreQueue();
+      // Automatically run if only 1 file? No — let user confirm.
+    });
 
-      rebuildPlatformIndex();
-      scheduleRenderGames(false);
-      closeSettingsDrawer();
-      alert(`Restore complete: ${restoredGames} game(s) restored.` + (logoRestored ? " Logo restored." : ""));
+    document.getElementById("runRestoreQueueBtn").addEventListener("click", processRestoreQueue);
+    document.getElementById("clearRestoreQueueBtn").addEventListener("click", () => {
+      restoreQueue = [];
+      renderRestoreQueue();
     });
 
     document.getElementById("deleteSelectedAlbumBtn").addEventListener("click", async () => {
       const plat = document.getElementById("editPlatformSelect").value;
       const list = gamesByPlatform.get(plat) || [];
-      if (!list.length) {
-        alert(`No games to delete in ${plat}.`);
-        return;
-      }
+      if (!list.length) { alert(`No games to delete in ${plat}.`); return; }
       const filterText = (document.getElementById("editAlbumSearchInput").value || "").trim().toLowerCase();
-      const targets = filterText
-        ? list.filter((g) =>
-            String(g.code || "").toLowerCase().includes(filterText) ||
-            String(g.title || "").toLowerCase().includes(filterText)
-          )
-        : list;
-      if (!targets.length) {
-        alert("No matching games to delete.");
-        return;
-      }
+      const targets = filterText ? list.filter((g) =>
+        String(g.code || "").toLowerCase().includes(filterText) ||
+        String(g.title || "").toLowerCase().includes(filterText)
+      ) : list;
+      if (!targets.length) { alert("No matching games to delete."); return; }
       if (!confirm(`Delete ${targets.length} game(s) from ${plat}? This cannot be undone.`)) return;
       const ids = targets.map((g) => g.id);
       await deleteGamesBatchFromDB(ids);
@@ -2920,7 +2286,6 @@
 
     const searchInputEl = document.getElementById("searchInput");
     const clearSearchBtnEl = document.getElementById("clearSearchBtn");
-
     function applySearchInput() {
       const val = searchInputEl.value || "";
       searchQuery = val;
@@ -2930,13 +2295,11 @@
       clearSearchBtnEl.classList.toggle("hidden", !val.trim());
       scheduleRenderGames(true);
     }
-
     searchInputEl.addEventListener("input", () => {
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       clearSearchBtnEl.classList.toggle("hidden", !(searchInputEl.value || "").trim());
       searchDebounceTimer = setTimeout(applySearchInput, 180);
     });
-
     searchInputEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -2945,26 +2308,25 @@
         searchInputEl.blur();
       }
     });
-
     clearSearchBtnEl.addEventListener("click", () => {
       searchInputEl.value = "";
       applySearchInput();
       searchInputEl.focus();
     });
 
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value || "code";
+      scheduleRenderGames(false);
+    });
+
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.add("hidden");
-      });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.add("hidden"); });
     });
 
     window.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       const openModals = Array.from(document.querySelectorAll(".modal-backdrop:not(.hidden)"));
-      if (openModals.length) {
-        openModals[openModals.length - 1].classList.add("hidden");
-        return;
-      }
+      if (openModals.length) { openModals[openModals.length - 1].classList.add("hidden"); return; }
       if (!settingsBackdrop.classList.contains("hidden")) closeSettingsDrawer();
     });
 
