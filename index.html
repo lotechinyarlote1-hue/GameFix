@@ -294,7 +294,6 @@
     .backup-status-sub { margin: 2px 0 0; font-size: 10px; color: var(--phyo-muted); }
     .backup-btn-row { display: flex; gap: 6px; }
 
-    /* Restore Queue Box */
     .restore-queue-box {
       background: rgba(24,24,28,0.9); border: 1px solid var(--phyo-border);
       border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
@@ -317,9 +316,7 @@
     .restore-mode-row {
       display: flex; gap: 6px; font-size: 10px; color: var(--phyo-muted);
     }
-    .restore-mode-row label {
-      display: flex; align-items: center; gap: 4px; cursor: pointer;
-    }
+    .restore-mode-row label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.85);
@@ -405,9 +402,7 @@
     }
     .detail-meta-label { display: block; color: var(--phyo-muted); margin-bottom: 2px; }
     .detail-size-val { color: #ff4d4d; }
-    .detail-actions {
-      display: flex; gap: 8px; margin-top: 4px;
-    }
+    .detail-actions { display: flex; gap: 8px; margin-top: 4px; }
     .detail-actions .btn-secondary { flex: 1; text-align: center; }
     .detail-actions .btn-danger-soft { flex: 1; text-align: center; }
 
@@ -454,7 +449,7 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="Search by code (P50020 / DG-001 / P001 / VT001 / S001 / PS2-001), title..."
+        placeholder="Search by code (P50020 / S001 / DG-001 / P001 / VT001 / PS2-001), title..."
         class="search-input"
       />
       <select id="sortSelect" class="sort-select" title="Sort">
@@ -524,7 +519,11 @@
           </button>
 
           <button id="scanInfoBtn" type="button" class="drawer-btn amber">
-            Scan Info (OCR)
+            Scan Info (OCR) — Current Tab
+          </button>
+
+          <button id="scanAllBtn" type="button" class="drawer-btn amber">
+            Scan All (PS5 + PS4 + Switch)
           </button>
 
           <div class="backup-card">
@@ -537,7 +536,6 @@
             </button>
           </div>
 
-          <!-- RESTORE QUEUE (Multi-file supported on Android + Desktop) -->
           <div class="restore-queue-box">
             <label for="restoreInput" class="backup-label">
               Restore (.json) — select one or many
@@ -804,10 +802,14 @@
     const STORE_GAMES = "games";
     const STORE_META = "meta";
 
-    const PLATFORMS = ["PS5","PS4","PS3","PS2","PSP","PSVita","Switch","PC"];
+    // Platform order: PS5 -> PS4 -> Switch -> PS3 -> PC -> PS2 -> PSP -> PSVita
+    const PLATFORMS = ["PS5", "PS4", "Switch", "PS3", "PC", "PS2", "PSP", "PSVita"];
     const CONSOLE_PLATFORMS = PLATFORMS.slice();
-    const FULL_OCR_PLATFORMS = new Set(["PS5","PS4"]);
-    const CATEGORY_BAR_PLATFORMS = new Set(["PS5","PS4"]);
+
+    // Full OCR + Category Bar for PS5, PS4, Switch
+    const FULL_OCR_PLATFORMS = new Set(["PS5", "PS4", "Switch"]);
+    const CATEGORY_BAR_PLATFORMS = new Set(["PS5", "PS4", "Switch"]);
+    const SCAN_ALL_TARGETS = ["PS5", "PS4", "Switch"];
 
     const CATEGORIES = [
       { id: "all", label: "All Games" },
@@ -827,9 +829,9 @@
       { id: "fighting", label: "Fighting" }
     ];
 
-    const POPULAR_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|ELDEN\s*RING|CYBERPUNK|SPIDER-?MAN|GTA|GRAND\s*THEFT\s*AUTO|CALL\s*OF\s*DUTY|BLACK\s*OPS|MODERN\s*WARFARE|FC\s*2\d|FIFA|MINECRAFT|WITCHER|FINAL\s*FANTASY|UNCHARTED|HORIZON|DEATH\s*STRANDING|RESIDENT\s*EVIL|MONSTER\s*HUNTER|DRAGON\s*BALL|TEKKEN|MORTAL\s*KOMBAT|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|BLOODBORNE|DEMON'?S?\s*SOULS|ALAN\s*WAKE|SILENT\s*HILL)\b/i;
+    const POPULAR_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|ELDEN\s*RING|CYBERPUNK|SPIDER-?MAN|GTA|GRAND\s*THEFT\s*AUTO|CALL\s*OF\s*DUTY|BLACK\s*OPS|MODERN\s*WARFARE|FC\s*2\d|FIFA|MINECRAFT|WITCHER|FINAL\s*FANTASY|UNCHARTED|HORIZON|DEATH\s*STRANDING|RESIDENT\s*EVIL|MONSTER\s*HUNTER|DRAGON\s*BALL|TEKKEN|MORTAL\s*KOMBAT|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|BLOODBORNE|DEMON'?S?\s*SOULS|ALAN\s*WAKE|SILENT\s*HILL|BATMAN|ARKHAM)\b/i;
 
-    const STORY_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|UNCHARTED|HORIZON|DEATH\s*STRANDING|WITCHER|FINAL\s*FANTASY|PERSONA|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|CYBERPUNK|ALAN\s*WAKE|CONTROL|PLAGUE\s*A?TALE|DISHONORED|MAFIA|YAKUZA|LIKE\s*A\s*DRAGON|DETROIT|HEAVY\s*RAIN|LIFE\s*IS\s*STRANGE|STAR\s*WARS\s*JEDI|CHRONICLES|TALES|STORY)\b/i;
+    const STORY_TITLE_REGEX = /\b(?:GOD\s*OF\s*WAR|RAGNAROK|RED\s*DEAD|LAST\s*OF\s*US|WUKONG|BLACK\s*MYTH|GHOST\s*OF\s*(?:TSUSHIMA|YOTEI)|UNCHARTED|HORIZON|DEATH\s*STRANDING|WITCHER|FINAL\s*FANTASY|PERSONA|TOMB\s*RAIDER|ASSASSIN'?S?\s*CREED|CYBERPUNK|ALAN\s*WAKE|CONTROL|PLAGUE\s*A?TALE|DISHONORED|MAFIA|YAKUZA|LIKE\s*A\s*DRAGON|DETROIT|HEAVY\s*RAIN|LIFE\s*IS\s*STRANGE|STAR\s*WARS\s*JEDI|CHRONICLES|TALES|STORY|BATMAN|ARKHAM)\b/i;
 
     const FARM_SIM_REGEX = /\b(?:STORY\s*OF\s*SEASONS|HARVEST\s*MOON|RUNE\s*FACTORY|FARMING\s*SIMULATOR|STARDEW)\b/i;
 
@@ -871,9 +873,8 @@
     let lastBackupBlob = null;
     let lastBackupFileName = "";
     let isExportingBackup = false;
-    let restoreQueue = [];   // Array of File objects waiting to be restored
+    let restoreQueue = [];
 
-    /* ---------- Utility helpers ---------- */
     function syncTopShellHeight() {
       const shell = document.getElementById("topShell");
       if (!shell) return;
@@ -883,6 +884,14 @@
     }
     function usesFullOcr(platform) { return FULL_OCR_PLATFORMS.has(platform); }
     function shouldShowCategoryBar(platform) { return CATEGORY_BAR_PLATFORMS.has(platform); }
+
+    // Platform-specific banner crop ratios
+    function getBannerCropRatio(platform) {
+      if (platform === "PS4") return 0.30;
+      if (platform === "PS5") return 0.24;
+      if (platform === "Switch") return 0.22;
+      return 0.24;
+    }
 
     function normalizeCodePattern(rawCode, platform = "") {
       const s = String(rawCode || "").trim().toUpperCase();
@@ -943,6 +952,14 @@
         const m = upper.match(/\bP\s*5\s*[-_\s]*(\d{3,6})\b/);
         if (m) return `P5${m[1]}`;
       }
+      if (platform === "Switch") {
+        const m = upper.match(/\bS\s*[-_\s]*(\d{2,6})\b/);
+        if (m) return `S${m[1]}`;
+      }
+      if (platform === "PS4") {
+        const m = upper.match(/\b(\d{3,6})\b/);
+        if (m) return m[1];
+      }
       return normalizeCodePattern(fallbackCode, platform);
     }
 
@@ -951,7 +968,7 @@
         return stripLeadingCodeFromTitle(fallbackTitle.trim(), detectedCode) || fallbackTitle.trim();
       }
       const lines = String(ocrText || "").split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
-      const noiseRegex = /^(?:PS5|PS4|ACTION|SHOOTER|SHOOTING|RACING|RPG|ADVENTURE|PUZZLE|SPORTS?|HORROR|FIGHTING|STORY MODE|2 PLAYERS?|POPULAR GAMES|MATURE\s*\d*\+?|PEGI\s*\d+|ESRB|[EMRT]\b|JEUNES ADULTES\s*\d*\+?|ASOBO|STUDIO|FOCUS|ENTERTAINMENT|INTERACTIVE|\d+(?:\.\d+)?\s*GB?|\d+P|\d+\.\d{2}|P5\d{3,6}|\d+)$/i;
+      const noiseRegex = /^(?:PS5|PS4|SWITCH|NINTENDO|ACTION|SHOOTER|SHOOTING|RACING|RPG|ADVENTURE|PUZZLE|SPORTS?|HORROR|FIGHTING|STORY MODE|2 PLAYERS?|POPULAR GAMES|MATURE\s*\d*\+?|PEGI\s*\d+|ESRB|[EMRT]\b|JEUNES ADULTES\s*\d*\+?|ASOBO|STUDIO|FOCUS|ENTERTAINMENT|INTERACTIVE|REGION|LANGUAGE|ENGLISH|WORLD|\d+(?:\.\d+)?\s*GB?|\d+P|\d+\.\d{2}|P5\d{3,6}|S\d{2,6}|\d+)$/i;
       const goodLines = [];
       for (const line of lines) {
         const cleaned = stripLeadingCodeFromTitle(line, detectedCode)
@@ -985,7 +1002,6 @@
       }
     }
 
-    /* ---------- IndexedDB ---------- */
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1083,7 +1099,6 @@
       gamesByPlatform = map;
     }
 
-    /* ---------- Image helpers ---------- */
     function compressImageFile(file, maxWidth = 360, quality = 0.55) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1141,13 +1156,14 @@
         img.src = dataUrl;
       });
     }
-    function prepareTopBannerForOcr(dataUrl) {
+    function prepareTopBannerForOcr(dataUrl, platform = "PS4") {
       return new Promise((resolve) => {
         const img = new Image();
         img.onerror = () => resolve(null);
         img.onload = () => {
+          const ratio = getBannerCropRatio(platform);
           const cropW = img.width;
-          const cropH = Math.max(48, Math.round(img.height * 0.24));
+          const cropH = Math.max(60, Math.round(img.height * ratio));
           const targetW = 1000;
           const scale = targetW / Math.max(1, cropW);
           const c = document.createElement("canvas");
@@ -1161,7 +1177,6 @@
       });
     }
 
-    /* ---------- Classification ---------- */
     function extractSizeGbFlexible(combinedUpper) {
       const matches = [...combinedUpper.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*G(?:B)?(?:\b|(?=[^A-Z0-9]))/gi)];
       for (const m of matches) {
@@ -1170,6 +1185,22 @@
       }
       return 0;
     }
+
+    // PRIORITY: Banner OCR text first (exact genre/category from cover)
+    function classifyFromBannerText(bannerText) {
+      const up = String(bannerText || "").toUpperCase();
+      if (/\b(?:RACING|RALLY|DRIVING|MOTORSPORT)\b/.test(up)) return { genre: "Racing", category: "racing" };
+      if (/\b(?:SHOOTER|SHOOTING|FPS|TPS|SNIPER)\b/.test(up)) return { genre: "Shooter", category: "shooting" };
+      if (/\b(?:ACTION[- ]?ADVENTURE|ACTION)\b/.test(up)) return { genre: "Action", category: "action" };
+      if (/\b(?:RPG|JRPG|ACTION RPG)\b/.test(up)) return { genre: "RPG", category: "rpg" };
+      if (/\b(?:HORROR|SURVIVAL)\b/.test(up)) return { genre: "Horror", category: "horror" };
+      if (/\b(?:FIGHTING)\b/.test(up)) return { genre: "Fighting", category: "fighting" };
+      if (/\b(?:SPORTS?|FOOTBALL|SOCCER)\b/.test(up)) return { genre: "Sports", category: "sports" };
+      if (/\b(?:PUZZLE)\b/.test(up)) return { genre: "Puzzle", category: "puzzle" };
+      if (/\b(?:ADVENTURE)\b/.test(up)) return { genre: "Adventure", category: "adventure" };
+      return null;
+    }
+
     function classifyGameRecord(gameLike, ocrText = "", bannerText = "") {
       const title = String(gameLike.title || "");
       const prevGenre = String(gameLike.genre || "");
@@ -1177,42 +1208,41 @@
       const players = gameLike.players === "2P" ? "2P" : "1P";
       const combinedUpper = `${title} ${prevGenre} ${ocrText} ${bannerText}`.toUpperCase();
       const bannerUpper = String(bannerText || "").toUpperCase();
+
       let genre = prevGenre;
-      if (FARM_SIM_REGEX.test(title)) {
+      let categoryOverride = null;
+
+      // 1) Banner OCR first (exact from cover)
+      const fromBanner = classifyFromBannerText(bannerUpper);
+      if (fromBanner) {
+        genre = fromBanner.genre;
+        categoryOverride = fromBanner.category;
+      } else if (FARM_SIM_REGEX.test(title)) {
         genre = "Simulation";
       } else {
-        const explicit = [
-          { regex: /\b(?:SHOOTER|SHOOTING|FPS|TPS|SNIPER)\b/, label: "Shooter" },
-          { regex: /\b(?:RACING|RALLY|DRIVING|MOTORSPORT)\b/, label: "Racing" },
-          { regex: /\b(?:RPG|JRPG|ACTION RPG)\b/, label: "RPG" },
-          { regex: /\b(?:HORROR|SURVIVAL)\b/, label: "Horror" },
-          { regex: /\b(?:FIGHTING)\b/, label: "Fighting" },
-          { regex: /\b(?:SPORTS?|FOOTBALL|SOCCER)\b/, label: "Sports" },
-          { regex: /\b(?:PUZZLE)\b/, label: "Puzzle" },
-          { regex: /\b(?:ADVENTURE)\b/, label: "Adventure" },
-          { regex: /\b(?:ACTION)\b/, label: "Action" }
+        const titleRules = [
+          { regex: /\b(?:CALL OF DUTY|BATTLEFIELD|DOOM|METRO|FAR CRY|WOLFENSTEIN|SNIPER|SHOOTER|FPS|TPS)\b/i, label: "Shooter" },
+          { regex: /\b(?:GRAN TURISMO|NEED FOR SPEED|ASSETTO|DIRT|F1|CREW|BURNOUT|MOTO|RACING|RALLY|WRC)\b/i, label: "Racing" },
+          { regex: /\b(?:WITCHER|PERSONA|FINAL FANTASY|ELDER SCROLLS|FALLOUT|DARK SOULS|BLOODBORNE|MONSTER HUNTER|RPG)\b/i, label: "RPG" },
+          { regex: /\b(?:RESIDENT EVIL|SILENT HILL|ALIEN|OUTLAST|EVIL WITHIN|HORROR)\b/i, label: "Horror" },
+          { regex: /\b(?:TEKKEN|STREET FIGHTER|MORTAL KOMBAT|DRAGON BALL|GUILTY GEAR|SOULCALIBUR|FIGHTING)\b/i, label: "Fighting" },
+          { regex: /\b(?:FIFA|PES|FC\s*2\d|BASKETBALL|NBA|WWE|UFC|GOLF|TENNIS|SPORTS?)\b/i, label: "Sports" },
+          { regex: /\b(?:UNCHARTED|TOMB RAIDER|LAST OF US|RED DEAD|PLAGUE TALE|ADVENTURE)\b/i, label: "Adventure" },
+          { regex: /\b(?:LEGO|CRASH|SPYRO|RAYMAN|SONIC|KIDS|FAMILY)\b/i, label: "Kids / Family" },
+          { regex: /\b(?:GOD OF WAR|WUKONG|GHOST OF|SPIDER-?MAN|BATMAN|ARKHAM|ACTION)\b/i, label: "Action" }
         ];
         let matched = "";
-        for (const r of explicit) if (r.regex.test(bannerUpper)) { matched = r.label; break; }
-        if (!matched) {
-          const titleRules = [
-            { regex: /\b(?:CALL OF DUTY|BATTLEFIELD|DOOM|METRO|FAR CRY|WOLFENSTEIN|SNIPER|SHOOTER|FPS|TPS)\b/i, label: "Shooter" },
-            { regex: /\b(?:GRAN TURISMO|NEED FOR SPEED|ASSETTO|DIRT|F1|CREW|BURNOUT|MOTO|RACING|RALLY)\b/i, label: "Racing" },
-            { regex: /\b(?:WITCHER|PERSONA|FINAL FANTASY|ELDER SCROLLS|FALLOUT|DARK SOULS|BLOODBORNE|MONSTER HUNTER|RPG)\b/i, label: "RPG" },
-            { regex: /\b(?:RESIDENT EVIL|SILENT HILL|ALIEN|OUTLAST|EVIL WITHIN|HORROR)\b/i, label: "Horror" },
-            { regex: /\b(?:TEKKEN|STREET FIGHTER|MORTAL KOMBAT|DRAGON BALL|GUILTY GEAR|SOULCALIBUR|FIGHTING)\b/i, label: "Fighting" },
-            { regex: /\b(?:FIFA|PES|FC\s*2\d|BASKETBALL|NBA|WWE|UFC|GOLF|TENNIS|SPORTS?)\b/i, label: "Sports" },
-            { regex: /\b(?:UNCHARTED|TOMB RAIDER|LAST OF US|RED DEAD|PLAGUE TALE|ADVENTURE)\b/i, label: "Adventure" },
-            { regex: /\b(?:LEGO|CRASH|SPYRO|RAYMAN|SONIC|KIDS|FAMILY)\b/i, label: "Kids / Family" },
-            { regex: /\b(?:GOD OF WAR|WUKONG|GHOST OF|SPIDER-?MAN|BATMAN|ACTION)\b/i, label: "Action" }
-          ];
-          for (const r of titleRules) if (r.regex.test(`${title} ${combinedUpper}`)) { matched = r.label; break; }
-        }
+        for (const r of titleRules) if (r.regex.test(`${title} ${combinedUpper}`)) { matched = r.label; break; }
         if (matched) genre = matched;
         else if (!genre || genre === gameLike.platform) genre = "Action";
       }
+
       let category = "action";
-      if (players === "2P") category = "two_players";
+      if (categoryOverride) {
+        category = categoryOverride;
+        // But 2P players still force two_players? Keep banner genre priority but respect 2P
+        if (players === "2P") category = "two_players";
+      } else if (players === "2P") category = "two_players";
       else if (FARM_SIM_REGEX.test(title)) category = "adventure";
       else if (STORY_TITLE_REGEX.test(title)) category = "story";
       else if (POPULAR_TITLE_REGEX.test(title) || sizeGb >= 65) category = "popular";
@@ -1225,16 +1255,18 @@
       else if (/puzzle/i.test(genre)) category = "puzzle";
       else if (/kids|family/i.test(genre)) category = "kids_10";
       else if (/adventure/i.test(genre)) category = "adventure";
+
       return { genre, category, players, sizeGb };
     }
-    function parseMetadataFromText(ocrText, titleText = "", bannerText = "") {
+
+    function parseMetadataFromText(ocrText, titleText = "", bannerText = "", platform = "PS4") {
       const combined = `${ocrText || ""} ${titleText || ""}`.replace(/\s+/g, " ").trim();
       const bannerUpper = String(bannerText || "").replace(/\s+/g, " ").trim().toUpperCase();
       const upper = combined.toUpperCase();
       const sizeGb = extractSizeGbFlexible(`${bannerUpper} ${upper}`);
       let players = "1P";
       if (/\b(?:2P|1-2P|2-4P|2\s*PLAYERS?|TWO\s*PLAYERS?|CO-?OP|VERSUS|MULTIPLAYER)\b/.test(`${bannerUpper} ${upper}`)) players = "2P";
-      const classified = classifyGameRecord({ title: titleText, genre: "", sizeGb, players }, ocrText, bannerText);
+      const classified = classifyGameRecord({ title: titleText, genre: "", sizeGb, players, platform }, ocrText, bannerText);
       return { sizeGb, players, genre: classified.genre, category: classified.category };
     }
 
@@ -1259,17 +1291,17 @@
           return {
             code: normalizeCodePattern(fallbackCode, platform),
             title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
-            ...parseMetadataFromText("", titleText, "")
+            ...parseMetadataFromText("", titleText, "", platform)
           };
         }
-        const bannerPrepared = await prepareTopBannerForOcr(dataUrl);
+        const bannerPrepared = await prepareTopBannerForOcr(dataUrl, platform);
         let bannerText = "";
         if (bannerPrepared) {
           const res = await worker.recognize(bannerPrepared);
           bannerText = res && res.data ? res.data.text : "";
         }
         const code = extractCodeFromText(bannerText, fallbackCode, platform);
-        const parsedBanner = parseMetadataFromText(bannerText, titleText, bannerText);
+        const parsedBanner = parseMetadataFromText(bannerText, titleText, bannerText, platform);
         let fullText = "";
         let title = titleText && titleText.trim() ? stripLeadingCodeFromTitle(titleText.trim(), code) : "";
         if (!title || !parsedBanner.sizeGb) {
@@ -1282,7 +1314,7 @@
         }
         const finalCode = extractCodeFromText(`${bannerText}\n${fullText}`, code, platform);
         const finalTitle = stripLeadingCodeFromTitle(title, finalCode) || finalCode || "Untitled Game";
-        const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, finalTitle, bannerText);
+        const parsed = parseMetadataFromText(`${bannerText}\n${fullText}`, finalTitle, bannerText, platform);
         if (!parsed.sizeGb || parsed.sizeGb <= 0) {
           const bs = extractSizeGbFlexible(`${bannerText} ${finalTitle || ""}`.toUpperCase());
           if (bs > 0) parsed.sizeGb = bs;
@@ -1292,7 +1324,7 @@
         return {
           code: normalizeCodePattern(fallbackCode, platform),
           title: stripLeadingCodeFromTitle(titleText, fallbackCode) || fallbackCode || "Untitled Game",
-          ...parseMetadataFromText("", titleText, "")
+          ...parseMetadataFromText("", titleText, "", platform)
         };
       }
     }
@@ -1301,12 +1333,13 @@
       const titleEsc = (game.title || "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const isFullPlat = usesFullOcr(game.platform);
+      const headerColor = game.platform === "Switch" ? "#e60012" : (game.platform === "PS5" ? "#1a1a2e" : "#00439c");
       const metaLine = isFullPlat
         ? `#${game.code || ""} • ${game.sizeGb || 0}GB • ${game.players || "1P"}`
         : `#${game.code || ""} • ${game.platform || ""}`;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
         <rect width="300" height="420" fill="#18181c"/>
-        <rect width="300" height="56" fill="#00439c"/>
+        <rect width="300" height="56" fill="${headerColor}"/>
         <text x="16" y="24" fill="#ffffff" font-size="14" font-weight="bold">${game.platform || "PS4"}</text>
         <text x="284" y="24" text-anchor="end" fill="#e4e4e7" font-size="12">${isFullPlat ? (game.genre || "Game") : "Catalog"}</text>
         <text x="16" y="46" fill="#facc15" font-size="13" font-weight="bold">${metaLine}</text>
@@ -1318,7 +1351,6 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    /* ---------- Rendering ---------- */
     function renderTabs() {
       const el = document.getElementById("platformTabs");
       el.innerHTML = PLATFORMS.map((p) => {
@@ -1565,7 +1597,6 @@
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
-    /* Detail Edit/Delete */
     document.getElementById("detailEditBtn").addEventListener("click", () => {
       const g = currentDetailList[currentDetailIndex];
       if (!g) return;
@@ -1600,7 +1631,6 @@
       }
     }, { passive: true });
 
-    /* ---------- Settings Drawer ---------- */
     const settingsBackdrop = document.getElementById("settingsBackdrop");
     const settingsDrawer = document.getElementById("settingsDrawer");
     function openSettingsDrawer() {
@@ -1614,7 +1644,6 @@
       }, 240);
     }
 
-    /* ---------- Edit / Album ---------- */
     function openEditGameModal(gameId) {
       const target = games.find((g) => String(g.id) === String(gameId));
       if (!target) return;
@@ -1700,7 +1729,6 @@
       });
     }
 
-    /* ---------- Bulk import + OCR scan ---------- */
     async function handleBulkPhotos(files) {
       const targetPlatform = activePlatform || "PS4";
       const runFullOcr = usesFullOcr(targetPlatform);
@@ -1765,13 +1793,12 @@
         : `Imported ${files.length} photo(s) into ${targetPlatform} (Code + Title).`);
     }
 
-    async function scanExistingGamesFull() {
-      const targets = games.filter((g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === activePlatform);
-      if (!targets.length) { alert("Scan Info runs for PS5 and PS4 covers. Select PS5 or PS4 to scan."); return; }
+    async function scanPlatformGamesFull(platform) {
+      const targets = games.filter((g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === platform);
+      if (!targets.length) return 0;
       const bar = document.getElementById("scanProgressBar");
       const fill = document.getElementById("scanProgressFill");
       const txt = document.getElementById("scanProgressText");
-      stopScanRequested = false;
       bar.classList.remove("hidden");
       let updatedCount = 0;
       for (let i = 0; i < targets.length; i++) {
@@ -1779,7 +1806,7 @@
         const g = targets[i];
         const pct = Math.round(((i + 1) / targets.length) * 100);
         fill.style.width = `${pct}%`;
-        txt.textContent = `Scanning (${i + 1}/${targets.length}): ${g.code} ${g.title}`;
+        txt.textContent = `Scanning ${platform} (${i + 1}/${targets.length}): ${g.code} ${g.title}`;
         const currentTitle = /^P5\d+$/i.test(g.title || "") ? "" : stripLeadingCodeFromTitle(g.title, g.code);
         const parsed = await extractCoverInfoFull(g.coverDataUrl, currentTitle, g.platform, g.code);
         if (parsed.code) g.code = parsed.code;
@@ -1791,13 +1818,36 @@
         await putGame(g);
         updatedCount++;
       }
-      bar.classList.add("hidden");
-      rebuildPlatformIndex();
-      scheduleRenderGames(false);
-      alert(`Scanned and categorized ${updatedCount} game(s).`);
+      return updatedCount;
     }
 
-    /* ---------- Fast Scroll ---------- */
+    async function scanExistingGamesFull() {
+      const targets = games.filter((g) => g.coverDataUrl && usesFullOcr(g.platform) && g.platform === activePlatform);
+      if (!targets.length) {
+        alert(`Scan Info runs for PS5, PS4, Switch covers. Select one of those tabs to scan.`);
+        return;
+      }
+      stopScanRequested = false;
+      const updatedCount = await scanPlatformGamesFull(activePlatform);
+      document.getElementById("scanProgressBar").classList.add("hidden");
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      alert(`Scanned and categorized ${updatedCount} ${activePlatform} game(s).`);
+    }
+
+    async function scanAllPlatformsFull() {
+      stopScanRequested = false;
+      let total = 0;
+      for (const plat of SCAN_ALL_TARGETS) {
+        if (stopScanRequested) break;
+        total += await scanPlatformGamesFull(plat);
+      }
+      document.getElementById("scanProgressBar").classList.add("hidden");
+      rebuildPlatformIndex();
+      scheduleRenderGames(false);
+      alert(`Scanned and categorized ${total} game(s) across ${SCAN_ALL_TARGETS.join(" / ")}.`);
+    }
+
     const track = document.getElementById("fastScrollTrack");
     const thumb = document.getElementById("fastScrollThumb");
     const indicator = document.getElementById("scrollIndicator");
@@ -1876,7 +1926,6 @@
     window.addEventListener("scroll", () => { if (!isDragging) updateFastScrollThumb(); }, { passive: true });
     window.addEventListener("resize", () => { syncTopShellHeight(); updateFastScrollThumb(); });
 
-    /* ---------- Backup / Restore ---------- */
     function hasNativeAndroidBackup() {
       return Boolean(window.AndroidBackup && typeof window.AndroidBackup.saveJsonFile === "function");
     }
@@ -1937,7 +1986,6 @@
       return { blob, fileName, gameCount: targetGames.length, sizeMb: (blob.size / (1024 * 1024)).toFixed(2) };
     }
 
-    /* --- Restore Queue --- */
     function renderRestoreQueue() {
       const box = document.getElementById("restoreQueueBox");
       const listEl = document.getElementById("restoreQueueList");
@@ -2033,7 +2081,6 @@
       );
     }
 
-    /* ---------- Init ---------- */
     async function initApp() {
       populatePlatformSelects();
       const backupSel = document.getElementById("backupPlatformSelect");
@@ -2053,7 +2100,6 @@
       setTimeout(syncTopShellHeight, 120);
     }
 
-    /* ---------- Event Listeners ---------- */
     document.getElementById("openSettingsBtn").addEventListener("click", openSettingsDrawer);
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsDrawer);
     settingsBackdrop.addEventListener("click", (e) => { if (e.target === settingsBackdrop) closeSettingsDrawer(); });
@@ -2204,6 +2250,7 @@
 
     document.getElementById("reclassifyBtn").addEventListener("click", async () => { closeSettingsDrawer(); await reclassifyCurrentPlatformFast(); });
     document.getElementById("scanInfoBtn").addEventListener("click", async () => { closeSettingsDrawer(); await scanExistingGamesFull(); });
+    document.getElementById("scanAllBtn").addEventListener("click", async () => { closeSettingsDrawer(); await scanAllPlatformsFull(); });
 
     document.getElementById("logoInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
@@ -2243,10 +2290,8 @@
       triggerBlobDownload(lastBackupBlob, lastBackupFileName);
     });
 
-    /* --- Restore Queue Event Listeners --- */
     document.getElementById("restoreInput").addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
-      // Reset input so user can select same file again if needed
       e.target.value = "";
       if (!files.length) return;
       for (const f of files) {
@@ -2254,9 +2299,7 @@
         if (!dup) restoreQueue.push(f);
       }
       renderRestoreQueue();
-      // Automatically run if only 1 file? No — let user confirm.
     });
-
     document.getElementById("runRestoreQueueBtn").addEventListener("click", processRestoreQueue);
     document.getElementById("clearRestoreQueueBtn").addEventListener("click", () => {
       restoreQueue = [];
